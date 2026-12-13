@@ -1,0 +1,252 @@
+[
+  {
+    "name": "default barrier and independent tasks",
+    "input": {"tasks":[{"id":"T0001"},{"id":"T0002"}]},
+    "expect": {"valid":true,"strategy":"barrier","waves":[["T0001","T0002"]],"next":["T0001","T0002"]}
+  },
+  {
+    "name": "linear prerequisites",
+    "input": {"tasks":[{"id":"A","depends_on":[]},{"id":"B","depends_on":["A"]},{"id":"C","depends_on":["B"]},{"id":"D","depends_on":["C"]}]},
+    "expect": {"valid":true,"waves":[["A"],["B"],["C"],["D"]],"critical_path":["A","B","C","D"],"impact":{"A":3,"B":2,"C":1,"D":0}}
+  },
+  {
+    "name": "branch and join",
+    "input": {"tasks":[{"id":"A"},{"id":"B"},{"id":"C","depends_on":["A"]},{"id":"D","depends_on":["B","C"]}]},
+    "expect": {"valid":true,"waves":[["A","B"],["C"],["D"]],"impact":{"A":2,"B":1,"C":1,"D":0}}
+  },
+  {
+    "name": "duplicate id",
+    "input": {"tasks":[{"id":"A"},{"id":"A"}]},
+    "expect": {"valid":false,"errors":["duplicate: A"]}
+  },
+  {
+    "name": "missing predecessor",
+    "input": {"tasks":[{"id":"A","depends_on":["B"]}]},
+    "expect": {"valid":false,"errors":["missing: A -> B"]}
+  },
+  {
+    "name": "self dependency",
+    "input": {"tasks":[{"id":"A","depends_on":["A"]}]},
+    "expect": {"valid":false,"errors":["self: A"]}
+  },
+  {
+    "name": "cycle",
+    "input": {"tasks":[{"id":"A","depends_on":["B"]},{"id":"B","depends_on":["A"]}]},
+    "expect": {"valid":false,"errors":["cycle: A,B"]}
+  },
+  {
+    "name": "verification cycle",
+    "input": {"tasks":[{"id":"A","verification_requires":["B"]},{"id":"B","depends_on":["A"]}]},
+    "expect": {"valid":false,"errors":["cycle: A,B"]}
+  },
+  {
+    "name": "shared writer and free peer",
+    "input": {"tasks":[{"id":"A","write_targets":["src/foo.js"]},{"id":"B","write_targets":["src/foo.js"]},{"id":"C"}]},
+    "expect": {"valid":true,"waves":[["A","C"],["B"]]}
+  },
+  {
+    "name": "exclusive resource",
+    "input": {"tasks":[{"id":"A","shared_resources":["db"]},{"id":"B","shared_resources":["db"]}]},
+    "expect": {"valid":true,"waves":[["A"],["B"]]}
+  },
+  {
+    "name": "semantic conflict declared one way",
+    "input": {"tasks":[{"id":"A"},{"id":"B","conflicts_with":["A"]}]},
+    "expect": {"valid":true,"waves":[["A"],["B"]]}
+  },
+  {
+    "name": "soft priority and capacity",
+    "input": {"tasks":[{"id":"A"},{"id":"B"},{"id":"C","priority":8}],"max_parallel":2},
+    "expect": {"valid":true,"waves":[["C","A"],["B"]],"logical_parallel":3,"effective_parallel":2}
+  },
+  {
+    "name": "worker limit is tighter",
+    "input": {"tasks":[{"id":"A"},{"id":"B"},{"id":"C"}],"worker_limit":1,"max_parallel":2,"strategy":"auto"},
+    "expect": {"valid":true,"strategy":"serial","logical_parallel":3,"effective_parallel":1,"waves":[["A"],["B"],["C"]]}
+  },
+  {
+    "name": "hard order wins over preference",
+    "input": {"tasks":[{"id":"A","after":["B"],"priority":99},{"id":"B"}]},
+    "expect": {"valid":true,"waves":[["B"],["A"]]}
+  },
+  {
+    "name": "conflicting order",
+    "input": {"tasks":[{"id":"A","after":["B"]},{"id":"B","depends_on":["A"]}]},
+    "expect": {"valid":false,"errors":["cycle: A,B"]}
+  },
+  {
+    "name": "ready fills free slots",
+    "input": {"tasks":[{"id":"A"},{"id":"B"},{"id":"C","depends_on":["A"]},{"id":"D","depends_on":["B"]}],"strategy":"ready","max_parallel":2,"progress":{"A":"completed","B":"running"}},
+    "expect": {"valid":true,"next":["C"],"waves":[["C","D"]]}
+  },
+  {
+    "name": "barrier waits for active tasks",
+    "input": {"tasks":[{"id":"A"},{"id":"B"},{"id":"C","depends_on":["A"]},{"id":"D","depends_on":["B","C"]}],"progress":{"A":"completed","B":"running"}},
+    "expect": {"valid":true,"next":[]}
+  },
+  {
+    "name": "running writer holds its resource",
+    "input": {"tasks":[{"id":"A","shared_resources":["db"]},{"id":"B","shared_resources":["db"]},{"id":"C"}],"strategy":"ready","progress":{"A":"running"}},
+    "expect": {"valid":true,"next":["C"]}
+  },
+  {
+    "name": "ready respects slot limit",
+    "input": {"tasks":[{"id":"A"},{"id":"B"},{"id":"C"}],"strategy":"ready","max_parallel":2,"progress":{"A":"running"}},
+    "expect": {"valid":true,"next":["B"]}
+  },
+  {
+    "name": "reschedule unaffected work",
+    "input": {"tasks":[{"id":"A"},{"id":"B"},{"id":"C","depends_on":["A"]},{"id":"D","depends_on":["B","C"]}],"operation":"reschedule","progress":{"A":"completed","C":"completed"}},
+    "expect": {"valid":true,"waves":[["B"],["D"]]}
+  },
+  {
+    "name": "failed branch isolated",
+    "input": {"tasks":[{"id":"A"},{"id":"B"},{"id":"C","depends_on":["A"]},{"id":"D","depends_on":["B","C"]}],"progress":{"A":"failed"}},
+    "expect": {"valid":true,"blocked":["A","C","D"],"waves":[["B"]]}
+  },
+  {
+    "name": "explicit blocker propagates",
+    "input": {"tasks":[{"id":"A","depends_on":[]},{"id":"B","depends_on":["A"]},{"id":"C","depends_on":["B"]},{"id":"D","depends_on":["C"]}],"progress":{"B":"blocked"}},
+    "expect": {"valid":true,"blocked":["B","C","D"],"waves":[["A"]]}
+  },
+  {
+    "name": "invalid completion",
+    "input": {"tasks":[{"id":"A","depends_on":[]},{"id":"B","depends_on":["A"]},{"id":"C","depends_on":["B"]},{"id":"D","depends_on":["C"]}],"progress":{"B":"completed"}},
+    "expect": {"valid":false,"errors":["inconsistent progress: B"]}
+  },
+  {
+    "name": "all done",
+    "input": {"tasks":[{"id":"A"}],"progress":{"A":"completed"}},
+    "expect": {"valid":true,"waves":[],"next":[],"critical_path":[]}
+  },
+  {
+    "name": "weighted chain",
+    "input": {"tasks":[{"id":"A","duration":5},{"id":"C","duration":8},{"id":"D","duration":5,"depends_on":["A"]}]},
+    "expect": {"valid":true,"critical_path":["A","D"],"critical_duration":10}
+  },
+  {
+    "name": "no fabricated time",
+    "input": {"tasks":[{"id":"A"},{"id":"B","duration":20}]},
+    "expect": {"valid":true,"critical_duration":null}
+  },
+  {
+    "name": "verify together but release consumer later",
+    "input": {"tasks":[{"id":"A","verification_requires":["C"]},{"id":"B","depends_on":["A"]},{"id":"C","depends_on":["X"]},{"id":"X"}]},
+    "expect": {"valid":true,"waves":[["A","X"],["C"],["B"]]}
+  },
+  {
+    "name": "checkpoint defined",
+    "input": {"tasks":[{"id":"A","checkpoint":"human: approve migration"},{"id":"B","depends_on":["A"]}],"strategy":"auto"},
+    "expect": {"valid":true,"strategy":"barrier","checkpoints":{"A":"human: approve migration"}}
+  },
+  {
+    "name": "waiting checkpoint holds starts",
+    "input": {"tasks":[{"id":"A"},{"id":"B"}],"strategy":"ready","progress":{"A":"waiting"}},
+    "expect": {"valid":true,"next":[]}
+  },
+  {
+    "name": "validate alternate valid order",
+    "input": {"tasks":[{"id":"A"},{"id":"B"}],"operation":"validate","waves":[["B"],["A"]]},
+    "expect": {"valid":true,"waves":[["B"],["A"]]}
+  },
+  {
+    "name": "reject stale fingerprint",
+    "input": {"tasks":[{"id":"A"}],"operation":"validate","waves":[["A"]],"source_fingerprint":"sha256:old"},
+    "expect": {"valid":false,"errors":["stale fingerprint"]}
+  },
+  {
+    "name": "explicit reschedule replaces stale plan",
+    "input": {"tasks":[{"id":"A"}],"operation":"reschedule","source_fingerprint":"sha256:old"},
+    "expect": {"valid":true,"warnings":["stale fingerprint replaced"]}
+  },
+  {
+    "name": "reject missing task",
+    "input": {"tasks":[{"id":"A"},{"id":"B"}],"operation":"validate","waves":[["A"]]},
+    "expect": {"valid":false,"errors":["incomplete schedule"]}
+  },
+  {
+    "name": "reject duplicate scheduling",
+    "input": {"tasks":[{"id":"A"}],"operation":"validate","waves":[["A"],["A"]]},
+    "expect": {"valid":false,"errors":["unexpected task: A"]}
+  },
+  {
+    "name": "reject premature task",
+    "input": {"tasks":[{"id":"A","depends_on":[]},{"id":"B","depends_on":["A"]},{"id":"C","depends_on":["B"]},{"id":"D","depends_on":["C"]}],"operation":"validate","waves":[["B","A"],["C"],["D"]]},
+    "expect": {"valid":false,"errors":["not ready: B"]}
+  },
+  {
+    "name": "reject wave over capacity",
+    "input": {"tasks":[{"id":"A"},{"id":"B"}],"operation":"validate","max_parallel":1,"waves":[["A","B"]]},
+    "expect": {"valid":false,"errors":["wave over capacity"]}
+  },
+  {
+    "name": "reject unsafe wave",
+    "input": {"tasks":[{"id":"A","conflicts_with":["B"]},{"id":"B"}],"operation":"validate","waves":[["A","B"]]},
+    "expect": {"valid":false,"errors":["conflict: A,B"]}
+  },
+  {
+    "name": "explain constraints",
+    "input": {"tasks":[{"id":"A","depends_on":[]},{"id":"B","depends_on":["A"]}],"operation":"explain"},
+    "expect": {"valid":true,"reasons":{"A":{"requires":[],"verification":[],"conflicts":[]},"B":{"requires":["A"],"verification":[],"conflicts":[]}}}
+  },
+  {
+    "name": "reject bad reference type",
+    "input": {"tasks":[{"id":"A","depends_on":"B"}]},
+    "expect": {"valid":false,"errors":["invalid depends_on: A"]}
+  },
+  {
+    "name": "reject unknown fields",
+    "input": {"tasks":[{"id":"A","depend_on":["B"]}]},
+    "expect": {"valid":false,"errors":["unknown task field: depend_on"]}
+  },
+  {
+    "name": "reject empty task set",
+    "input": {"tasks":[]},
+    "expect": {"valid":false,"errors":["invalid tasks"]}
+  },
+  {
+    "name": "reject invalid capacity",
+    "input": {"tasks":[{"id":"A"}],"max_parallel":0},
+    "expect": {"valid":false,"errors":["invalid max_parallel"]}
+  },
+  {
+    "name": "unknown state",
+    "input": {"tasks":[{"id":"A"}],"progress":{"A":"green"}},
+    "expect": {"valid":false,"errors":["invalid progress: A"]}
+  },
+  {
+    "name": "serial override",
+    "input": {"tasks":[{"id":"A"},{"id":"B"}],"strategy":"serial","max_parallel":8},
+    "expect": {"valid":true,"waves":[["A"],["B"]],"effective_parallel":1}
+  },
+  {
+    "name": "automatic parallel choice",
+    "input": {"tasks":[{"id":"A"},{"id":"B"}],"strategy":"auto"},
+    "expect": {"valid":true,"strategy":"ready"}
+  },
+  {
+    "name": "directory overlaps child",
+    "input": {"tasks":[{"id":"A","write_targets":["src/auth"]},{"id":"B","write_targets":["src/auth/login.ts"]}]},
+    "expect": {"valid":true,"waves":[["A"],["B"]]}
+  },
+  {
+    "name": "same wave cannot satisfy dependency",
+    "input": {"tasks":[{"id":"A","depends_on":[]},{"id":"B","depends_on":["A"]}],"operation":"validate","waves":[["A","B"]]},
+    "expect": {"valid":false,"errors":["not ready: B"]}
+  },
+  {
+    "name": "reject missing schedule",
+    "input": {"tasks":[{"id":"A","depends_on":[]},{"id":"B","depends_on":["A"]},{"id":"C","depends_on":["B"]},{"id":"D","depends_on":["C"]}],"operation":"validate"},
+    "expect": {"valid":false,"errors":["invalid waves"]}
+  },
+  {
+    "name": "concurrent conflict is invalid",
+    "input": {"tasks":[{"id":"A","conflicts_with":["B"]},{"id":"B"}],"progress":{"A":"running","B":"running"}},
+    "expect": {"valid":false,"errors":["conflict: A,B"]}
+  },
+  {
+    "name": "dependency completion before active consumer",
+    "input": {"tasks":[{"id":"A","depends_on":[]},{"id":"B","depends_on":["A"]},{"id":"C","depends_on":["B"]},{"id":"D","depends_on":["C"]}],"progress":{"B":"running"}},
+    "expect": {"valid":false,"errors":["inconsistent progress: B"]}
+  }
+]
