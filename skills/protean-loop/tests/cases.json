@@ -1,0 +1,362 @@
+[
+  {
+    "name": "single leaf defaults",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check"}]},
+    "expect": {"valid":true,"errors":[],"entry":"a","scope":"task","stage_count":1,"max_steps":50,"human_steps":[],"bounded_steps":[]}
+  },
+  {
+    "name": "linear task",
+    "input": {"entry":"a","steps":[{"id":"a","action":"implement","on_success":"b"},{"id":"b","action":"test","on_success":"c"},{"id":"c","action":"check"}],"name":"delivery","scope":"task","max_steps":3},
+    "expect": {"valid":true,"errors":[]}
+  },
+  {
+    "name": "wave branch",
+    "input": {"entry":"a","steps":[{"id":"a","action":"test","on_success":"b","on_failure":"c"},{"id":"b","action":"check"},{"id":"c","action":"check"}],"scope":"wave"},
+    "expect": {"valid":true,"errors":[]}
+  },
+  {
+    "name": "run custom action",
+    "input": {"entry":"a","steps":[{"id":"a","action":"custom:extract","params":{"input":["notes"],"output":"report"}}],"scope":"run"},
+    "expect": {"valid":true,"errors":[]}
+  },
+  {
+    "name": "bounded retry through repair",
+    "input": {"entry":"test","steps":[{"id":"test","action":"test","on_failure":"fix"},{"id":"fix","action":"repair","on_success":"test","max_attempts":2}]},
+    "expect": {"valid":true,"errors":[],"bounded_steps":["fix"]}
+  },
+  {
+    "name": "bounded self failure",
+    "input": {"entry":"a","steps":[{"id":"a","action":"test","on_failure":"a","max_attempts":3}]},
+    "expect": {"valid":true,"errors":[]}
+  },
+  {
+    "name": "bounded nested branches",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check","on_success":"c","on_failure":"b"},{"id":"b","action":"fix","on_success":"a","on_failure":"b","max_attempts":2},{"id":"c","action":"check"}]},
+    "expect": {"valid":true,"errors":[]}
+  },
+  {
+    "name": "limit on common node protects two cycles",
+    "input": {"entry":"a","steps":[{"id":"a","action":"test","on_success":"b","on_failure":"c","max_attempts":5},{"id":"b","action":"fix","on_success":"a","on_failure":"c"},{"id":"c","action":"verify","on_failure":"a"}]},
+    "expect": {"valid":true,"errors":[]}
+  },
+  {
+    "name": "custom command is inert data",
+    "input": {"entry":"a","steps":[{"id":"a","action":"command","params":{"command":"not-a-real-command"}}]},
+    "expect": {"valid":true,"errors":[]}
+  },
+  {
+    "name": "non-first entry",
+    "input": {"entry":"a","steps":[{"id":"b","action":"check"},{"id":"a","action":"inspect","on_success":"b"}]},
+    "expect": {"valid":true,"errors":[]}
+  },
+  {
+    "name": "manual gate before operation",
+    "input": {"entry":"h","steps":[{"id":"h","action":"human","on_success":"b"},{"id":"b","action":"check","requires_approval":["h"]}]},
+    "expect": {"valid":true,"errors":[],"human_steps":["h"]}
+  },
+  {
+    "name": "human as final acceptance",
+    "input": {"entry":"a","steps":[{"id":"a","action":"verify","on_success":"h"},{"id":"h","action":"human"}]},
+    "expect": {"valid":true,"errors":[]}
+  },
+  {
+    "name": "human rejection returns for bounded rework",
+    "input": {"entry":"h","steps":[{"id":"h","action":"human","on_success":"b","on_failure":"a"},{"id":"a","action":"revise","on_success":"h","max_attempts":2},{"id":"b","action":"check"}]},
+    "expect": {"valid":true,"errors":[]}
+  },
+  {
+    "name": "two mandatory approvals",
+    "input": {"entry":"h","steps":[{"id":"h","action":"human","on_success":"h2"},{"id":"h2","action":"human","on_success":"a"},{"id":"a","action":"check","requires_approval":["h","h2"]}],"required_approvals":["h","h2"]},
+    "expect": {"valid":true,"errors":[]}
+  },
+  {
+    "name": "conditional scoped human check",
+    "input": {"entry":"a","steps":[{"id":"a","action":"choose","on_success":"h","on_failure":"c"},{"id":"h","action":"human","on_success":"b"},{"id":"b","action":"check","requires_approval":["h"]},{"id":"c","action":"check"}],"required_approvals":[]},
+    "expect": {"valid":true,"errors":[]}
+  },
+  {
+    "name": "diamond shares protected join",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check","on_success":"b","on_failure":"c"},{"id":"b","action":"report","on_success":"h"},{"id":"c","action":"report","on_success":"h"},{"id":"h","action":"human","on_success":"d"},{"id":"d","action":"check"}]},
+    "expect": {"valid":true,"errors":[]}
+  },
+  {
+    "name": "failed operation can stop without bypass",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check","on_success":"h"},{"id":"h","action":"human","on_success":"b"},{"id":"b","action":"check","requires_approval":["h"]}]},
+    "expect": {"valid":true,"errors":[]}
+  },
+  {
+    "name": "not object",
+    "input": null,
+    "expect": {"valid":false,"errors":["invalid workflow"]}
+  },
+  {
+    "name": "missing start",
+    "input": {"steps":[{"id":"a","action":"check"}]},
+    "expect": {"valid":false,"errors":["invalid entry"]}
+  },
+  {
+    "name": "no stages",
+    "input": {"entry":"a"},
+    "expect": {"valid":false,"errors":["invalid steps"]}
+  },
+  {
+    "name": "empty list",
+    "input": {"entry":"a","steps":[]},
+    "expect": {"valid":false,"errors":["invalid steps"]}
+  },
+  {
+    "name": "invalid scope",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check"}],"scope":"project"},
+    "expect": {"valid":false,"errors":["invalid scope"]}
+  },
+  {
+    "name": "invalid name",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check"}],"name":"   "},
+    "expect": {"valid":false,"errors":["invalid name"]}
+  },
+  {
+    "name": "unknown field",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check"}],"max_step":4},
+    "expect": {"valid":false,"errors":["unknown workflow field: max_step"]}
+  },
+  {
+    "name": "missing stage id",
+    "input": {"entry":"a","steps":[{"action":"run"}]},
+    "expect": {"valid":false,"errors":["invalid id"]}
+  },
+  {
+    "name": "malformed stage",
+    "input": {"entry":"a","steps":[false]},
+    "expect": {"valid":false,"errors":["invalid step"]}
+  },
+  {
+    "name": "invalid step key",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check","on_fail":"b"}]},
+    "expect": {"valid":false,"errors":["unknown step field: on_fail"]}
+  },
+  {
+    "name": "empty action",
+    "input": {"entry":"a","steps":[{"id":"a","action":" "}]},
+    "expect": {"valid":false,"errors":["invalid action: a"]}
+  },
+  {
+    "name": "bad id format",
+    "input": {"entry":"a","steps":[{"id":"a b","action":"run"}]},
+    "expect": {"valid":false,"errors":["invalid id"]}
+  },
+  {
+    "name": "duplicate id",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check"},{"id":"a","action":"check"}]},
+    "expect": {"valid":false,"errors":["duplicate: a"]}
+  },
+  {
+    "name": "unknown start",
+    "input": {"entry":"b","steps":[{"id":"a","action":"check"}]},
+    "expect": {"valid":false,"errors":["missing entry: b"]}
+  },
+  {
+    "name": "missing success target",
+    "input": {"entry":"a","steps":[{"id":"a","action":"run","on_success":"b"}]},
+    "expect": {"valid":false,"errors":["missing: a -> b"]}
+  },
+  {
+    "name": "missing failure target",
+    "input": {"entry":"a","steps":[{"id":"a","action":"run","on_failure":"c"}]},
+    "expect": {"valid":false,"errors":["missing: a -> c"]}
+  },
+  {
+    "name": "wrong transition type",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check","on_success":null}]},
+    "expect": {"valid":false,"errors":["invalid on_success: a"]}
+  },
+  {
+    "name": "unreachable nodes",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check"},{"id":"b","action":"check"},{"id":"c","action":"check"}]},
+    "expect": {"valid":false,"errors":["unreachable: b,c"]}
+  },
+  {
+    "name": "unbounded self loop",
+    "input": {"entry":"a","steps":[{"id":"a","action":"test","on_failure":"a"}]},
+    "expect": {"valid":false,"errors":["unbounded cycle"]}
+  },
+  {
+    "name": "unbounded retry",
+    "input": {"entry":"a","steps":[{"id":"a","action":"test","on_failure":"b"},{"id":"b","action":"repair","on_success":"a"}]},
+    "expect": {"valid":false,"errors":["unbounded cycle"]}
+  },
+  {
+    "name": "exitless bounded cycle",
+    "input": {"entry":"a","steps":[{"id":"a","action":"run","on_success":"b","max_attempts":2},{"id":"b","action":"run","on_success":"a"}]},
+    "expect": {"valid":false,"errors":["no success exit: a,b"]}
+  },
+  {
+    "name": "trapped branch with a bound",
+    "input": {"entry":"a","steps":[{"id":"a","action":"test","on_failure":"b"},{"id":"b","action":"fix","on_success":"b","max_attempts":2}]},
+    "expect": {"valid":false,"errors":["no success exit: b"]}
+  },
+  {
+    "name": "one cap cannot cover a bypass cycle",
+    "input": {"entry":"a","steps":[{"id":"a","action":"test","on_success":"b","on_failure":"c","max_attempts":3},{"id":"b","action":"fix","on_success":"a","on_failure":"c"},{"id":"c","action":"inspect","on_failure":"b"}]},
+    "expect": {"valid":false,"errors":["unbounded cycle"]}
+  },
+  {
+    "name": "two branches only one bounded",
+    "input": {"entry":"a","steps":[{"id":"a","action":"run","on_success":"b","on_failure":"c"},{"id":"b","action":"run","on_failure":"b","max_attempts":2},{"id":"c","action":"run","on_failure":"c"}]},
+    "expect": {"valid":false,"errors":["unbounded cycle"]}
+  },
+  {
+    "name": "bad attempts 0",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check","max_attempts":0}]},
+    "expect": {"valid":false,"errors":["invalid max_attempts: a"]}
+  },
+  {
+    "name": "bad budget 0",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check"}],"max_steps":0},
+    "expect": {"valid":false,"errors":["invalid max_steps"]}
+  },
+  {
+    "name": "bad attempts -1",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check","max_attempts":-1}]},
+    "expect": {"valid":false,"errors":["invalid max_attempts: a"]}
+  },
+  {
+    "name": "bad budget -1",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check"}],"max_steps":-1},
+    "expect": {"valid":false,"errors":["invalid max_steps"]}
+  },
+  {
+    "name": "bad attempts 1.5",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check","max_attempts":1.5}]},
+    "expect": {"valid":false,"errors":["invalid max_attempts: a"]}
+  },
+  {
+    "name": "bad budget 1.5",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check"}],"max_steps":1.5},
+    "expect": {"valid":false,"errors":["invalid max_steps"]}
+  },
+  {
+    "name": "bad attempts false",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check","max_attempts":false}]},
+    "expect": {"valid":false,"errors":["invalid max_attempts: a"]}
+  },
+  {
+    "name": "bad budget false",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check"}],"max_steps":false},
+    "expect": {"valid":false,"errors":["invalid max_steps"]}
+  },
+  {
+    "name": "bad attempts 2",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check","max_attempts":"2"}]},
+    "expect": {"valid":false,"errors":["invalid max_attempts: a"]}
+  },
+  {
+    "name": "bad budget 2",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check"}],"max_steps":"2"},
+    "expect": {"valid":false,"errors":["invalid max_steps"]}
+  },
+  {
+    "name": "bad attempts null",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check","max_attempts":null}]},
+    "expect": {"valid":false,"errors":["invalid max_attempts: a"]}
+  },
+  {
+    "name": "bad budget null",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check"}],"max_steps":null},
+    "expect": {"valid":false,"errors":["invalid max_steps"]}
+  },
+  {
+    "name": "bad attempts 9007199254740992",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check","max_attempts":9007199254740992}]},
+    "expect": {"valid":false,"errors":["invalid max_attempts: a"]}
+  },
+  {
+    "name": "bad budget 9007199254740992",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check"}],"max_steps":9007199254740992},
+    "expect": {"valid":false,"errors":["invalid max_steps"]}
+  },
+  {
+    "name": "too few visits",
+    "input": {"entry":"a","steps":[{"id":"a","action":"implement","on_success":"b"},{"id":"b","action":"test","on_success":"c"},{"id":"c","action":"check"}],"max_steps":2},
+    "expect": {"valid":false,"errors":["budget cannot reach success"]}
+  },
+  {
+    "name": "bad action payload",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check","params":"run"}]},
+    "expect": {"valid":false,"errors":["invalid params: a"]}
+  },
+  {
+    "name": "unknown global gate",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check"}],"required_approvals":["h"]},
+    "expect": {"valid":false,"errors":["invalid gate: h"]}
+  },
+  {
+    "name": "automatic gate cannot approve",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check"}],"required_approvals":["a"]},
+    "expect": {"valid":false,"errors":["invalid gate: a"]}
+  },
+  {
+    "name": "malformed approval list",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check"}],"required_approvals":"a"},
+    "expect": {"valid":false,"errors":["invalid required_approvals"]}
+  },
+  {
+    "name": "malformed scoped gate",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check","requires_approval":[null]}]},
+    "expect": {"valid":false,"errors":["invalid requires_approval: a"]}
+  },
+  {
+    "name": "unknown scoped approval",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check","requires_approval":["h"]}]},
+    "expect": {"valid":false,"errors":["invalid gate: h"]}
+  },
+  {
+    "name": "duplicate gate declaration",
+    "input": {"entry":"h","steps":[{"id":"h","action":"human"}],"required_approvals":["h","h"]},
+    "expect": {"valid":false,"errors":["invalid required_approvals"]}
+  },
+  {
+    "name": "skip approval via failure branch",
+    "input": {"entry":"a","steps":[{"id":"a","action":"inspect","on_success":"h","on_failure":"c"},{"id":"h","action":"human","on_success":"b"},{"id":"b","action":"check"},{"id":"c","action":"check"}]},
+    "expect": {"valid":false,"errors":["approval bypass: h -> success"]}
+  },
+  {
+    "name": "bypass protected action on failure",
+    "input": {"entry":"a","steps":[{"id":"a","action":"inspect","on_success":"h","on_failure":"b"},{"id":"h","action":"human","on_success":"b"},{"id":"b","action":"check","requires_approval":["h"]}]},
+    "expect": {"valid":false,"errors":["approval bypass: h -> b"]}
+  },
+  {
+    "name": "cannot use rejection as approval",
+    "input": {"entry":"h","steps":[{"id":"h","action":"human","on_success":"b","on_failure":"b"},{"id":"b","action":"check","requires_approval":["h"]}]},
+    "expect": {"valid":false,"errors":["approval bypass: h -> b"]}
+  },
+  {
+    "name": "rejection cannot end clean",
+    "input": {"entry":"h","steps":[{"id":"h","action":"human","on_success":"b","on_failure":"c"},{"id":"b","action":"check"},{"id":"c","action":"check"}]},
+    "expect": {"valid":false,"errors":["approval bypass: h -> success"]}
+  },
+  {
+    "name": "entry protected by later gate",
+    "input": {"entry":"a","steps":[{"id":"a","action":"check","on_success":"h","requires_approval":["h"]},{"id":"h","action":"human"}]},
+    "expect": {"valid":false,"errors":["approval bypass: h -> a"]}
+  },
+  {
+    "name": "gate cannot require itself",
+    "input": {"entry":"h","steps":[{"id":"h","action":"human","requires_approval":["h"]}]},
+    "expect": {"valid":false,"errors":["approval bypass: h -> h"]}
+  },
+  {
+    "name": "cannot discard gate with no protected target",
+    "input": {"entry":"h","steps":[{"id":"h","action":"human"}],"required_approvals":[]},
+    "expect": {"valid":false,"errors":["unassigned gate: h"]}
+  },
+  {
+    "name": "cannot skip second of two gates",
+    "input": {"entry":"h","steps":[{"id":"h","action":"human","on_success":"branch"},{"id":"branch","action":"check","on_success":"i","on_failure":"b"},{"id":"i","action":"human","on_success":"b"},{"id":"b","action":"check","requires_approval":["i"]}]},
+    "expect": {"valid":false,"errors":["approval bypass: i -> b"]}
+  },
+  {
+    "name": "no magic inherited identifiers",
+    "input": {"entry":"constructor","steps":[{"id":"constructor","action":"custom","on_success":"__proto__"},{"id":"__proto__","action":"check"}]},
+    "expect": {"valid":true,"errors":[]}
+  }
+]
