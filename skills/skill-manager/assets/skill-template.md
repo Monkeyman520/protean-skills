@@ -1,13 +1,19 @@
 # New Skill Template
 
-Use plain Chinese when talking with the user. Write the new Skill and its supporting documents in English, including their metadata, headings, and instructions.
+Write Skill files and supporting material in English. Use simple Chinese for human-facing explanations. Copy the fenced template to `skills/<name>/SKILL.md`. Replace every placeholder. Use the full directory name and a YAML string describing what the Skill does and when to request it.
 
-Copy the content inside the code fence into `skills/<name>/SKILL.md`. Replace every placeholder. Use a valid YAML string for the description and say what the Skill does and when to use it. Add standard `metadata` only when needed, and use string values.
+Choose one type. Aim for 30–60 lines for an atomic Skill or 50–100 for an orchestrator, not quotas. Move optional detail out of the main file. Keep complex orchestrators within 150 lines where practical.
+
+- `atomic`: Deliver one independently verifiable result. Do not invoke other Skills.
+- `orchestrator`: Name allowed child Skills and define order, inputs, outputs, failure handling, and stop conditions. Bound retries. A clear request to execute a predefined flow delegates only its named steps. For ambiguous or custom flows, show the steps and wait for explicit approval. Advice is not permission to execute.
+- When parallel execution matters, check dependencies and conflicting writes. Prefer subagents, then equivalent independent workers. Disclose any fallback to sequential execution; stop if the user requires parallelism and it is unavailable.
 
 ```markdown
 ---
 name: "{{name}}"
 description: {{description_yaml}}
+metadata:
+  type: "{{type}}"
 ---
 
 # {{title}}
@@ -17,15 +23,17 @@ description: {{description_yaml}}
 
 ## Scope
 {{What to do, what to leave out, and when to stop and ask}}
-Run only when the user explicitly asks to use this Skill. Recommend other Skills when useful, but invoke one only when the user explicitly requests that specific Skill.
+Run only on explicit user request or as a named step in an authorized parent flow. Use only Skills under this repository's `skills/`. Ask before expanding scope. Never infer commit permission. Skill management requires an explicit user request to use `skill-manager`.
+{{Include the applicable type and platform rules above.}}
 
 ## Workflow
 {{Suggested steps and any explicitly required steps; link to a file in workflows/ at the point of use if the steps are long}}
 
-Treat steps suggested by the user or listed here as starting points, not fixed scripts. Check the current context, available tools, and existing capabilities for a simpler or more reliable route. Choose, combine, and order those capabilities when they improve the route; otherwise follow the suggested steps. Preserve the goal and all explicit requirements, limits, and approval rules. Ask again before changing an approved scope.
+Use the simplest reliable method available. Preserve required steps, constraints, and approvals.
 
 ## Outputs
-{{What to deliver, where to save it if applicable, and how to tell it is done}}
+{{State the deliverable, destination if needed, and evidence of completion.}}
+Explain results in simple Chinese, starting with what happened.
 
 ## Supporting Files
 {{List the actual relative paths and when to open each file; omit this section if there are none}}
