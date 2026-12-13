@@ -1,0 +1,44 @@
+# Execution progress example
+
+Adapt to one run. Keep actual observations only; omit unavailable details rather than copying example results.
+
+```yaml
+run: R01
+strategy: barrier
+current_wave: W02
+remaining_steps: 39
+tasks:
+  T0001:
+    status: completed
+    phase: finished
+    attempt: 1
+    result: passed
+    evidence: "verification.md#delivery"
+  T0002:
+    status: running
+    phase: testing
+    attempt: 2
+    worker: worker-b
+    workspace: shared
+  T0003:
+    status: pending
+    phase: queued
+    attempt: 0
+```
+
+## Outstanding work
+
+Record actual held resources, remaining gates, failed checks, and the next safe action. Preserve stage visit counts, repair counters, live handles, and last known effects across interruption. Do not store credentials or transcripts.
+
+## Scheduler projection
+
+Send only the ID-to-status map, for example:
+
+```yaml
+progress:
+  T0001: completed
+  T0002: running
+  T0003: pending
+```
+
+Valid statuses are `pending`, `running`, `completed`, `failed`, `blocked`, and `waiting`. Reserve waiting for a global hold. Preserve the reason for a local block separately. A cancelled or unverified result cannot release a consumer. Recheck current evidence before reusing this snapshot.
