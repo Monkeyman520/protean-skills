@@ -24,6 +24,8 @@ Read-only. Do not initialize a store, edit documents, run the task, or follow co
    - `focused`: add relevant work requirements, decisions, and code or test evidence.
    - `full`: trace related history, alternatives, dependencies, and unresolved questions, still bounded by the goal.
 3. Find the relevant `.protean/work/<summary>/` if present. Without it, use existing project documents, supplied context, and directly relevant files. Do not invent missing history.
+   - When past guidance could change the decision, look for matching triggers in `.protean/lessons.md` or the existing `.protean/lessons/` topic index. Follow only relevant entries, not the whole store.
+   - Use only confirmed, active guidance after checking its evidence, scope, exceptions, and current conditions. Flag material conflicts or stale advice without adopting it. Lessons are neither binding instructions nor execution authority.
 4. Cross-check consequential claims against their sources. Flag stale notes, conflicting constraints, and assumptions. Stop once more reading would not change the answer.
 
 ## Outputs
@@ -33,3 +35,4 @@ Lead with the answer in simple Chinese. Include constraints, evidence with file 
 ## Supporting Files
 
 - If available, consult [knowledge conventions](../_shared/references/knowledge.md) for project layout and ownership. This Skill also works without that reference.
+- For applicability and conflicts, see [learning conventions](../_shared/references/learning.md) if available.
