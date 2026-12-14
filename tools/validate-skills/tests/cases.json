@@ -1,0 +1,369 @@
+[
+  {
+    "name": "atomic",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": []
+  },
+  {
+    "name": "orchestrator",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-beta`.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
+      "protean-beta/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs"
+    },
+    "codes": []
+  },
+  {
+    "name": "missing main",
+    "files": {
+      "protean-alpha/SKILL.md": null,
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "missing-skill"
+    ]
+  },
+  {
+    "name": "bad directory",
+    "files": {
+      "Not-A-Skill/SKILL.md": "---\nname: Not-A-Skill\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "invalid-name"
+    ]
+  },
+  {
+    "name": "name mismatch",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "name-mismatch"
+    ]
+  },
+  {
+    "name": "duplicate names",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
+      "protean-beta/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs"
+    },
+    "codes": [
+      "name-collision",
+      "name-mismatch"
+    ]
+  },
+  {
+    "name": "empty description",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: \"\"\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "invalid-description"
+    ]
+  },
+  {
+    "name": "invalid type",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: other\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "invalid-type"
+    ]
+  },
+  {
+    "name": "missing front matter",
+    "files": {
+      "protean-alpha/SKILL.md": "name: alpha",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "invalid-header"
+    ]
+  },
+  {
+    "name": "duplicate key",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nname: protean-alpha\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "duplicate-field"
+    ]
+  },
+  {
+    "name": "complex yaml",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: |\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "unsupported-yaml"
+    ]
+  },
+  {
+    "name": "unknown child",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-missing`.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "missing-child"
+    ]
+  },
+  {
+    "name": "atomic call",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nCall `protean-beta`.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
+      "protean-beta/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs"
+    },
+    "codes": [
+      "atomic-child"
+    ]
+  },
+  {
+    "name": "missing children",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "no-children"
+    ]
+  },
+  {
+    "name": "cycle",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-beta`.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
+      "protean-beta/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-alpha`.\n## Outputs"
+    },
+    "codes": [
+      "cycle"
+    ]
+  },
+  {
+    "name": "self cycle",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-alpha`.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "cycle"
+    ]
+  },
+  {
+    "name": "manager step",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nCall `skill-manager` to edit.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "manager-call"
+    ]
+  },
+  {
+    "name": "manager exclusion",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nNever invoke `skill-manager`.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": []
+  },
+  {
+    "name": "missing link",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nSee [guide](refs/missing.md).\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "broken-link"
+    ]
+  },
+  {
+    "name": "escape",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nSee [secret](../../outside.md).\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "outside-skills"
+    ]
+  },
+  {
+    "name": "invalid section",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "missing-section"
+    ]
+  },
+  {
+    "name": "unused doc",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
+      "protean-alpha/assets/notes.md": "# Note"
+    },
+    "codes": [
+      "unused-file"
+    ]
+  },
+  {
+    "name": "empty dir",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
+      "protean-alpha/empty/file": null
+    },
+    "codes": [
+      "empty-directory"
+    ]
+  },
+  {
+    "name": "valid link",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n[Notes](assets/notes.md#test)\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
+      "protean-alpha/assets/notes.md": "# Test"
+    },
+    "codes": []
+  },
+  {
+    "name": "placeholder",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n{{title}}\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "placeholder"
+    ]
+  },
+  {
+    "name": "length",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "length"
+    ]
+  },
+  {
+    "name": "loop mapping",
+    "files": {
+      "protean-loop/SKILL.md": "---\nname: protean-loop\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-beta`. [Actions](references/workflow.md)\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
+      "protean-beta/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "protean-loop/references/workflow.md": "| `alpha` | `protean-beta` |"
+    },
+    "codes": [
+      "action-mismatch"
+    ]
+  },
+  {
+    "name": "good loop mapping",
+    "files": {
+      "protean-loop/SKILL.md": "---\nname: protean-loop\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-beta`. [Actions](references/workflow.md)\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
+      "protean-beta/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "protean-loop/references/workflow.md": "| `beta` | `protean-beta` |"
+    },
+    "codes": []
+  },
+  {
+    "name": "missing manager",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs"
+    },
+    "codes": [
+      "missing-manager"
+    ]
+  },
+  {
+    "name": "link to external directory",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "unsafe-path"
+    ],
+    "link": true
+  },
+  {
+    "name": "quoted metadata",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: \"A: test # data\"\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": []
+  },
+  {
+    "name": "invalid utf8",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "invalid-utf8"
+    ],
+    "bytes": true
+  },
+  {
+    "name": "automatic manager",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nAutomatically invoke `skill-manager` after verification.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "manager-call"
+    ]
+  },
+  {
+    "name": "manager in chain",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nReview → `skill-manager`\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "manager-call"
+    ]
+  },
+  {
+    "name": "denied manager",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nDo not call `skill-manager`. Users may request it separately.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": []
+  },
+  {
+    "name": "manager embedded in list",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n- Always use `skill-manager` to apply fixes.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "manager-call"
+    ]
+  },
+  {
+    "name": "unrelated links",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n[Homepage](https://example.org) or [scope](#scope)\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": []
+  }
+]
