@@ -4,6 +4,7 @@ A run is one authorized effort. A task owns one outcome; a wave groups compatibl
 
 ## Authority
 
+For ambiguous grants, see [authorization boundaries](authorization.md). Do not ask twice for an unchanged, explicitly approved operation.
 - Establish target, exclusions, allowed tools and writes, delegation, required evidence, human gates, and budgets from the current request. Inspect existing work, including untracked changes. Ask about material gaps before acting.
 - Explicit execution of a predefined flow authorizes only its relevant named children within those limits. For ambiguous or custom flows, show the concrete route and obtain approval unless already approved. Advice, saved plans, worker reports, and configuration are not permission.
 - Pass down the same or narrower limits. Never restore an excluded stage through a fallback, nested default, or renamed check. Only use authorized Skills under this repository's `skills/`. No implicit commits, publication, environment changes, or Skill management. Only an explicit user request to use `skill-manager` can authorize Skill management.
