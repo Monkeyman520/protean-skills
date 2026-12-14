@@ -18,7 +18,7 @@ Return a summary inline by default, even when the work directory is obvious. Sav
 
 ## Workflow
 
-1. Match the goal to `.protean/work/<summary>/` or the specified project-local directory. If saving was requested but the destination is missing or ambiguous, ask before writing. Reject paths that escape the project.
+1. Match the goal to `.protean/work/<summary>/` or the specified project-local directory. If the work directory cannot be listed or located from known paths, state that limit instead of guessing directory names. If saving was requested but the destination is missing or ambiguous, ask before writing. Reject paths that escape the project.
 2. Compare the conversation, existing notes, files, and Git status or diff where available. Separate completed, in-progress, and remaining work. Identify uncommitted changes without assuming authorship.
 3. Capture relevant decisions, limits, blockers, failed attempts and causes if known, checks and results, and one concrete next action. Mark unverified items. Past permissions are not transferable.
 4. Link to authoritative files rather than copying plans, secrets, or transcripts. Omit empty sections. Use the project's document language, otherwise the conversation language.

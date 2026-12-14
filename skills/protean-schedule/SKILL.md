@@ -18,7 +18,7 @@ Plan only. Do not start workers, run business tasks, pass checkpoints, or write 
 
 ## Workflow
 
-1. Choose the requested operation:
+1. Choose the single requested operation (do not run a second operation when one satisfies the request):
    - `generate` (default): compute a schedule from task definitions.
    - `validate`: check a supplied schedule without replacing it.
    - `reschedule`: reconcile progress and rebuild only outstanding work.

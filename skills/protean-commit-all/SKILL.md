@@ -27,7 +27,7 @@ Remain under one coordinator. Workers return their changes without Git writes. D
 
 1. Pin worktree, branch, HEAD or agreed initial state, index, working changes, untracked files, and active writers. Compare with the pre-work baseline, relevant task returns, and current exclusions.
 2. Attribute changes per path or hunk. Preserve pre-existing selections unless explicitly included. Inspect sensitive content, generated artifacts, mode changes, hooks, conflicts, and unfinished operations. Stop if ownership or safe isolation is unclear.
-3. Use native Git observations or the optional [snapshot contract](references/snapshot-contract.md) for deterministic state checks. A tool cannot infer ownership, grant authority, or prove behavior.
+3. Use native Git observations or, after reading the [snapshot contract](references/snapshot-contract.md), pipe a UTF-8 JSON request to its stdin-only helper (no CLI flags) for deterministic state checks. A tool cannot infer ownership, grant authority, or prove behavior.
 
 ### Plan and approve
 
