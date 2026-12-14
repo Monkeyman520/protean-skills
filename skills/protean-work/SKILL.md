@@ -33,6 +33,7 @@ Use only the listed Skills under this repository's `skills/`. Honor narrower use
 6. Use `protean-loop` to validate and coordinate selected stages at task, wave, or run scope. Only call `protean-optimize-loop` when explicitly requested. Never silently change the user's workflow.
 7. Show material changes to an approved plan and pause for confirmation. If a capability is missing, disclose a reliable authorized fallback or return blocked. Never claim a missing Skill ran.
    - Only with the corresponding user grant, route precise selection to `protean-stage`, one staged-only commit to `protean-commit`, or approved logical groups to `protean-commit-all`. Resolve Git timing and ownership once, including any Loop stages. Never delegate Git writes to workers.
+   - Only on explicit request, use `protean-reflect` for execution findings, `protean-learn` for reusable guidance, or `protean-evolve` for one analysis, proposal, or evaluation. Reuse any matching Loop stage. Never authorize Skill management or apply recommendations through this route.
 
 ### Dispatch and reconcile
 
@@ -46,6 +47,7 @@ Use only the listed Skills under this repository's `skills/`. Honor narrower use
 ### Preserve progress and close
 
 13. Keep simple state in context. For authorized persistent work, update `progress.md` at meaningful transitions using the [progress template](assets/progress-template.md). Preserve prior evidence and verify actual writes. Only the coordinator writes global records.
+   - At the requested boundary, reconcile relevant evidence before learning. Only the coordinator may save explicitly authorized project lessons. If explicitly included in a Git group, save before its checks and recheck scope. A later save never triggers another commit.
 14. Apply requested final checks to the integrated version. Invalidate affected evidence after edits. If a final local batch was requested, process only outstanding approved groups after the required checks. Verify actual commit IDs and residual work. Never automatically commit progress records or publish.
 15. If a transfer is requested, use `protean-handoff` with explicit output limits. Stop at the agreed endpoint, including an early checkpoint.
 

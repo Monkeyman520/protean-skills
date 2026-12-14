@@ -11,6 +11,9 @@
 | A selected workflow | `protean-loop` validates and applies stage policy for the chosen scope. Use `protean-optimize-loop` only on a specific request, never to apply a silent rewrite. |
 | Eligible group | `protean-wave` dispatches independent packets and returns changes, evidence, live handles, and conflicts. |
 | Authorized local Git operation | `protean-stage` returns exact index changes; `protean-commit` returns one reviewed staged-only commit; `protean-commit-all` plans or executes a bounded batch. Use one route for each effect. |
+| Explicit retrospective | `protean-reflect` returns scoped findings without saving or changing the task. |
+| Explicit lesson request | `protean-learn` extracts or evaluates guidance; require a separate explicit grant for project lesson writes. |
+| Explicit improvement analysis | `protean-evolve` returns a bounded recommendation or effectiveness assessment, never automatic implementation. |
 | Requested transfer | `protean-handoff` prepares the next safe action. Select summary only unless saving is authorized. |
 
 Pass the minimum sources, outcome, restrictions, budget, and requested result. Resolve only named local children. Nested specialists may use their own named steps only inside the current grant. Reject recursion, hidden writes, and reactivation of exclusions. A tool or child failure does not expand scope.
@@ -22,6 +25,13 @@ Work owns both dimensions: Wave manages who can start; Loop governs stage order.
 - **Task:** give each worker its own validated, bounded stage instructions. A worker handles only its permitted local actions, never delegates. When a stage requires another specialist, have the parent route that stage on the same task and snapshot after the worker returns. Keep the task reserved during the transition.
 - **Wave:** after collecting and reconciling a group, run selected integrated checks once. On failure, repair only implicated tasks with permission; then refresh affected checks. Do not repeat successful work by default.
 - **Run:** perform final checks on the combined result and report. A final review may share evidence with an intent check, but neither substitutes for the other.
+
+## Requested learning
+
+- No default development route, saved workflow, completed task, or failed check activates these steps. Resolve the requested endpoint and task, wave, or run boundary before dispatch. Allow only explicitly selected steps within current limits. Use [learning conventions](../../_shared/references/learning.md) when available.
+- At that boundary, reuse the reconciled results and relevant evidence. Include unresolved outcomes accurately. Never infer authority to inspect additional history, run live trials, modify Skills, or start a new cycle. Keep findings separate from scheduler and verification decisions.
+- Workers return drafts. Assign one owner per effect, including any capture inside evolution. Serialize approved lesson writes after checking the destination and active writers. Verify actual changes. A missing required save or unavailable evidence remains unresolved; do not silently substitute a proposal.
+- A grant to save progress or commit code does not cover saving lessons. If the user explicitly includes a lesson in a commit, capture it first and recheck the approved files, evidence, index, and timing. If saved after a commit, report the new change without staging, amending, or automatically committing it.
 
 ## Local Git checkpoints
 
