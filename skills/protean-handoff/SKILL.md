@@ -14,7 +14,7 @@ Current goal, available session evidence, and optional work directory or output 
 ## Scope
 
 Run only on explicit user request or as a named step in an authorized flow. Do not invoke other Skills, manage Skills, or commit.
-Write only the requested handoff. Default to saving `handoff.md` and returning a summary when a single existing work directory is clearly identified; otherwise return a summary only. Never create a work directory implicitly or change `AGENTS.md`.
+Return a summary inline by default, even when the work directory is obvious. Save `handoff.md` only with explicit handoff write authority, including an already approved save step. Honor save-only or both when requested. Never create a work directory implicitly or change `AGENTS.md`.
 
 ## Workflow
 
