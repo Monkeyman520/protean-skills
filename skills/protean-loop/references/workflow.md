@@ -28,6 +28,9 @@
 | `stage` | `protean-stage` selects only authorized files or hunks and verifies the index and protected work. A proposal is not a staged result. |
 | `commit` | `protean-commit` creates one explicitly authorized local commit from the exact reviewed index. No staging. Check actual parent, tree, message, and residual state. |
 | `commit-all` | `protean-commit-all` plans or executes the authorized batch once, in dependency order. Require a reconciled receipt for each due group. No push. |
+| `reflect` | `protean-reflect` returns a read-only retrospective backed by scoped evidence. No history search beyond authorized sources. |
+| `learn` | `protean-learn` returns assessed lessons or a justified no-change result. For a requested save require explicit write authority and a verified result, not just a draft. |
+| `evolve` | `protean-evolve` returns one bounded analysis, proposal, or assessment. Require evidence for any claimed improvement. Never apply the proposal or invoke Skill management. |
 | `human` | Wait for the current user's decision on the identified artifact. Never delegate or automate it. |
 
 Use named specialists only when installed locally and authorized. For unbound capabilities, disclose an equivalent approved basic method or return blocked. Do not assume a future specialist exists. If a particular Skill or independent reviewer is mandatory, a self-check cannot replace it.
@@ -41,6 +44,14 @@ Task stages run inside the assigned boundary. Wave stages inspect integrated out
 Pass the selected scope, current version, exclusions, and remaining budget to testing steps. Keep unchanged-code reruns separate from repairs but charge both to the shared budget. Reuse only equivalent current evidence. Zero matches, skipped requirements, or unresolved instability cannot release a required test gate.
 
 Keep RED inside the TDD stage; branch on the returned stage result, not that intermediate failure. Never append TDD to a normal test stage or repeat implementation by default. If an exclusion prevents a required TDD step, pause rather than substituting another development route.
+
+## Learning boundaries
+
+Require an explicit user request for these stages, directly or as part of an explicitly selected predefined route. Saved graphs alone never enable them. Pass only relevant, redacted evidence from the selected task, reconciled wave, or run. Reuse prior findings rather than repeating child work. Charge nested visits to the same budget.
+
+Workers return drafts and pending saves to the coordinator without advancing a required write gate. Only the authorized owner may persist confirmed project lessons. No automatic Git follow-up. Do not treat a retrospective as a successful task, an assessment as a passed product check, or an unresolved evaluation as proof of improvement.
+
+Reject any path that re-enters evolution, invokes the manager, or turns an improvement suggestion into an automatic change or repair. This is a route and authority check beyond static graph validation. See [learning conventions](../../_shared/references/learning.md).
 
 ## Git boundaries
 
