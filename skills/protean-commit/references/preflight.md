@@ -1,0 +1,7 @@
+# Staged-only preflight
+
+1. Establish the actual root, worktree, target branch, full parent ID, and any ongoing Git operation. Pause on detached HEAD, conflicts, active merge, rebase, revert, cherry-pick, or uncertain locks. An unborn branch needs explicit initial-commit scope. A missing upstream is not permission to fetch or change branches.
+2. Check the whole index against the parent or empty initial state, including additions, deletions, modes, binary changes, and both rename endpoints. Review staged content independently of working files. Preserve unrelated unstaged and untracked work.
+3. Confirm applicable repository gates, branch rules, identity and signing readiness without altering them. Inspect existing hook effects, including formatters, generated files, tests, network calls, and message rewriting. If a required hook would violate restrictions, stop rather than bypass it.
+4. Pin the reviewed index entries and intended message. Path arguments to a normal commit can take working content instead of the staged selection. Never use them to exclude unrelated staged work. If the index is mixed, request a corrected selection.
+5. After the attempt, require exactly one new commit with the expected parent (none for the initial commit), exact candidate tree and approved message. Compare actual branch, index, and residual changes. A hook may rewrite files, alter the message, or fail after other effects. A mismatch is not success; report the actual ID and stop without automatic correction.
