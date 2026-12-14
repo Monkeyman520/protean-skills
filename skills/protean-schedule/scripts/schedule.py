@@ -217,16 +217,22 @@ def calculate(data):
             require(b not in conflicts[a], f"conflict: {a},{b}")
 
     def select(remaining, limit, active=()):
+        # Revisit skipped consumers once their verification peers have a slot.
         group = []
-        for k in order:
-            if len(group) >= limit:
-                break
-            if k in active or k not in remaining or release[k] & remaining:
-                continue
-            if not conflicts[k].intersection(active) and not conflicts[k].intersection(
-                group
-            ):
+        chosen = set(active)
+        while len(group) < limit:
+            before = len(group)
+            for k in order:
+                if len(group) >= limit:
+                    break
+                if k in chosen or k not in remaining or release[k] & remaining:
+                    continue
+                if conflicts[k] & chosen or (ancestors[k] & remaining) - chosen:
+                    continue
                 group.append(k)
+                chosen.add(k)
+            if len(group) == before:
+                break
         return group
 
     def pack(limit):
@@ -256,6 +262,10 @@ def calculate(data):
                 require(not release[k] & remaining, "not ready: " + k)
                 seen.add(k)
             check_group(group)
+            for k in group:
+                require(
+                    not (ancestors[k] & remaining) - seen, "verification deferred: " + k
+                )
             remaining.difference_update(group)
         require(not remaining, "incomplete schedule")
         if "source_fingerprint" not in data:
@@ -265,7 +275,22 @@ def calculate(data):
 
     # Preview assumes current workers finish. Only 'next' accounts for live locks.
     next_group = []
-    if "waiting" not in state.values() and not any(k in checkpoints for k in busy):
+    # A live consumer retains its slot and locks until its providers can finish.
+    # Ignore transient peers that can settle; allow a free slot to be reused.
+    stalled = [k for k in busy if ancestors[k] & pending]
+    while (
+        strategy == "ready"
+        and 0 < len(stalled) < cap
+        and not checkpoints.keys() & set(stalled)
+    ):
+        locks = set().union(*(conflicts[k] for k in stalled))
+        held = [k for k in stalled if ancestors[k] & (set(stalled) | (locks & pending))]
+        if held == stalled:
+            break
+        stalled = held
+    if stalled:
+        warnings.append("verification stall: " + ",".join(stalled))
+    elif "waiting" not in state.values() and not any(k in checkpoints for k in busy):
         if strategy == "ready":
             next_group = select(pending | set(busy), cap - len(busy), busy)
         elif not busy and groups:

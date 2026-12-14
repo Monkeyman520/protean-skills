@@ -28,7 +28,7 @@ Plan only. Do not start workers, run business tasks, pass checkpoints, or write 
 4. Choose `barrier` by default (finish the group first), `ready` (refill free slots), `serial` (one at a time), or `auto` (resolve from available capacity and gates). Distinguish logical concurrency from environment limits.
 5. Follow the [scheduler protocol](references/scheduling.md). Normalize Markdown and YAML into JSON. Use Python first, or JavaScript on request or when Python is unavailable. If neither works, label manual analysis unverified. Never bypass a reported constraint failure by switching engines.
 6. Check coverage, ordering, conflicts, fingerprints, live locks, and blocked branches. Reassess evidence after source changes. Preserve stable IDs, valid results, and user limits. Never remove an edge to force a solution.
-7. Mark unresolved constraints explicitly. Treat proposed waves as a preview, not live assignments. A later coordinator must recheck state, permissions, and verification at dispatch.
+7. Flag verification stalls before dispatch. Preserve compatible same-wave checks; otherwise put providers first. On a live stall, propose a safe reorder, capacity change, or separate integration task for approval. Treat proposed waves as a preview, not live assignments. A later coordinator must recheck state, permissions, and verification at dispatch.
 
 ## Outputs
 

@@ -191,11 +191,20 @@ function calculate(data) {
     }
   }
   function select(remaining, limit, active = []) {
+    // Revisit skipped consumers once their verification peers have a slot.
     const group = [];
-    for (const k of order) {
-      if (group.length >= limit) break;
-      if (active.includes(k) || !remaining.has(k) || overlaps(remaining, release.get(k))) continue;
-      if (!overlaps(conflicts.get(k), active) && !overlaps(conflicts.get(k), group)) group.push(k);
+    const chosen = new Set(active);
+    while (group.length < limit) {
+      const before = group.length;
+      for (const k of order) {
+        if (group.length >= limit) break;
+        if (chosen.has(k) || !remaining.has(k) || overlaps(remaining, release.get(k))) continue;
+        if (overlaps(conflicts.get(k), [...chosen]) ||
+            ancestors.get(k).some(p => remaining.has(p) && !chosen.has(p))) continue;
+        group.push(k);
+        chosen.add(k);
+      }
+      if (group.length === before) break;
     }
     return group;
   }
@@ -229,6 +238,10 @@ function calculate(data) {
         seen.add(k);
       }
       checkGroup(group);
+      for (const k of group) {
+        check(ancestors.get(k).every(p => !remaining.has(p) || seen.has(p)),
+          'verification deferred: ' + k);
+      }
       for (const k of group) remaining.delete(k);
     }
     check(!remaining.size, 'incomplete schedule');
@@ -239,7 +252,17 @@ function calculate(data) {
 
   // Preview assumes current workers finish. Only 'next' accounts for live locks.
   let next = [];
-  if (!Object.values(progress).includes('waiting') && !busy.some(k => tasks.get(k).checkpoint)) {
+  // Keep live consumers' slots and locks until their providers can finish.
+  let stalled = busy.filter(k => overlaps(pending, ancestors.get(k)));
+  while (strategy === 'ready' && stalled.length && stalled.length < cap &&
+         !stalled.some(k => tasks.get(k).checkpoint)) {
+    const held = stalled.filter(k => ancestors.get(k).some(p =>
+      stalled.includes(p) || (pending.has(p) && stalled.some(a => conflicts.get(a).has(p)))));
+    if (held.length === stalled.length) break;
+    stalled = held;
+  }
+  if (stalled.length) warnings.push('verification stall: ' + stalled.join(','));
+  else if (!Object.values(progress).includes('waiting') && !busy.some(k => tasks.get(k).checkpoint)) {
     if (strategy === 'ready') next = select(new Set([...pending, ...busy]), cap - busy.length, busy);
     else if (!busy.length && waves.length) next = waves[0];
   }

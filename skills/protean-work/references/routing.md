@@ -48,4 +48,4 @@ Project progress into the scheduler as a flat map of task ID to status. Keep the
 
 For `barrier` hold the group until required results pass. For `ready` recompute after each settled result using remaining locks and capacity. For `serial` allow one start at a time. With `auto` use the resolved strategy. Never consume every preview group at once.
 
-Before dispatch check that deferred verification can complete without trapping a barrier or consuming the last worker slot. If not, propose a separate integration task and request approval before changing task boundaries. Do not invent a scheduler status or mark implementation alone complete.
+On a `verification stall` warning, hold new starts. Keep active slots and locks reserved until settlement. Before dispatch check that deferred verification can complete without trapping a barrier or consuming the last worker slot. If not, propose a separate integration task and request approval before changing task boundaries. Do not invent a scheduler status or mark implementation alone complete.

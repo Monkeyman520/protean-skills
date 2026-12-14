@@ -132,7 +132,7 @@
   {
     "name": "verify together but release consumer later",
     "input": {"tasks":[{"id":"A","verification_requires":["C"]},{"id":"B","depends_on":["A"]},{"id":"C","depends_on":["X"]},{"id":"X"}]},
-    "expect": {"valid":true,"waves":[["A","X"],["C"],["B"]]}
+    "expect": {"valid":true,"waves":[["X"],["C","A"],["B"]]}
   },
   {
     "name": "checkpoint defined",
@@ -248,5 +248,75 @@
     "name": "dependency completion before active consumer",
     "input": {"tasks":[{"id":"A","depends_on":[]},{"id":"B","depends_on":["A"]},{"id":"C","depends_on":["B"]},{"id":"D","depends_on":["C"]}],"progress":{"B":"running"}},
     "expect": {"valid":false,"errors":["inconsistent progress: B"]}
+  },
+  {
+    "name": "serial verifies provider first",
+    "input": {"strategy":"serial","tasks":[{"id":"A","verification_requires":["B"]},{"id":"B"}]},
+    "expect": {"valid":true,"waves":[["B"],["A"]],"next":["B"]}
+  },
+  {
+    "name": "barrier can verify together",
+    "input": {"tasks":[{"id":"A","verification_requires":["B"]},{"id":"B"}]},
+    "expect": {"valid":true,"waves":[["B","A"]]}
+  },
+  {
+    "name": "ready capacity one",
+    "input": {"tasks":[{"id":"A","verification_requires":["B"]},{"id":"B"}],"strategy":"ready","worker_limit":1},
+    "expect": {"valid":true,"next":["B"]}
+  },
+  {
+    "name": "conflicting verification peers",
+    "input": {"tasks":[{"id":"A","verification_requires":["B"]},{"id":"B","conflicts_with":["A"]}]},
+    "expect": {"valid":true,"waves":[["B"],["A"]]}
+  },
+  {
+    "name": "transitive verification order",
+    "input": {"tasks":[{"id":"A","verification_requires":["B"]},{"id":"B","verification_requires":["C"]},{"id":"C"}],"max_parallel":2},
+    "expect": {"valid":true,"waves":[["C","B"],["A"]]}
+  },
+  {
+    "name": "cannot validate a stranded barrier",
+    "input": {"tasks":[{"id":"A","verification_requires":["B"]},{"id":"B"}],"waves":[["A"],["B"]],"operation":"validate"},
+    "expect": {"valid":false,"errors":["verification deferred: A"]}
+  },
+  {
+    "name": "same wave validation is unordered",
+    "input": {"tasks":[{"id":"A","verification_requires":["B"]},{"id":"B"}],"waves":[["A","B"]],"operation":"validate"},
+    "expect": {"valid":true}
+  },
+  {
+    "name": "ready waits for active provider within one available slot",
+    "input": {"strategy":"ready","progress":{"B":"running"},"tasks":[{"id":"A","verification_requires":["B"]},{"id":"B"}]},
+    "expect": {"valid":true,"next":["A"]}
+  },
+  {
+    "name": "running consumer needs last occupied slot",
+    "input": {"strategy":"ready","progress":{"A":"running"},"tasks":[{"id":"A","verification_requires":["B"]},{"id":"B"}],"worker_limit":1},
+    "expect": {"valid":true,"next":[],"warnings":["verification stall: A"]}
+  },
+  {
+    "name": "live verification conflicts with active lock",
+    "input": {"strategy":"ready","progress":{"A":"running"},"tasks":[{"id":"A","verification_requires":["B"]},{"id":"B","conflicts_with":["A"]}]},
+    "expect": {"valid":true,"next":[],"warnings":["verification stall: A"]}
+  },
+  {
+    "name": "active barrier requires pending provider",
+    "input": {"tasks":[{"id":"A","verification_requires":["B"]},{"id":"B"}],"progress":{"A":"running"}},
+    "expect": {"valid":true,"next":[],"warnings":["verification stall: A"]}
+  },
+  {
+    "name": "ready active consumer admits provider",
+    "input": {"strategy":"ready","progress":{"A":"running"},"tasks":[{"id":"A","verification_requires":["B"]},{"id":"B"}]},
+    "expect": {"valid":true,"next":["B"]}
+  },
+  {
+    "name": "all active slots pinned",
+    "input": {"tasks":[{"id":"A","verification_requires":["B"]},{"id":"B"},{"id":"C","verification_requires":["D"]},{"id":"D"}],"progress":{"A":"running","C":"running"},"strategy":"ready","worker_limit":2},
+    "expect": {"valid":true,"next":[],"warnings":["verification stall: A,C"]}
+  },
+  {
+    "name": "free slot allows serial settlement",
+    "input": {"tasks":[{"id":"A","verification_requires":["B"]},{"id":"B"},{"id":"C","verification_requires":["D"]},{"id":"D"}],"progress":{"A":"running","C":"running"},"strategy":"ready","worker_limit":3},
+    "expect": {"valid":true,"next":["B"],"warnings":[]}
   }
 ]

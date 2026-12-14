@@ -64,6 +64,11 @@ Unknown fields are rejected. Use unique keys. Numeric inputs are integers up to 
 
 Run [Python tests](../tests/test_schedule.py) with `python -B tests/test_schedule.py` and [JavaScript tests](../tests/test_schedule.mjs) with `node tests/test_schedule.mjs`. Both consume the [same cases](../tests/cases.json).
 
+## Verification feasibility
+
+Never start a consumer before hard prerequisites finish. For final checks, reserve providers first, then reconsider consumers that fit the same group without writer conflicts. This is a conservative preview even in ready mode; it does not make verification a hard start edge. Serial execution finishes providers first. Validate supplied groups as unordered sets: reject a pending verification prerequisite stranded in a later group.
+
+When an existing worker needs a pending provider, it still owns its slot and locks. A barrier, checkpoint, exhausted capacity, or incompatible resource can prevent progress. On a `verification stall` warning, hold new starts and reconcile the active work. Consider changing order, increasing approved capacity, or extracting an integration task with approval. The greedy preview cannot prove arbitrary runtime liveness; always recheck live locks before dispatch.
 ## Raw input checks
 
 Pass one UTF-8 JSON document without a BOM. Reject repeated keys at every depth (including equivalent escapes), malformed bytes, unpaired surrogates, and non-finite numbers before trusting any fields. Reject duplicate keys in the original YAML or JSON before normalization too: an already parsed object cannot recover overwritten fields. Both test runners use [raw CLI cases](../tests/cli-cases.json) in addition to object-level tests.
