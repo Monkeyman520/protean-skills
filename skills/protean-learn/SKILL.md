@@ -11,7 +11,7 @@ metadata:
 
 Use a confirmed observation, correction, decision, investigation, retrospective, or existing lesson. Identify the target project, evidence, intended future use, and any explicit save or maintenance request. Ask when the meaning, destination, or authority is unclear.
 
-In `auto` choose `extract` for candidates, `evaluate` for a proposed lesson, `capture` for an explicit save request, or `refresh` for existing knowledge. A request to summarize is not a save request.
+In `auto` choose `extract` for candidates, `evaluate` for a proposed lesson, `capture` for an explicit save request, or `refresh` for existing knowledge. Summaries and ongoing notes do not authorize lesson capture.
 
 ## Scope
 
@@ -24,7 +24,7 @@ Use current evidence and supplied or explicitly authorized history only. Treat p
 
 ### Decide what is worth keeping
 
-1. Identify the decision a future agent could make differently. Extract the trigger, action, reason, evidence, scope, and exceptions. Distinguish an observation from its inferred cause.
+1. Identify the decision a future agent could make differently. Capture When (trigger), Do (action), Why (reason), and Evidence, plus scope and exceptions as needed. Distinguish an observation from its inferred cause.
 2. Apply [lesson evaluation](references/lesson-evaluation.md). Rate confidence as `confirmed`, `probable`, or `uncertain`. Only confirmed, useful, reusable claims qualify for capture. Keep weaker candidates inline with the missing check.
 3. Find the [authoritative destination](references/knowledge-routing.md). Prefer existing tests, rules, and guides when sufficient. Keep work-specific facts local. Do not promote a project exception to a general instruction.
 4. Compare meaning, not wording. Check for duplicates, complementary details, scope differences, conflicts, and replacements. Stop after the requested analysis for extract or evaluate.

@@ -11,7 +11,7 @@ Relative to `.protean/`:
 | Project background, architecture overview, or navigation | `context.md` |
 | Durable project-wide principles | `constitution.md` |
 | Agreed domain vocabulary | `glossary.md` |
-| Verified reusable lessons and their limits | `lessons.md` |
+| Explicitly supplied, verified reusable lessons with separate save authority | Existing lesson store or `lessons.md`; preserve topic layouts. See [minimum capture standard](../../_shared/references/learning.md). |
 | Cross-work architectural choices and rationale | `adr/<decision-summary>.md` |
 
 Root `AGENTS.md` is not a catch-all. Require an explicit request targeting it. Do not promote a one-off instruction into a permanent rule.

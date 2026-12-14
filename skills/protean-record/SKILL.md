@@ -16,6 +16,7 @@ A recording request, relevant conversation or supplied history, and optional wor
 Run only on explicit user request or as a named step in an authorized flow. Do not invoke other Skills, manage Skills, or commit.
 Capture what is known; do not redesign a plan or treat model suggestions as decisions. Never save secrets or raw transcripts. Edit root `AGENTS.md` only when the user explicitly targets it; preserve the registration block.
 
+For lessons, record only explicitly supplied, confirmed, reusable guidance with specific lesson save permission. Require When, Do, Why, and Evidence. Ongoing notes alone do not qualify. Skip semantic duplicates, honor the existing store, and pause on conflicts. Do not extract lessons or change their lifecycle.
 ## Workflow
 
 1. Extract durable changes. Separate confirmed decisions, observed facts, and open proposals. Cite the source when it affects trust. Leave out guesses.

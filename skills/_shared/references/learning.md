@@ -20,6 +20,11 @@ A retrospective explains an observed episode. A lesson tells someone what to do 
 
 A confirmed historical fact can be inapplicable today. Use only active, relevant guidance supported by current conditions. Reassess after material changes, not age alone. Surface conflicts; do not silently replace a decision. Lessons are not policy and cannot restore excluded actions.
 
+## Minimum capture standard
+
+Whether recording a supplied lesson or extracting one, require explicit project lesson save authority. General ongoing notes do not qualify. Keep the trigger (When), concrete action (Do), reason (Why), and supporting Evidence. Confirm truth and reuse, check for equivalent guidance, and preserve the existing store. Return an inline candidate if any requirement is missing.
+
+Recording a supplied lesson does not authorize changing status, merging entries, resolving conflicts, or replacing old advice. Treat those as separately approved maintenance. Never persist sensitive details or temporary grants.
 ## Keep authority separate
 
 Default to inline results. Only an explicit request to save project lessons permits the authorized owner to capture them. Workers return candidates. Use one authoritative destination, normally `.protean/lessons.md`; respect existing topic layouts without automatic migration. See [knowledge conventions](knowledge.md) for project boundaries.
