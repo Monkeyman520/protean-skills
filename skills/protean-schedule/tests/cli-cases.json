@@ -1,0 +1,19 @@
+[
+  {"name":"duplicate root","raw":"{\"tasks\":[],\"tasks\":[{\"id\":\"a\",\"title\":\"review\"}]}","valid":false},
+  {"name":"duplicate nested","raw":"{\"tasks\":[{\"id\":\"a\",\"depends_on\":[\"B\"],\"depends_on\":[]}]}","valid":false},
+  {"name":"escaped duplicate","raw":"{\"tasks\":[{\"id\":\"a\",\"\\u0074itle\":\"different\",\"title\":\"review\"}]}","valid":false},
+  {"name":"non-finite","raw":"{\"tasks\":[{\"id\":\"a\",\"title\":\"review\",\"priority\":NaN}]}","valid":false},
+  {"name":"infinity","raw":"{\"tasks\":[{\"id\":\"a\",\"title\":Infinity}]}","valid":false},
+  {"name":"negative infinity","raw":"{\"tasks\":[{\"id\":\"a\",\"title\":-Infinity}]}","valid":false},
+  {"name":"overflow","raw":"{\"tasks\":[{\"id\":\"a\",\"title\":1e999}]}","valid":false},
+  {"name":"unpaired surrogate","raw":"{\"tasks\":[{\"id\":\"a\",\"title\":\"\\ud800\"}]}","valid":false},
+  {"name":"invalid escape","raw":"{\"tasks\":[{\"id\":\"a\",\"title\":\"\\q\"}]}","valid":false},
+  {"name":"empty","raw":"","valid":false},
+  {"name":"truncated","raw":"{\"tasks\":[{\"id\":\"a\",\"title\":\"review\"}]","valid":false},
+  {"name":"trailing object","raw":"{\"tasks\":[{\"id\":\"a\",\"title\":\"review\"}]}{\"tasks\":[{\"id\":\"a\",\"title\":\"review\"}]}","valid":false},
+  {"name":"normal","raw":"{\"tasks\":[{\"id\":\"a\",\"title\":\"review\"}]}","valid":true},
+  {"name":"unicode","raw":"{\"tasks\":[{\"id\":\"a\",\"title\":\"审核🚀\"}]}","valid":true},
+  {"name":"escaped punctuation","raw":"{\"tasks\":[{\"id\":\"a\",\"title\":\"field } \\\"x\\\": { \\\\ \\\"x\\\":\"}]}","valid":true},
+  {"name":"distinct objects","raw":"{\"tasks\":[{\"id\":\"a\"},{\"id\":\"b\"}]}","valid":true},
+  {"name":"invalid utf8","hex":"7b227461736b73223a5b7b226964223a2261222c227469746c65223a22ff227d5d7d","valid":false}
+]

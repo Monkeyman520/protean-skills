@@ -1,4 +1,5 @@
 """Pure schedule calculation. Read a single JSON request from stdin."""
+
 import hashlib
 import json
 import re
@@ -6,12 +7,23 @@ import sys
 from itertools import combinations
 
 REQUEST = {
-    "tasks", "source", "strategy", "max_parallel", "worker_limit",
-    "operation", "progress", "waves", "source_fingerprint",
+    "tasks",
+    "source",
+    "strategy",
+    "max_parallel",
+    "worker_limit",
+    "operation",
+    "progress",
+    "waves",
+    "source_fingerprint",
 }
 LISTS = [
-    "depends_on", "after", "verification_requires", "conflicts_with",
-    "write_targets", "shared_resources",
+    "depends_on",
+    "after",
+    "verification_requires",
+    "conflicts_with",
+    "write_targets",
+    "shared_resources",
 ]
 FIELDS = set(LISTS) | {"id", "title", "duration", "priority", "checkpoint"}
 RUNTIME = {"progress", "operation", "waves", "source_fingerprint"}
@@ -29,8 +41,11 @@ def check_fields(obj, allowed, kind):
 
 
 def integer(value, minimum=1):
-    return (type(value) in (int, float) and minimum <= value <= 10**9
-            and int(value) == value)
+    return (
+        type(value) in (int, float)
+        and minimum <= value <= 10**9
+        and int(value) == value
+    )
 
 
 def parse(data):
@@ -43,18 +58,26 @@ def parse(data):
     for item in data["tasks"]:
         check_fields(item, FIELDS, "task")
         key = item.get("id")
-        require(isinstance(key, str) and re.fullmatch(r"[A-Za-z0-9_-]+", key), "invalid id")
+        require(
+            isinstance(key, str) and re.fullmatch(r"[A-Za-z0-9_-]+", key), "invalid id"
+        )
         require(key not in tasks, "duplicate: " + key)
         for field in ("title", "checkpoint"):
             if field in item:
-                require(isinstance(item[field], str) and item[field].strip(), f"invalid {field}: {key}")
+                require(
+                    isinstance(item[field], str) and item[field].strip(),
+                    f"invalid {field}: {key}",
+                )
         require(integer(item.get("duration", 1)), "invalid duration: " + key)
         require(integer(item.get("priority", 0), 0), "invalid priority: " + key)
         task = dict(item)
         for field in LISTS:
             values = item.get(field, [])
-            require(isinstance(values, list) and all(isinstance(v, str) and v.strip() for v in values),
-                    f"invalid {field}: {key}")
+            require(
+                isinstance(values, list)
+                and all(isinstance(v, str) and v.strip() for v in values),
+                f"invalid {field}: {key}",
+            )
             task[field] = set(values)
         tasks[key] = task
     for item in data["tasks"]:
@@ -69,8 +92,10 @@ def parse(data):
 def fingerprint(data):
     # Only the request and task records are objects. Their allowed keys are ASCII.
     source = {k: v for k, v in data.items() if k not in RUNTIME}
-    source["tasks"] = [{k: int(v) if isinstance(v, float) else v for k, v in t.items()}
-                       for t in data["tasks"]]
+    source["tasks"] = [
+        {k: int(v) if isinstance(v, float) else v for k, v in t.items()}
+        for t in data["tasks"]
+    ]
     for k in ("worker_limit", "max_parallel"):
         if k in source:
             source[k] = int(source[k])
@@ -79,8 +104,11 @@ def fingerprint(data):
 
 
 def conflict(a, b):
-    if (a["id"] in b["conflicts_with"] or b["id"] in a["conflicts_with"]
-            or a["shared_resources"] & b["shared_resources"]):
+    if (
+        a["id"] in b["conflicts_with"]
+        or b["id"] in a["conflicts_with"]
+        or a["shared_resources"] & b["shared_resources"]
+    ):
         return True
     left = [p.replace("\\", "/").rstrip("/") + "/" for p in a["write_targets"]]
     right = [p.replace("\\", "/").rstrip("/") + "/" for p in b["write_targets"]]
@@ -92,7 +120,9 @@ def graph(tasks):
     needs = {k: starts[k] | t["verification_requires"] for k, t in tasks.items()}
     ancestors = {}
     while len(ancestors) < len(tasks):
-        layer = [k for k in tasks if k not in ancestors and needs[k] <= ancestors.keys()]
+        layer = [
+            k for k in tasks if k not in ancestors and needs[k] <= ancestors.keys()
+        ]
         require(layer, "cycle: " + ",".join(k for k in tasks if k not in ancestors))
         for k in layer:
             ancestors[k] = needs[k].union(*(ancestors[p] for p in needs[k]))
@@ -108,6 +138,7 @@ def metrics(tasks, pending, ancestors, starts):
 
     def longest(options):
         return max((p for p in length if p in options), key=length.get, default=None)
+
     for k in ancestors:
         for parent in ancestors[k]:
             impact[parent] += 1
@@ -120,14 +151,20 @@ def metrics(tasks, pending, ancestors, starts):
         if gate and length[gate] > length[k]:
             length[k], paths[k] = length[gate], paths[gate]
     tip = max(length, key=length.get, default=None)
-    return {"impact": impact, "critical_path": paths.get(tip, []),
-            "critical_duration": length.get(tip) if weighted else None}
+    return {
+        "impact": impact,
+        "critical_path": paths.get(tip, []),
+        "critical_duration": length.get(tip) if weighted else None,
+    }
 
 
 def calculate(data):
     tasks = parse(data)
     operation = data.get("operation", "generate")
-    require(operation in ("generate", "validate", "reschedule", "explain"), "invalid operation")
+    require(
+        operation in ("generate", "validate", "reschedule", "explain"),
+        "invalid operation",
+    )
     strategy = data.get("strategy", "barrier")
     require(strategy in ("barrier", "ready", "serial", "auto"), "invalid strategy")
     digest = fingerprint(data)
@@ -146,8 +183,12 @@ def calculate(data):
     state = data.get("progress", {})
     require(isinstance(state, dict), "invalid progress")
     for k, status in state.items():
-        require(k in tasks and status in ("pending", "running", "completed", "failed", "blocked", "waiting"),
-                "invalid progress: " + k)
+        require(
+            k in tasks
+            and status
+            in ("pending", "running", "completed", "failed", "blocked", "waiting"),
+            "invalid progress: " + k,
+        )
     done = {k for k in tasks if state.get(k) == "completed"}
     busy = [k for k in tasks if state.get(k) == "running"]
     stopped = {k for k in tasks if state.get(k) in ("blocked", "failed")}
@@ -156,11 +197,15 @@ def calculate(data):
         if k in done:
             require(ancestors[k] <= done, "inconsistent progress: " + k)
         if k in busy or state.get(k) == "waiting":
-            require(release[k] <= done and k not in blocked, "inconsistent progress: " + k)
+            require(
+                release[k] <= done and k not in blocked, "inconsistent progress: " + k
+            )
     pending = {k for k in tasks if state.get(k, "pending") == "pending"} - set(blocked)
     order = sorted(tasks, key=lambda k: -tasks[k].get("priority", 0))
     checkpoints = {k: t["checkpoint"] for k, t in tasks.items() if "checkpoint" in t}
-    cap = int(min(data.get("max_parallel", len(tasks)), data.get("worker_limit", len(tasks))))
+    cap = int(
+        min(data.get("max_parallel", len(tasks)), data.get("worker_limit", len(tasks)))
+    )
     if strategy == "auto":
         strategy = "serial" if cap == 1 else "barrier" if checkpoints else "ready"
     if strategy == "serial":
@@ -178,7 +223,9 @@ def calculate(data):
                 break
             if k in active or k not in remaining or release[k] & remaining:
                 continue
-            if not conflicts[k].intersection(active) and not conflicts[k].intersection(group):
+            if not conflicts[k].intersection(active) and not conflicts[k].intersection(
+                group
+            ):
                 group.append(k)
         return group
 
@@ -224,16 +271,28 @@ def calculate(data):
         elif not busy and groups:
             next_group = groups[0]
     result = {
-        "valid": True, "errors": [], "warnings": warnings, "source_fingerprint": digest,
-        "strategy": strategy, "waves": groups, "next": next_group, "blocked": blocked,
-        "checkpoints": checkpoints, "logical_parallel": logical,
+        "valid": True,
+        "errors": [],
+        "warnings": warnings,
+        "source_fingerprint": digest,
+        "strategy": strategy,
+        "waves": groups,
+        "next": next_group,
+        "blocked": blocked,
+        "checkpoints": checkpoints,
+        "logical_parallel": logical,
         "effective_parallel": min(cap, logical),
     }
     result.update(metrics(tasks, pending, ancestors, starts))
     if operation == "explain":
-        result["reasons"] = {k: {"requires": sorted(starts[k]),
-                                 "verification": sorted(tasks[k]["verification_requires"]),
-                                 "conflicts": sorted(conflicts[k])} for k in tasks}
+        result["reasons"] = {
+            k: {
+                "requires": sorted(starts[k]),
+                "verification": sorted(tasks[k]["verification_requires"]),
+                "conflicts": sorted(conflicts[k]),
+            }
+            for k in tasks
+        }
     return result
 
 
@@ -244,9 +303,23 @@ def schedule(data):
         return {"valid": False, "errors": [str(error)]}
 
 
+def unique_object(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate key")
+    return obj
+
+
+def parse_input(raw):
+    data = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
+    # Reject non-finite numbers and lone surrogate escapes, including inside params.
+    json.dumps(data, ensure_ascii=False, allow_nan=False).encode("utf-8")
+    return data
+
+
 if __name__ == "__main__":
     try:
-        request = json.loads(sys.stdin.buffer.read().decode("utf-8"))
+        request = parse_input(sys.stdin.buffer.read())
         result = schedule(request)
     except (ValueError, RecursionError):
         result = {"valid": False, "errors": ["invalid JSON"]}

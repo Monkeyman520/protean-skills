@@ -63,3 +63,7 @@ Unknown fields are rejected. Use unique keys. Numeric inputs are integers up to 
 ## Check the calculators
 
 Run [Python tests](../tests/test_schedule.py) with `python -B tests/test_schedule.py` and [JavaScript tests](../tests/test_schedule.mjs) with `node tests/test_schedule.mjs`. Both consume the [same cases](../tests/cases.json).
+
+## Raw input checks
+
+Pass one UTF-8 JSON document without a BOM. Reject repeated keys at every depth (including equivalent escapes), malformed bytes, unpaired surrogates, and non-finite numbers before trusting any fields. Reject duplicate keys in the original YAML or JSON before normalization too: an already parsed object cannot recover overwritten fields. Both test runners use [raw CLI cases](../tests/cli-cases.json) in addition to object-level tests.
