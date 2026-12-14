@@ -15,7 +15,12 @@
 | `research`, `feedback` | `protean-research` or `protean-feedback` returns cited findings or candidate needs, not decisions. |
 | `ideate`, `decide`, `spec` | `protean-ideate`, `protean-decide`, or `protean-spec` produces alternatives, a recommendation, or a specification. No automatic acceptance or persistence. |
 | `clarify`, `grill`, `questionnaire` | `protean-clarify`, `protean-grill`, or `protean-questionnaire` returns choices or a draft. A draft is not a stakeholder answer. |
-| `test`, `debug` | Use authorized project checks or bounded observation. Return commands, outcomes, or a supported diagnosis. Diagnosis alone does not grant fixes. |
+| `test-plan` | `protean-test-plan` returns selected risks, cases, and expectations. No execution or implicit save. |
+| `test-write` | `protean-test-write` returns requested test assets. Require permitted paths for file edits and separate authority for focused self-checks. No product edits. |
+| `test-run` | `protean-test-run` executes selected existing checks and returns observations and omissions. No authoring or repairs. |
+| `test` | `protean-test` selects and runs relevant existing checks by default. Report gaps; add missing tests only with test-write authority. No product edits. |
+| `tdd` | `protean-tdd` develops one behavior at a time only on an explicit TDD request with authorized test edits as needed, execution, and production changes. Require the intended RED before implementing, then GREEN and rechecks after refactoring. |
+| `debug` | Use authorized project checks or bounded observation. Return a supported diagnosis or unknowns. Diagnosis alone does not grant fixes. |
 | `review`, `check`, `verify` | Inspect the change for defects, compare outcomes with intent, or establish actual evidence, respectively. Keep conclusions distinct, even on a shared snapshot. |
 | `human` | Wait for the current user's decision on the identified artifact. Never delegate or automate it. |
 
@@ -26,5 +31,9 @@ For other actions, require an explicit mapping to a permitted procedure, exact c
 ## Composition
 
 Task stages run inside the assigned boundary. Wave stages inspect integrated output only after group results are reconciled. Run stages assess the full authorized outcome. Keep one owner of dispatch, budgets, and progress; never invoke an enclosing coordinator from a nested workflow.
+
+Pass the selected scope, current version, exclusions, and remaining budget to testing steps. Keep unchanged-code reruns separate from repairs but charge both to the shared budget. Reuse only equivalent current evidence. Zero matches, skipped requirements, or unresolved instability cannot release a required test gate.
+
+Keep RED inside the TDD stage; branch on the returned stage result, not that intermediate failure. Never append TDD to a normal test stage or repeat implementation by default. If an exclusion prevents a required TDD step, pause rather than substituting another development route.
 
 For example, run local checks per task, a compatibility check after integration, and final review once. If a user excludes tests, remove all test invocations, including implicit ones in child defaults. Report the evidence gap rather than claiming the same assurance.
