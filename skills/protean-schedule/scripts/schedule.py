@@ -192,7 +192,9 @@ def calculate(data):
     done = {k for k in tasks if state.get(k) == "completed"}
     busy = [k for k in tasks if state.get(k) == "running"]
     stopped = {k for k in tasks if state.get(k) in ("blocked", "failed")}
-    blocked = [k for k in tasks if k in stopped or ancestors[k] & stopped]
+    affected = {k for k in tasks if k in stopped or ancestors[k] & stopped}
+    verification_blocked = [k for k in busy if k in affected]
+    blocked = [k for k in tasks if k in affected and k not in busy]
     for k in tasks:
         if k in done:
             require(ancestors[k] <= done, "inconsistent progress: " + k)
@@ -304,6 +306,7 @@ def calculate(data):
         "waves": groups,
         "next": next_group,
         "blocked": blocked,
+        "verification_blocked": verification_blocked,
         "checkpoints": checkpoints,
         "logical_parallel": logical,
         "effective_parallel": min(cap, logical),

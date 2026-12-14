@@ -42,3 +42,5 @@ progress:
 ```
 
 Valid statuses are `pending`, `running`, `completed`, `failed`, `blocked`, and `waiting`. Reserve waiting for a global hold. Preserve the reason for a local block separately. A cancelled or unverified result cannot release a consumer. Recheck current evidence before reusing this snapshot.
+
+If a verification provider fails while its consumer is still working, keep the consumer `running` with its handle and locks. Record the affected acceptance check separately; `verification_blocked` is a list in the scheduler response, not a seventh input status. Reconcile actual effects and confirm settlement before releasing resources or recording a local block. A failed hard start prerequisite is not this case.

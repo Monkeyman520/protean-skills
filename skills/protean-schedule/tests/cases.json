@@ -318,5 +318,45 @@
     "name": "free slot allows serial settlement",
     "input": {"tasks":[{"id":"A","verification_requires":["B"]},{"id":"B"},{"id":"C","verification_requires":["D"]},{"id":"D"}],"progress":{"A":"running","C":"running"},"strategy":"ready","worker_limit":3},
     "expect": {"valid":true,"next":["B"],"warnings":[]}
+  },
+  {
+    "name": "failed verification keeps live lock",
+    "input": {"strategy":"ready","tasks":[{"id":"A","verification_requires":["B"],"shared_resources":["db"]},{"id":"B"},{"id":"C"},{"id":"D","depends_on":["A"]},{"id":"E","shared_resources":["db"]}],"progress":{"A":"running","B":"failed"}},
+    "expect": {"valid":true,"blocked":["B","D"],"verification_blocked":["A"],"next":["C"]}
+  },
+  {
+    "name": "active slot not released",
+    "input": {"strategy":"ready","tasks":[{"id":"A","verification_requires":["B"],"shared_resources":["db"]},{"id":"B"},{"id":"C"},{"id":"D","depends_on":["A"]},{"id":"E","shared_resources":["db"]}],"progress":{"A":"running","B":"failed"},"worker_limit":1},
+    "expect": {"valid":true,"blocked":["B","D"],"verification_blocked":["A"],"next":[]}
+  },
+  {
+    "name": "barrier after verification failure",
+    "input": {"strategy":"barrier","tasks":[{"id":"A","verification_requires":["B"],"shared_resources":["db"]},{"id":"B"},{"id":"C"},{"id":"D","depends_on":["A"]},{"id":"E","shared_resources":["db"]}],"progress":{"A":"running","B":"failed"}},
+    "expect": {"valid":true,"blocked":["B","D"],"verification_blocked":["A"],"next":[]}
+  },
+  {
+    "name": "verification blocked root",
+    "input": {"strategy":"ready","tasks":[{"id":"A","verification_requires":["B"],"shared_resources":["db"]},{"id":"B"},{"id":"C"},{"id":"D","depends_on":["A"]},{"id":"E","shared_resources":["db"]}],"progress":{"A":"running","B":"blocked"}},
+    "expect": {"valid":true,"blocked":["B","D"],"verification_blocked":["A"],"next":["C"]}
+  },
+  {
+    "name": "after live owner settles",
+    "input": {"strategy":"ready","tasks":[{"id":"A","verification_requires":["B"],"shared_resources":["db"]},{"id":"B"},{"id":"C"},{"id":"D","depends_on":["A"]},{"id":"E","shared_resources":["db"]}],"progress":{"A":"blocked","B":"failed"}},
+    "expect": {"valid":true,"blocked":["A","B","D"],"verification_blocked":[],"next":["C","E"]}
+  },
+  {
+    "name": "failed hard gate remains invalid",
+    "input": {"strategy":"ready","tasks":[{"id":"A","verification_requires":["B"],"shared_resources":["db"]},{"id":"B"},{"id":"C"},{"id":"D","depends_on":["A"]},{"id":"E","shared_resources":["db"]}],"progress":{"D":"running","A":"failed"}},
+    "expect": {"valid":false,"errors":["inconsistent progress: D"]}
+  },
+  {
+    "name": "global hold does not release unrelated starts",
+    "input": {"strategy":"ready","tasks":[{"id":"A","verification_requires":["B"],"shared_resources":["db"]},{"id":"B"},{"id":"C"},{"id":"D","depends_on":["A"]},{"id":"E","shared_resources":["db"]}],"progress":{"A":"running","B":"failed","C":"waiting"}},
+    "expect": {"valid":true,"blocked":["B","D"],"verification_blocked":["A"],"next":[]}
+  },
+  {
+    "name": "transitive failed verification",
+    "input": {"strategy":"ready","tasks":[{"id":"A","verification_requires":["B"],"shared_resources":["db"]},{"id":"B"},{"id":"C"},{"id":"D","depends_on":["A"]},{"id":"E","shared_resources":["db"]},{"id":"F","verification_requires":["A"]}],"progress":{"A":"running","B":"failed","F":"running"}},
+    "expect": {"valid":true,"blocked":["B","D"],"verification_blocked":["A","F"],"next":["C"]}
   }
 ]

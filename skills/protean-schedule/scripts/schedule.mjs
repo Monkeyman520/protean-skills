@@ -164,7 +164,9 @@ function calculate(data) {
   const done = new Set(ids.filter(k => state.get(k) === 'completed'));
   const busy = ids.filter(k => state.get(k) === 'running');
   const stopped = new Set(ids.filter(k => ['blocked', 'failed'].includes(state.get(k))));
-  const blocked = ids.filter(k => stopped.has(k) || overlaps(stopped, ancestors.get(k)));
+  const affected = ids.filter(k => stopped.has(k) || overlaps(stopped, ancestors.get(k)));
+  const verificationBlocked = affected.filter(k => busy.includes(k));
+  const blocked = affected.filter(k => !busy.includes(k));
   for (const k of ids) {
     if (done.has(k)) check(subset(ancestors.get(k), done), 'inconsistent progress: ' + k);
     if (busy.includes(k) || state.get(k) === 'waiting') {
@@ -267,7 +269,7 @@ function calculate(data) {
     else if (!busy.length && waves.length) next = waves[0];
   }
   const result = { valid: true, errors: [], warnings, source_fingerprint: digest,
-    strategy, waves, next, blocked, checkpoints, logical_parallel: logical,
+    strategy, waves, next, blocked, verification_blocked: verificationBlocked, checkpoints, logical_parallel: logical,
     effective_parallel: Math.min(cap, logical), ...metrics(tasks, pending, ancestors, starts) };
   if (operation === 'explain') {
     result.reasons = Object.fromEntries(ids.map(k => [k, {
