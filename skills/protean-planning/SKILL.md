@@ -42,7 +42,7 @@ Use only the named Skills under this repository's `skills/`. No implementation, 
 | Explicitly authorized durable knowledge | `protean-record` |
 
 4. Pass the smallest useful handoff: source, outcome, settled constraints, checks, unresolved choices, allowed paths, and write limits. Require each step to return its result here. Never pass a proposal as a decision.
-5. For broad investigations, use authorized read-only subagents on distinct questions, then equivalent independent workers if needed. No shared writes. Disclose sequential fallback; stop if mandatory parallelism is unavailable. One coordinator reconciles findings.
+5. Assign one dispatch owner for a broad investigation: this coordinator or the research step, never both. Workers return evidence without further delegation. As owner, use authorized read-only subagents on distinct questions, then equivalent independent workers if needed. No shared writes. Disclose sequential fallback; stop if mandatory parallelism is unavailable. One coordinator reconciles findings.
 6. Reconcile task coverage before scheduling. Use barrier by default. Preserve user constraints and stable IDs. Reject circular dependencies, stale schedules, or unresolved conflicts as execution-ready output.
 7. If a child is missing, disclose it. Substitute only reliable, permitted methods; stop if a required capability or evidence is unavailable. Retry a failed step at most once after a material change.
 

@@ -24,7 +24,8 @@ Choose local inspection, external sources, and independent research workers with
    - `focused`: compare relevant alternatives, constraints, and evidence. This is the usual standalone depth.
    - `deep`: investigate a broad or consequential question from independent angles, including counterevidence.
    - During refinement, start quick. Move to focused only for a material gap. Confirm deep work unless already authorized.
-3. Set a finite time or tool budget. For independent tracks, prefer authorized subagents, then equivalent workers. Give each a distinct question and read-only scope. Disclose sequential fallback; pause if parallelism is mandatory.
+3. Set a finite time or tool budget. As a worker, investigate only your assigned question within the inherited limits. Never dispatch workers, reset the budget, or write shared records. Return further splits to the coordinator.
+   - Only as the authorized dispatch owner: For independent tracks, prefer authorized subagents, then equivalent workers. Give each a distinct question and read-only scope. Disclose sequential fallback; pause if parallelism is mandatory.
 4. Check primary sources, not snippets. Tie important claims to paths, URLs, data, or reproducible observations. Distinguish observed facts from inference. Report unavailable tools and unresolved disagreements.
 5. Stop when evidence answers the question, further work is unlikely to change the answer, or the budget expires. Do not expand into adjacent topics.
 
