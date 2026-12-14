@@ -20,8 +20,11 @@
 | `test-run` | `protean-test-run` executes selected existing checks and returns observations and omissions. No authoring or repairs. |
 | `test` | `protean-test` selects and runs relevant existing checks by default. Report gaps; add missing tests only with test-write authority. No product edits. |
 | `tdd` | `protean-tdd` develops one behavior at a time only on an explicit TDD request with authorized test edits as needed, execution, and production changes. Require the intended RED before implementing, then GREEN and rechecks after refactoring. |
-| `debug` | Use authorized project checks or bounded observation. Return a supported diagnosis or unknowns. Diagnosis alone does not grant fixes. |
-| `review`, `check`, `verify` | Inspect the change for defects, compare outcomes with intent, or establish actual evidence, respectively. Keep conclusions distinct, even on a shared snapshot. |
+| `debug` | `protean-debug` returns causal evidence, uncertainty, and next steps. Meet the requested diagnostic threshold. A repair edge requires a confirmed cause, not merely a completed investigation. |
+| `review` | `protean-review` assesses engineering risks. Require the agreed coverage and independence, no outstanding blockers, and sufficient evidence for mandatory concerns. No fixes. |
+| `check` | `protean-check` compares delivered outcomes and changes with confirmed intent in both directions. Require applicable obligations met, no scope violation, and no unresolved required decision. |
+| `verify` | `protean-verify` assesses the completion claim against current evidence and required approvals at this scope. It does not start a new QA flow, approve work, or set scheduler status. |
+| `simplify` | `protean-simplify` audits or applies a bounded simplification. Audit success covers analysis only. Apply requires explicit edit authority, the requested benefit, and evidence of preserved behavior. |
 | `human` | Wait for the current user's decision on the identified artifact. Never delegate or automate it. |
 
 Use named specialists only when installed locally and authorized. For unbound capabilities, disclose an equivalent approved basic method or return blocked. Do not assume a future specialist exists. If a particular Skill or independent reviewer is mandatory, a self-check cannot replace it.
@@ -35,5 +38,12 @@ Task stages run inside the assigned boundary. Wave stages inspect integrated out
 Pass the selected scope, current version, exclusions, and remaining budget to testing steps. Keep unchanged-code reruns separate from repairs but charge both to the shared budget. Reuse only equivalent current evidence. Zero matches, skipped requirements, or unresolved instability cannot release a required test gate.
 
 Keep RED inside the TDD stage; branch on the returned stage result, not that intermediate failure. Never append TDD to a normal test stage or repeat implementation by default. If an exclusion prevents a required TDD step, pause rather than substituting another development route.
+
+## Quality gates
+
+- Pass the agreed outcome, version, exclusions, evidence, independence requirements, and remaining limits. Keep implementation quality, intent, and proof separate even when they share observations. Independent checks may run concurrently only under the owner's approved dispatch policy on a common snapshot. Never create nested workers or claim self-review as independent.
+- A finished report is not a passed gate. Follow success only for the specified stage outcome and failure only for an observed failure on an approved branch. Stop on `unverified`, `blocked`, `waiting`, or `cancelled`; missing proof is not a failure edge. Keep human decisions with the user.
+- Before any repair, including one reached indirectly, require a confirmed cause for the specific failure, fix authority, and allowed paths. A probable or unknown diagnosis must not advance to repair. An authorized fix is only addressed until rechecked against the original trigger and affected integrated behavior.
+- Never append simplification by default. Prefer it after an initial passing check when selected. After any edits, invalidate affected evidence and approvals, preserve unrelated observations, and require current checks before release. Return gaps rather than inserting unapproved stages.
 
 For example, run local checks per task, a compatibility check after integration, and final review once. If a user excludes tests, remove all test invocations, including implicit ones in child defaults. Report the evidence gap rather than claiming the same assurance.
