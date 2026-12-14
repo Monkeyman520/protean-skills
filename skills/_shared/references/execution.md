@@ -16,6 +16,16 @@ The outer coordinator owns the run, global budget, schedule decisions, integrati
 
 Keep simple runs in context. With persistence authority use the matching `.protean/work/<summary>/`. Keep policy in `loop.md`, order in `waves.md`, current state in `progress.md`, evidence in `verification.md`, and transfer notes in `handoff.md`. Save only authorized changes at meaningful transitions. Preserve unrelated text, use project language or else conversation language, redact secrets, and verify saved content.
 
+## Compact handoffs
+
+Pass only what the next actor needs. A sentence is enough for a simple handoff. Use Markdown, YAML, or JSON when structure helps. These are meanings, not mandatory keys:
+
+- **Objective, scope, sources:** the outcome, boundaries, and reliable inputs.
+- **Constraints, permissions:** exclusions, gates, and explicitly allowed effects. A packet can narrow a grant, never create one.
+- **Expected output, evidence:** the deliverable, how to judge it, and any reusable observations with their versions.
+- **Blockers, remaining budget:** unresolved prerequisites, stop conditions, and limits still available.
+
+Include identity, attempt, workspace, active locks, and owner for concurrent or resumed work. Return actual effects and missing proof, not a copy of the entire conversation.
 ## Three separate signals
 
 1. **Worker result:** `passed`, `failed`, `blocked`, `unverified`, `waiting`, or `cancelled`, with actual changes and evidence. A report alone never releases dependents.

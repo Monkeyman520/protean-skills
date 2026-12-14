@@ -38,12 +38,12 @@ Use only this repository's `skills/`. No implicit writes, delegation, commits, p
    - Select `protean-simplify` only when requested or authorized for a specific need. An audit grants no edits. Prefer a passing baseline before changes and refresh affected checks afterward.
    - Bind explicit local Git stages to `protean-stage`, `protean-commit`, or `protean-commit-all` only with corresponding user authority. No policy adds Git writes by default. A worker hands the stage back to the owner.
    - Only when explicitly requested, bind `reflect` to `protean-reflect`, `learn` to `protean-learn`, or `evolve` to `protean-evolve`. No default or saved policy enables them. Require separate lesson write authority. Never loop back into evolution or use a proposal as an instruction.
-4. For custom actions, require an explicitly approved local Skill, tool operation, command, manual step, or defined procedure. Reject recursive calls, ambiguous ownership, and missing required capabilities. Never reinterpret excluded actions as fallbacks.
+4. Custom actions require an approved local Skill, tool, command, manual step, or procedure. Reject recursive calls, ambiguous ownership, and missing required capabilities. Never reinterpret excluded actions as fallbacks.
 5. Normalize to a graph and apply [control-flow checks](references/control-flow.md) before execution. Use the Python validator by default or Node.js when selected or Python is unavailable. Stop on invalid input. If neither is available, disclose manual review and pause unless equivalent assurance is possible and permitted.
 
 ### Execute within bounds
 
-6. Start at the approved entry. Before each visit check current authority, version, prior effects, gates, and remaining budgets. Reserve a visit before acting. Pass the minimum inputs, permitted effects, and evidence requirements; collect actual results.
+6. Start at the approved entry. Before each visit check current authority, version, prior effects, gates, and remaining budgets. Reserve a visit before acting. Pass the goal, relevant inputs, allowed effects, remaining limits, and expected evidence. Collect actual results.
 7. On a human step, present the exact decision and version, pause, and end the turn. Continue only on a clear, applicable answer. Neither silence nor automated success counts as approval.
 8. Follow the approved success or failure edge only on that observed outcome. Missing authority, cancellation, waiting, unavailable evidence, or a blocker is not a repair instruction. Stop and report unresolved conditions.
 9. Default to two extra repairs per failure branch, 50 total stage visits across the run, and an early stop after two no-progress attempts. Honor explicit limits and parent budgets. Never retry uncertain side effects blindly.
