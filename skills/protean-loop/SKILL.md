@@ -36,6 +36,7 @@ Use only this repository's `skills/`. No implicit writes, delegation, commits, p
    - Bind `tdd` to `protean-tdd` only for explicitly authorized test-driven development. Never infer it from testing, a failed check, or a default policy.
    - For quality stages use `protean-debug` for diagnosis, `protean-review` for engineering risks, `protean-check` for intent, and `protean-verify` for completion evidence. None grants repairs.
    - Select `protean-simplify` only when requested or authorized for a specific need. An audit grants no edits. Prefer a passing baseline before changes and refresh affected checks afterward.
+   - Bind explicit local Git stages to `protean-stage`, `protean-commit`, or `protean-commit-all` only with corresponding user authority. No policy adds Git writes by default. A worker hands the stage back to the owner.
 4. For custom actions, require an explicitly approved local Skill, tool operation, command, manual step, or defined procedure. Reject recursive calls, ambiguous ownership, and missing required capabilities. Never reinterpret excluded actions as fallbacks.
 5. Normalize to a graph and apply [control-flow checks](references/control-flow.md) before execution. Use the Python validator by default or Node.js when selected or Python is unavailable. Stop on invalid input. If neither is available, disclose manual review and pause unless equivalent assurance is possible and permitted.
 

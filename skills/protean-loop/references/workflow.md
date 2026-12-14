@@ -25,6 +25,9 @@
 | `check` | `protean-check` compares delivered outcomes and changes with confirmed intent in both directions. Require applicable obligations met, no scope violation, and no unresolved required decision. |
 | `verify` | `protean-verify` assesses the completion claim against current evidence and required approvals at this scope. It does not start a new QA flow, approve work, or set scheduler status. |
 | `simplify` | `protean-simplify` audits or applies a bounded simplification. Audit success covers analysis only. Apply requires explicit edit authority, the requested benefit, and evidence of preserved behavior. |
+| `stage` | `protean-stage` selects only authorized files or hunks and verifies the index and protected work. A proposal is not a staged result. |
+| `commit` | `protean-commit` creates one explicitly authorized local commit from the exact reviewed index. No staging. Check actual parent, tree, message, and residual state. |
+| `commit-all` | `protean-commit-all` plans or executes the authorized batch once, in dependency order. Require a reconciled receipt for each due group. No push. |
 | `human` | Wait for the current user's decision on the identified artifact. Never delegate or automate it. |
 
 Use named specialists only when installed locally and authorized. For unbound capabilities, disclose an equivalent approved basic method or return blocked. Do not assume a future specialist exists. If a particular Skill or independent reviewer is mandatory, a self-check cannot replace it.
@@ -38,6 +41,14 @@ Task stages run inside the assigned boundary. Wave stages inspect integrated out
 Pass the selected scope, current version, exclusions, and remaining budget to testing steps. Keep unchanged-code reruns separate from repairs but charge both to the shared budget. Reuse only equivalent current evidence. Zero matches, skipped requirements, or unresolved instability cannot release a required test gate.
 
 Keep RED inside the TDD stage; branch on the returned stage result, not that intermediate failure. Never append TDD to a normal test stage or repeat implementation by default. If an exclusion prevents a required TDD step, pause rather than substituting another development route.
+
+## Git boundaries
+
+A stage name or saved graph grants no permission. Resolve whether the requested outcome is inspection, a proposal, staging, or actual local commits. Never treat a draft as a completed write. Stop for missing authorization; an approval gate must precede the protected effect.
+
+Use one Git writer. A worker returns the pending boundary to its parent without staging, committing, or advancing the graph. The authorized coordinator reconciles the snapshot and applies the selected step once. If the run already schedules the same effect, assign a single owner before starting. Do not invoke an enclosing coordinator or duplicate a batch.
+
+Serialize index and target ref changes. Preserve unrelated selections. A hook failure, timeout, drift, or unexpected commit requires reconciliation before any transition or retry. A generic repair edge cannot authorize Git recovery, history edits, branch operations, hook bypass, or publication. See [Git conventions](../../_shared/references/git.md) for handoffs.
 
 ## Quality gates
 
