@@ -153,12 +153,36 @@ export function validate(flow) {
   }
 }
 
+function parseInput(bytes) {
+  // Preserve a leading BOM so JSON.parse rejects it like Python's UTF-8 decoder.
+  const raw = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
+  const data = JSON.parse(raw);
+  // After syntax validation, scan complete string tokens before trusting the
+  // collapsed object. Each object has its own set of decoded property names.
+  const stack = [];
+  for (const match of raw.matchAll(/"(?:[^"\\]|\\.)*"(\s*:)?|[{}]|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g)) {
+    const [token, colon] = match;
+    if (token === '{') stack.push(new Set());
+    else if (token === '}') stack.pop();
+    else if (token.startsWith('"')) {
+      const value = JSON.parse(colon ? token.slice(0, -colon.length) : token);
+      if (/[\uD800-\uDFFF]/u.test(value)) throw new SyntaxError('invalid Unicode');
+      if (colon) {
+        const keys = stack.at(-1);
+        if (keys.has(value)) throw new SyntaxError('duplicate key');
+        keys.add(value);
+      }
+    } else if (!Number.isFinite(Number(token))) throw new SyntaxError('invalid number');
+  }
+  return data;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   let result;
   try {
-    result = validate(JSON.parse(readFileSync(0, 'utf8')));
+    result = validate(parseInput(readFileSync(0)));
   } catch (err) {
-    if (!(err instanceof SyntaxError)) throw err;
+    if (!(err instanceof SyntaxError) && err.code !== 'ERR_ENCODING_INVALID_ENCODED_DATA') throw err;
     result = { valid: false, errors: ['invalid JSON'] };
   }
   console.log(JSON.stringify(result));

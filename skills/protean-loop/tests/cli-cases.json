@@ -1,0 +1,20 @@
+[
+  {"name":"duplicate root","raw":"{\"entry\":\"b\",\"entry\":\"a\",\"steps\":[{\"id\":\"a\",\"action\":\"review\"}]}","valid":false},
+  {"name":"duplicate nested","raw":"{\"entry\":\"a\",\"steps\":[{\"id\":\"a\",\"action\":\"human\",\"action\":\"review\"}]}","valid":false},
+  {"name":"escaped duplicate","raw":"{\"entry\":\"a\",\"steps\":[{\"id\":\"a\",\"\\u0061ction\":\"different\",\"action\":\"review\"}]}","valid":false},
+  {"name":"non-finite","raw":"{\"entry\":\"a\",\"steps\":[{\"id\":\"a\",\"action\":\"review\",\"params\":{\"a\":NaN}}]}","valid":false},
+  {"name":"infinity","raw":"{\"entry\":\"a\",\"steps\":[{\"id\":\"a\",\"action\":Infinity}]}","valid":false},
+  {"name":"negative infinity","raw":"{\"entry\":\"a\",\"steps\":[{\"id\":\"a\",\"action\":-Infinity}]}","valid":false},
+  {"name":"overflow","raw":"{\"entry\":\"a\",\"steps\":[{\"id\":\"a\",\"action\":1e999}]}","valid":false},
+  {"name":"unpaired surrogate","raw":"{\"entry\":\"a\",\"steps\":[{\"id\":\"a\",\"action\":\"\\ud800\"}]}","valid":false},
+  {"name":"invalid escape","raw":"{\"entry\":\"a\",\"steps\":[{\"id\":\"a\",\"action\":\"\\q\"}]}","valid":false},
+  {"name":"empty","raw":"","valid":false},
+  {"name":"truncated","raw":"{\"entry\":\"a\",\"steps\":[{\"id\":\"a\",\"action\":\"review\"}]","valid":false},
+  {"name":"trailing object","raw":"{\"entry\":\"a\",\"steps\":[{\"id\":\"a\",\"action\":\"review\"}]}{\"entry\":\"a\",\"steps\":[{\"id\":\"a\",\"action\":\"review\"}]}","valid":false},
+  {"name":"normal","raw":"{\"entry\":\"a\",\"steps\":[{\"id\":\"a\",\"action\":\"review\"}]}","valid":true},
+  {"name":"unicode","raw":"{\"entry\":\"a\",\"steps\":[{\"id\":\"a\",\"action\":\"审核🚀\"}]}","valid":true},
+  {"name":"escaped punctuation","raw":"{\"entry\":\"a\",\"steps\":[{\"id\":\"a\",\"action\":\"field } \\\"x\\\": { \\\\ \\\"x\\\":\"}]}","valid":true},
+  {"name":"distinct objects","raw":"{\"entry\":\"a\",\"steps\":[{\"id\":\"a\",\"action\":\"test\",\"on_success\":\"b\"},{\"id\":\"b\",\"action\":\"test\"}]}","valid":true},
+  {"name":"duplicate in params","raw":"{\"entry\":\"a\",\"steps\":[{\"id\":\"a\",\"action\":\"review\",\"params\":{\"x\":[{\"key\":1,\"key\":2}]}}]}","valid":false},
+  {"name":"invalid utf8","hex":"7b22656e747279223a2261222c227374657073223a5b7b226964223a2261222c22616374696f6e223a22ff227d5d7d","valid":false}
+]

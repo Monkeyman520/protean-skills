@@ -25,3 +25,7 @@ Reserve against both local and shared limits. Keep counters across retries and p
 At a human gate present the artifact version, exact question, and held work. Stop without polling. An explicit rejection may lead to approved rework, never approval. Invalidate approval when the material it covered changes. A previous visit to the gate is not sufficient after a revision.
 
 Tests: [Python](../tests/test_validate.py) and [JavaScript](../tests/test_validate.mjs) use the [same cases](../tests/cases.json). Run `python -B tests/test_validate.py` and `node tests/test_validate.mjs` from this Skill directory.
+
+## Raw input checks
+
+Pass one UTF-8 JSON document without a BOM. Reject repeated keys at every depth (including equivalent escapes), malformed bytes, unpaired surrogates, and non-finite numbers before trusting any fields. Reject duplicate keys in the original YAML or JSON before normalization too: an already parsed object cannot recover overwritten fields. Both test runners use [raw CLI cases](../tests/cli-cases.json) in addition to object-level tests.

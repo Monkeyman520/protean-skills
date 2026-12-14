@@ -1,12 +1,20 @@
 """Validate a JSON workflow graph. No actions, commands, or templates are executed."""
+
 import json
 import re
 import sys
 from collections import deque
 
 FLOW_KEYS = {"name", "scope", "entry", "max_steps", "steps", "required_approvals"}
-STEP_KEYS = {"id", "action", "params", "on_success", "on_failure",
-             "max_attempts", "requires_approval"}
+STEP_KEYS = {
+    "id",
+    "action",
+    "params",
+    "on_success",
+    "on_failure",
+    "max_attempts",
+    "requires_approval",
+}
 ID = re.compile(r"[A-Za-z0-9_-]+")
 SUCCESS = None  # No user-supplied ID can equal this vertex.
 
@@ -27,8 +35,9 @@ def identifier(value):
 
 
 def positive(value):
-    return (type(value) in (int, float) and 1 <= value <= 2**53 - 1
-            and int(value) == value)
+    return (
+        type(value) in (int, float) and 1 <= value <= 2**53 - 1 and int(value) == value
+    )
 
 
 def nonempty(value):
@@ -95,8 +104,12 @@ def check_approvals(flow, steps, graph, humans):
     protected = {gate: [] for gate in humans}
 
     def assign(gates, destination, field):
-        require(isinstance(gates, list) and all(map(identifier, gates))
-                and len(gates) == len(set(gates)), "invalid " + field)
+        require(
+            isinstance(gates, list)
+            and all(map(identifier, gates))
+            and len(gates) == len(set(gates)),
+            "invalid " + field,
+        )
         for gate in gates:
             require(gate in protected, "invalid gate: " + gate)
             protected[gate].append(destination)
@@ -111,7 +124,10 @@ def check_approvals(flow, steps, graph, humans):
         without_approval[gate] = graph[gate][1:]
         reachable = distances(without_approval, flow["entry"])
         for target in destinations:
-            require(target not in reachable, f"approval bypass: {gate} -> {target or 'success'}")
+            require(
+                target not in reachable,
+                f"approval bypass: {gate} -> {target or 'success'}",
+            )
 
 
 def analyze(flow):
@@ -139,9 +155,14 @@ def analyze(flow):
     humans = [k for k, step in steps.items() if step["action"] == "human"]
     check_approvals(flow, steps, graph, humans)
     return {
-        "valid": True, "errors": [], "entry": flow["entry"],
-        "scope": flow.get("scope", "task"), "max_steps": budget,
-        "stage_count": len(steps), "bounded_steps": bounded, "human_steps": humans,
+        "valid": True,
+        "errors": [],
+        "entry": flow["entry"],
+        "scope": flow.get("scope", "task"),
+        "max_steps": budget,
+        "stage_count": len(steps),
+        "bounded_steps": bounded,
+        "human_steps": humans,
     }
 
 
@@ -152,9 +173,23 @@ def validate(flow):
         return {"valid": False, "errors": [str(error)]}
 
 
+def unique_object(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate key")
+    return obj
+
+
+def parse_input(raw):
+    data = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
+    # Reject non-finite numbers and lone surrogate escapes, including inside params.
+    json.dumps(data, ensure_ascii=False, allow_nan=False).encode("utf-8")
+    return data
+
+
 if __name__ == "__main__":
     try:
-        result = validate(json.loads(sys.stdin.buffer.read().decode("utf-8")))
+        result = validate(parse_input(sys.stdin.buffer.read()))
     except (ValueError, RecursionError):
         result = {"valid": False, "errors": ["invalid JSON"]}
     print(json.dumps(result))
