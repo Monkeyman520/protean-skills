@@ -1,0 +1,185 @@
+{
+  "invalid": [
+    {
+      "name": "malformed",
+      "raw": "{",
+      "error": "invalid_input"
+    },
+    {
+      "name": "duplicate key",
+      "raw": "{\"op\":\"snapshot\",\"op\":\"snapshot\"}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "array",
+      "raw": "[]",
+      "error": "invalid_input"
+    },
+    {
+      "name": "null",
+      "raw": "null",
+      "error": "invalid_input"
+    },
+    {
+      "name": "unknown operation",
+      "raw": "{\"op\":\"add\"}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "unexpected arguments",
+      "raw": "{\"op\":\"snapshot\",\"command\":\"test\"}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "missing field",
+      "raw": "{\"op\":\"verify\"}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "malformed receipt",
+      "raw": "{\"op\":\"verify\",\"receipt\":[]}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "uppercase token",
+      "raw": "{\"op\":\"compare\",\"fingerprint\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "bad fingerprint",
+      "raw": "{\"op\":\"compare\",\"fingerprint\":42}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "unsafe selection 0",
+      "raw": "{\"op\":\"validate\",\"fingerprint\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"paths\":[],\"message\":\"first\"}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "unsafe selection 1",
+      "raw": "{\"op\":\"validate\",\"fingerprint\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"paths\":[\"/a\"],\"message\":\"first\"}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "unsafe selection 2",
+      "raw": "{\"op\":\"validate\",\"fingerprint\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"paths\":[\".\"],\"message\":\"first\"}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "unsafe selection 3",
+      "raw": "{\"op\":\"validate\",\"fingerprint\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"paths\":[\"a/../b\"],\"message\":\"first\"}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "unsafe selection 4",
+      "raw": "{\"op\":\"validate\",\"fingerprint\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"paths\":[\"a//b\"],\"message\":\"first\"}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "unsafe selection 5",
+      "raw": "{\"op\":\"validate\",\"fingerprint\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"paths\":[\".GiT/config\"],\"message\":\"first\"}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "unsafe selection 6",
+      "raw": "{\"op\":\"validate\",\"fingerprint\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"paths\":[\"a\",\"a\"],\"message\":\"first\"}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "unsafe selection 7",
+      "raw": "{\"op\":\"validate\",\"fingerprint\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"paths\":[\"C:/x\"],\"message\":\"first\"}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "unsafe selection 8",
+      "raw": "{\"op\":\"validate\",\"fingerprint\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"paths\":[\"a\\\\x\"],\"message\":\"first\"}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "unsafe selection 9",
+      "raw": "{\"op\":\"validate\",\"fingerprint\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"paths\":[\"\\u0000\"],\"message\":\"first\"}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "unsafe selection 10",
+      "raw": "{\"op\":\"validate\",\"fingerprint\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"paths\":[2],\"message\":\"first\"}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "bad message 0",
+      "raw": "{\"op\":\"validate\",\"fingerprint\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"paths\":[\"a\"],\"message\":\"\"}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "bad message 1",
+      "raw": "{\"op\":\"validate\",\"fingerprint\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"paths\":[\"a\"],\"message\":\"  \"}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "bad message 2",
+      "raw": "{\"op\":\"validate\",\"fingerprint\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"paths\":[\"a\"],\"message\":\"one\\n\"}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "bad message 3",
+      "raw": "{\"op\":\"validate\",\"fingerprint\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"paths\":[\"a\"],\"message\":\"a\\rb\"}",
+      "error": "invalid_input"
+    },
+    {
+      "name": "bad message 4",
+      "raw": "{\"op\":\"validate\",\"fingerprint\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"paths\":[\"a\"],\"message\":\"abc\\u0000d\"}",
+      "error": "invalid_input"
+    }
+  ],
+  "states": [
+    {
+      "label": "unborn",
+      "head": null,
+      "staged": [],
+      "unstaged": [],
+      "untracked": [],
+      "partial": [],
+      "blocked": []
+    },
+    {
+      "label": "candidate",
+      "staged": [
+        "-a file",
+        "汉字.bin"
+      ],
+      "unstaged": [
+        "-a file"
+      ],
+      "untracked": [
+        "outside"
+      ],
+      "partial": [
+        "-a file"
+      ]
+    },
+    {
+      "label": "after commit",
+      "staged": [],
+      "unstaged": [
+        "-a file"
+      ],
+      "untracked": [
+        "outside"
+      ],
+      "partial": []
+    },
+    {
+      "label": "rename and delete",
+      "staged": [
+        "-a file",
+        "moved",
+        "汉字.bin"
+      ],
+      "unstaged": [],
+      "untracked": [
+        "outside"
+      ],
+      "partial": []
+    }
+  ]
+}
