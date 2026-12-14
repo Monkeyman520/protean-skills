@@ -10,6 +10,7 @@
 | Tasks, saved waves, or revised progress | `protean-schedule` checks eligibility, constraints, and drift. Explicitly reschedule only after impact review and within authority. |
 | A selected workflow | `protean-loop` validates and applies stage policy for the chosen scope. Use `protean-optimize-loop` only on a specific request, never to apply a silent rewrite. |
 | Eligible group | `protean-wave` dispatches independent packets and returns changes, evidence, live handles, and conflicts. |
+| Authorized local Git operation | `protean-stage` returns exact index changes; `protean-commit` returns one reviewed staged-only commit; `protean-commit-all` plans or executes a bounded batch. Use one route for each effect. |
 | Requested transfer | `protean-handoff` prepares the next safe action. Select summary only unless saving is authorized. |
 
 Pass the minimum sources, outcome, restrictions, budget, and requested result. Resolve only named local children. Nested specialists may use their own named steps only inside the current grant. Reject recursion, hidden writes, and reactivation of exclusions. A tool or child failure does not expand scope.
@@ -21,6 +22,15 @@ Work owns both dimensions: Wave manages who can start; Loop governs stage order.
 - **Task:** give each worker its own validated, bounded stage instructions. A worker handles only its permitted local actions, never delegates. When a stage requires another specialist, have the parent route that stage on the same task and snapshot after the worker returns. Keep the task reserved during the transition.
 - **Wave:** after collecting and reconciling a group, run selected integrated checks once. On failure, repair only implicated tasks with permission; then refresh affected checks. Do not repeat successful work by default.
 - **Run:** perform final checks on the combined result and report. A final review may share evidence with an intent check, but neither substitutes for the other.
+
+## Local Git checkpoints
+
+- Before dispatch, capture the relevant baseline when possible. Reconcile owned, pre-existing, mixed, external, unknown, and excluded changes against actual task results. If attribution is unclear, ask before selection. No development policy, saved document, or verification result grants Git writes.
+- Resolve timing independently from grouping. With a local batch grant default to `timing: final`, `grouping: logical`, `approval: auto`, `verification: auto`, and `staged_policy: preserve`. Accept task, wave, single, custom, or automatic grouping as agreed. Explicit inclusion of prior staged work must be bounded.
+- For `task`, collect and inspect the eligible task and required dependencies first. For `wave`, wait for reconciliation and required integration checks. For `checkpoint`, use the named boundary. For `final`, check the combined target before closing. For `manual`, stop at a proposal until explicitly instructed. Clarify incompatible timing and grouping.
+- Reserve the index, target ref, affected paths, and hook resources for the coordinator. Serialize writes even after parallel work. If a worker reaches a Git stage, keep the task reserved and reconcile the handoff before acting. Defer to a safe boundary only if policy permits; stop if strict timing cannot be met.
+- Recheck branch, version, index, protected work, and approvals before each effect. Respect the selected content, final, or per-commit checks. Combined tests are not automatically evidence for intermediate commits. Use an existing Loop stage or direct routing, never both for the same effect.
+- Reconcile history and outstanding side effects after interruption. Preserve successful groups; resume at the first verified unmet obligation. Keep full IDs, pending groups, and verification gaps in context or authorized progress records. Never feed bookkeeping edits back into the batch. See [Git conventions](../../_shared/references/git.md).
 
 ## Admit work
 
