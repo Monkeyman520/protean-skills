@@ -5,32 +5,30 @@ metadata:
   type: atomic
 ---
 
-# Complete one work unit
+# Goal
+
+Deliver one authorized outcome that meets the acceptance conditions without disturbing unrelated work. A completed edit alone is not success.
 
 ## Inputs
 
-One bounded goal, source or task ID, allowed changes, exclusions, acceptance conditions, and applicable checks. A conversation is enough. For delegated work, keep the run, wave, task, and attempt identity.
+Use the request, plan step or worker packet, workspace, allowed changes, exclusions and required checks. Keep delegated run, wave, task and attempt IDs. Ask or return a blocker for conflicting requirements, missing authority or an unclear target.
+
+# Constraints
 
 ## Scope
 
-Run only on explicit user request or as a named step in an authorized flow. Do not invoke other Skills, manage Skills, or commit.
-Act as a single worker. Do not dispatch workers, edit coordinator records, or expand the assignment. Respect the caller's stage limits. A request for a plan or advice alone does not authorize changes.
+Run only on explicit request or as a named step in an authorized flow. Advice or planning grants no edits. As one worker, never dispatch workers, invoke or manage Skills, edit coordinator records, or commit.
 
 ## Workflow
 
-1. Establish the intended result, workspace, allowed effects, and evidence needed. Ask or return a blocker for conflicting requirements, missing authority, or an unclear target.
-2. Inspect only necessary sources, current state, existing changes, and local conventions. On resumption, distinguish completed effects from remaining work. Preserve unrelated edits and never reset a workspace to get a clean start.
-3. Make the smallest coherent change. Include tests or documentation when part of the assignment. For non-code work, create the requested deliverable, not a new process around it.
-4. If the work needs a different contract, new write target, shared resource, or another owner's area, stop before crossing the boundary. Report the dependency and any partial result.
-5. Inspect the actual change, including new files. When permitted, run focused verification against the acceptance conditions, such as relevant unit tests, compilation, or a direct artifact check. Do not start a full QA cycle or run excluded checks.
-6. Distinguish a new defect from a baseline failure or unavailable prerequisite. Retry only within the caller's budget and authority, never repeat uncertain side effects. Return control after this unit.
+Inspect relevant sources, conventions and existing changes. On resume, reconcile previous effects before continuing. Choose the smallest coherent change, including tests or documentation when assigned. Never reset the workspace or overwrite unrelated work.
+
+Respect [execution limits](../_shared/references/execution.md) and the caller's [remaining budget](../_shared/references/wish-driven.md). Stop if the work requires a different contract, new write target, unapproved shared resource or another owner's area. Report the dependency and partial result. Retry only understood, authorized failures; never repeat uncertain effects. Return after this unit.
+
+# Verification
+
+Inspect actual changes including new files. Where permitted, choose a focused check that distinguishes the requested behavior from the original gap. Respect required checks and exclusions; do not launch broad QA. Separate regressions from baseline failures and missing prerequisites.
 
 ## Outputs
 
-Lead in simple Chinese with what changed or what stopped progress. Include scope, paths, actual checks and outcomes, omitted checks, risks, and the next decision.
-
-For a worker packet, return its identity and one result: `passed` with sufficient evidence, `failed` for a demonstrated failure, `blocked` for an unmet prerequisite, `unverified` for missing proof, `waiting` for a decision, or `cancelled` after confirmed cancellation. Do not declare the overall run complete.
-
-## Supporting Files
-
-- For authority, state, and handoffs, see [execution conventions](../_shared/references/execution.md) if available.
+Lead in simple Chinese with the result, paths, checks and observations, omissions, risks and next decision. For delegated work return the packet identity and one status: `passed` with proof, `failed` for demonstrated failure, `blocked` for missing prerequisites, `unverified` for missing proof, `waiting` for a decision or `cancelled` after confirmation. Never declare the whole run complete.
