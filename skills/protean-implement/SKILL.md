@@ -7,28 +7,30 @@ metadata:
 
 # Goal
 
-Deliver one authorized outcome that meets the acceptance conditions without disturbing unrelated work. A completed edit alone is not success.
+Deliver one verified outcome without disturbing unrelated work.
 
 ## Inputs
 
-Use the request, plan step or worker packet, workspace, allowed changes, exclusions and required checks. Keep delegated run, wave, task and attempt IDs. Ask or return a blocker for conflicting requirements, missing authority or an unclear target.
+Use the request, plan step or packet: target, workspace, allowed changes, exclusions and acceptance checks. Keep delegated run, wave, task and attempt IDs.
 
 # Constraints
 
 ## Scope
 
-Run only on explicit request or as a named step in an authorized flow. Advice or planning grants no edits. As one worker, never dispatch workers, invoke or manage Skills, edit coordinator records, or commit.
+Run only on explicit request or as a named step in an authorized flow. Advice and plans grant no edits. Never delegate, invoke or manage Skills, edit coordinator records or commit.
 
 ## Workflow
 
-Inspect relevant sources, conventions and existing changes. On resume, reconcile previous effects before continuing. Choose the smallest coherent change, including tests or documentation when assigned. Never reset the workspace or overwrite unrelated work.
+If the target is unclear or the request conflicts with permissions, state the conflict, ask only for the missing decision or grant and stop.
 
-Respect [execution limits](../_shared/references/execution.md) and the caller's [remaining budget](../_shared/references/wish-driven.md). Stop if the work requires a different contract, new write target, unapproved shared resource or another owner's area. Report the dependency and partial result. Retry only understood, authorized failures; never repeat uncertain effects. Return after this unit.
+Inspect only relevant sources, conventions and existing work. Reconcile prior effects on resume. Make the smallest coherent change, including assigned tests or docs. Never reset the workspace or overwrite unrelated work. Stop before crossing a contract, path, resource or ownership boundary; report the dependency and partial result.
+
+Respect remaining stage and effort limits. Consult [execution rules](../_shared/references/execution.md) for recovery or retries and [budget guidance](../_shared/references/wish-driven.md) for unclear limits. Retry only understood, authorized failures; never replay uncertain effects.
 
 # Verification
 
-Inspect actual changes including new files. Where permitted, choose a focused check that distinguishes the requested behavior from the original gap. Respect required checks and exclusions; do not launch broad QA. Separate regressions from baseline failures and missing prerequisites.
+Inspect actual changes, including new files. Honor required checks and exclusions. Reuse equivalent proof for the same version. Prefer a permitted focused check over broad QA. Separate regressions, baseline failures and missing prerequisites.
 
 ## Outputs
 
-Lead in simple Chinese with the result, paths, checks and observations, omissions, risks and next decision. For delegated work return the packet identity and one status: `passed` with proof, `failed` for demonstrated failure, `blocked` for missing prerequisites, `unverified` for missing proof, `waiting` for a decision or `cancelled` after confirmation. Never declare the whole run complete.
+In simple Chinese give the result, paths, observed results, gaps, risks and any next decision once. For a packet include its IDs and one status: `passed` with proof, `failed` for demonstrated failure, `blocked` for missing prerequisites, `unverified` for missing proof, `waiting` for a decision or `cancelled` after confirmation. Never declare the whole run complete.
