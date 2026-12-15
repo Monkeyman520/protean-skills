@@ -6,6 +6,15 @@
 - Check the proposed end state of the whole batch. Reject conflicting operations, missing child Skills, and circular delegation. Resolve overlaps before editing.
 - For creation, the target directory must not already exist, even under a different letter case. For updates, preserve the user's existing changes. For deletion, recheck references and the target directory's status, including untracked files. Stop and explain if you find a conflict or a new file.
 
+## Design Review for New or Revised Collection Skills
+
+Apply [wish-driven design](../../_shared/references/wish-driven.md) within the approved scope. For new Skills and approved conversions, use `# Goal` (Inputs), `# Constraints` (Scope and Workflow), and `# Verification` (Outputs). Retain the four subsection headings in the [template](../assets/skill-template.md). Do not migrate unrelated content.
+
+- **Goal:** Can a reader tell what improves, for whom, and what takes priority?
+- **Constraints:** Can the model choose a method while respecting mandatory steps, effort limits, approvals, and safe stops? Can it finish early without skipping required checks? Children and retries must not reset a budget.
+- **Verification:** Identify a success case and a plausible near miss. Would the required evidence distinguish them? Missing proof must remain explicit.
+- **Feedback, if relevant:** Check both unchanged and newly satisfied reconsideration conditions. Require new evidence before resurfacing a deferred suggestion. Never infer history access or persistence.
+
 ## After the Change
 
 - **Create or update:** `SKILL.md` starts with valid YAML containing `name` and a nonempty `description`. The name matches its directory and has 1–64 lowercase English letters, digits, or hyphens. No leading, trailing, or consecutive hyphens. The description is at most 1,024 characters.
