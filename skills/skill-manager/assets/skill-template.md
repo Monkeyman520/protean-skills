@@ -29,7 +29,7 @@ metadata:
 ## Scope
 
 Run only on explicit user request or as a named step in an authorized parent flow. Use only Skills under this repository's `skills/`. Advice is not execution. Ask before expanding scope. Never infer commit permission. Skill management requires a separate explicit user request to use `skill-manager`.
-{{Applicable type rules, allowed effects, exclusions, and approval gates.}}
+{{Applicable type rules, allowed effects, exclusions, approval gates, and relevant properties the change must preserve.}}
 
 ## Workflow
 
@@ -37,7 +37,7 @@ Run only on explicit user request or as a named step in an authorized parent flo
 
 # Verification
 
-{{What observation proves the goal, what must stay true, and how to handle missing proof.}}
+{{How to check both the goal and any protected properties at risk. State what remains unverified if evidence is missing.}}
 
 ## Outputs
 

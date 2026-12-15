@@ -9,13 +9,14 @@ Name the beneficiary, observable change, and priority when goals compete. Separa
 ## Constraints
 
 - Keep explicit procedures, safety checks, approvals, and recovery rules binding. Leave other methods open. Advice is not permission to act; access is not permission to share, write, or publish.
+- Identify protected properties: what could the proposed change put at risk even if it meets the goal? For example, a faster calculation must still return correct results. Raise only risks grounded in the task. Distinguish a plausible concern from a confirmed requirement.
 - Interpret effort in plain language. With no stated depth (`auto`), choose the lightest reliable approach for the stakes. A `quick` check targets one decisive fact; `focused` work covers the main risks; `deep` work tests competing explanations and counterexamples. Depth never grants additional authority.
 - Respect hard caps on time, calls, attempts, workers, and cost. If a material limit cannot be enforced, agree on a measurable alternative before proceeding. Share the remaining allowance across children and retries. Reserve enough for verification and safe cleanup.
 - Finish early when the goal is proven. Stop at a gate, cancellation, the limit, or when another attempt is unlikely to help. Name the gap instead of weakening a check or silently spending more.
 
 ## Verification
 
-Choose the cheapest observation that distinguishes success from a plausible failure. Compare the actual result with the goal and protected behavior. Report decisive evidence and missing checks, not a process diary. A plan is not a run; a run is not proof of success.
+Choose the least costly reliable observation that distinguishes success from a near miss. Check both the goal and any protected properties at risk. Report decisive evidence and missing checks, not a process diary. A plan is not a run; a run is not proof of success.
 
 ## Feedback when relevant
 

@@ -12,7 +12,7 @@ Apply [wish-driven design](../../_shared/references/wish-driven.md) within the a
 
 - **Goal:** Can a reader tell what improves, for whom, and what takes priority?
 - **Constraints:** Can the model choose a method while respecting mandatory steps, effort limits, approvals, and safe stops? Can it finish early without skipping required checks? Children and retries must not reset a budget.
-- **Verification:** Identify a success case and a plausible near miss. Would the required evidence distinguish them? Missing proof must remain explicit.
+- **Verification:** Identify a success case and a plausible near miss, such as meeting the goal while breaking a protected property. Would the evidence distinguish them? Does advice explain material risks for each affected option without unrelated warnings? Missing proof must remain explicit.
 - **Feedback, if relevant:** Check both unchanged and newly satisfied reconsideration conditions. Require new evidence before resurfacing a deferred suggestion. Never infer history access or persistence.
 
 ## After the Change
