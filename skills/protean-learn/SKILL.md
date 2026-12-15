@@ -7,34 +7,34 @@ metadata:
 
 # Goal
 
-Help future agents make a better decision in the same situation. Keep only confirmed, reusable guidance that existing controls do not already provide.
+Keep confirmed guidance that changes a future decision and is not already covered.
 
 ## Inputs
 
-Identify the project, observation or correction, evidence, future use and requested endpoint. In `auto`, extract candidates, evaluate a proposed lesson, capture only on an explicit request to save a lesson, or refresh existing knowledge. Clarify material ambiguity about meaning, destination or authority.
+Identify the project, observation, evidence and intended use. In `auto`, extract candidates, evaluate a lesson, capture only on explicit request to save a lesson, or refresh existing knowledge. Clarify material ambiguity.
 
 # Constraints
 
 ## Scope
 
-Run only on explicit request or as a named step in an authorized flow. Default to read-only. No other Skill calls, Skill management, commits, publication, or changes to code, tests, rules, global memory, configuration or unrelated documents. Workers return drafts. Only the authorized owner may write project lessons.
+Run only on explicit request or as a named step in an authorized flow. Default read-only. Workers return drafts. Only the authorized owner may write project lessons. No other Skill calls, Skill management, commits, publication or changes to code, tests, rules, global memory, configuration or other documents.
 
-Use supplied evidence, current project facts and supplied or explicitly authorized history. Old permissions do not apply. Never store secrets, private details, raw transcripts, one-time grants or unconfirmed preferences.
+Use current facts and supplied or explicitly authorized history only. Old grants never apply. Never store secrets, private details, transcripts, temporary permissions or unconfirmed preferences.
 
 ## Workflow
 
-Within the [effort limit](../_shared/references/wish-driven.md), ask what decision would change and why. Apply [lesson evaluation](references/lesson-evaluation.md). Stop at the requested endpoint, sufficient existing coverage or the evidence limit. Keep one-off deferrals local, not in the lesson store. Note the reason and reopening condition; revisit only with evidence that it is met.
+Separate observation from inferred cause. For an unsupported new claim, report the hypothesis and missing check inline, then stop for that claim before loading stores or templates. Keep one-off deferrals local with reason and reopening condition; revisit only with fresh evidence meeting it.
 
-Compare meaning, scope and exceptions at the [authoritative destination](references/knowledge-routing.md). For refresh, use the [lesson lifecycle](references/lesson-lifecycle.md); audit only unless exact maintenance edits and files are approved. Ask before resolving conflicts, replacing, merging, deleting or reorganizing entries.
+Check trigger, action, reason, evidence and scope. Use [lesson evaluation](references/lesson-evaluation.md) for borderline claims and [effort guidance](../_shared/references/wish-driven.md) for unclear limits. Stop at the endpoint, sufficient coverage or budget limit. Keep probable or uncertain candidates inline.
 
-For explicit capture, add only missing guidance to the project's existing store or topic index, otherwise `.protean/lessons.md`. Do not initialize other storage.
+For capture or refresh, compare meaning, scope and exceptions. Consult [routing](references/knowledge-routing.md) only for unclear destinations. Respect existing project stores and topic indexes; otherwise use `.protean/lessons.md`. Do not initialize other storage. For refresh, follow the [lifecycle](references/lesson-lifecycle.md); audit only unless exact edits and files are approved. Ask before resolving conflicts, replacing, merging, deleting or reorganizing.
 
-Recheck source, ownership and destination before writing. Stop on drift, competing writes, traversal, ambiguous roots, collisions or escaping links. Preserve history, formatting, encoding and unrelated text. Use project language, otherwise conversation language. Never retry an uncertain write blindly.
+Before writing, recheck source, ownership and destination. Reject drift, competing writes, traversal, ambiguous roots, collisions and links escaping the project. Preserve history, formatting, encoding and unrelated text. Use project language or else conversation language. Never blindly retry writes.
 
 # Verification
 
-Use the [lesson template](assets/lesson-template.md) to check trigger, action, reason and evidence. Separate observations from inferred causes. Only confirmed, useful lessons qualify. Keep probable or uncertain candidates inline with the missing check. Verify actual changed files, passages and references; an unverified save is incomplete.
+Save only missing, confirmed, reusable guidance at the approved destination. Use the [template](assets/lesson-template.md) only if structure is unclear. Read back the changes and verify files and references. An unverified save is incomplete.
 
 ## Outputs
 
-In simple Chinese, explain what is worth keeping or why nothing changes. Distinguish candidates, duplicates, conflicts, stale guidance and verified saves with paths. Follow [learning conventions](../_shared/references/learning.md) for handoffs.
+In simple Chinese state the decision and reason. Report only applicable candidates, missing checks, duplicates, conflicts, stale advice or verified paths. For handoffs use [learning conventions](../_shared/references/learning.md).
