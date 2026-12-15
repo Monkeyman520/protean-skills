@@ -5,31 +5,33 @@ metadata:
   type: atomic
 ---
 
-# Prepare an asynchronous questionnaire
+# Goal
+
+Give the sender a neutral questionnaire that recipients can answer without this chat.
 
 ## Inputs
 
-Recipient role, what the sender needs to learn or decide, available context, and optional format or time limit. If unclear, ask the sender about the audience and purpose together, not for the missing answers.
+Identify recipients, decision, known facts, language, format, question count and time limit. If unclear, ask the sender about audience and purpose together, not for answers only recipients know.
+
+# Constraints
 
 ## Scope
 
 Run only on explicit user request or as a named step in an authorized flow. Do not invoke other Skills, manage Skills, or commit.
-Produce a standalone questionnaire for a third party. Do not send it, invent responses, assume agreement, or include private project details that the recipient is not authorized to see.
+Draft only. Never send, invent responses or assume agreement. Use only context each audience may see. Separate audiences when ownership or privacy requires it.
 
 ## Workflow
 
-1. Map each information gap to the person able to answer it. Separate distinct audiences when combining them would expose information or confuse ownership.
-2. State why the answers matter and how to reply. Use familiar language. Ask about recent behavior and concrete examples before preferences or proposed solutions.
-3. Ask one thing per numbered question. Group related questions, mark required versus optional, and add skip instructions for conditional branches.
-4. Provide neutral response choices where helpful, including other, unknown, or not applicable. Allow free text and safely redacted evidence. Do not reveal a preferred answer that might bias feedback.
-5. Remove duplicates, questions answerable from existing sources, and questions unrelated to the decision. Check that the recipient can respond without reading this chat.
+Target each question to someone who knows the missing fact. Prefer recent behavior and concrete examples before preferences. Explain purpose and reply format in familiar language.
+
+Group related items. Ask one thing per numbered question, mark required or optional and show when to skip. Offer neutral choices where useful, including other, unknown or not applicable. Allow free text and redacted examples.
+
+# Verification
+
+Keep only questions whose answers could affect the decision. Remove duplicates, known answers, leading wording and private clues. Respect the requested count and time without padding; flag incompatible limits. Check the recipient can reply independently.
 
 ## Outputs
 
-Explain the purpose and any remaining gaps to the sender in simple Chinese. Supply the copy-ready questionnaire in the requested recipient language with a clear response format.
+Give the sender a brief purpose and any gaps in simple Chinese. Provide the copy-ready questionnaire separately in the requested recipient language. Keep internal notes out of the draft.
 
-Reply in chat unless explicitly asked to save. Confirm a project-local destination if none is clear. Preserve existing text, use the project language or else the conversation language, and verify any saved changes.
-
-## Supporting Files
-
-- For evidence and handoffs, see [requirements conventions](../_shared/references/requirements.md) if available.
+Reply inline unless explicitly asked to save. Confirm an unclear project-local destination. For saves or handoffs follow [requirements conventions](../_shared/references/requirements.md), preserve existing text and verify edits.

@@ -5,35 +5,33 @@ metadata:
   type: atomic
 ---
 
-# Stress-test a proposal
+# Goal
+
+Expose the premise most likely to change the user's decision and show how to test it.
 
 ## Inputs
 
-Proposal, desired outcome, known constraints, optional question mode, and intensity: `light`, `standard` (default), or `deep`.
+Use the proposal, intended outcome, fixed constraints, known risks, question mode and requested depth.
+
+# Constraints
 
 ## Scope
 
 Run only on explicit user request or as a named step in an authorized flow. Do not invoke other Skills, manage Skills, or commit.
-Challenge the proposal, not the person. Do not impose a solution, assume acceptance, or turn hypothetical failures into findings. Respect explicitly accepted risks unless material evidence changes.
+Challenge the proposal, not the person. Keep fixed choices intact. Revisit accepted risks only with material new evidence. Never impose a solution or report a hypothetical failure as observed.
 
 ## Workflow
 
-1. Find the key claim and what must be true for it to hold. Check available facts first. Map related decisions, prerequisites, and evidence that could disprove a premise.
-2. Choose coverage:
-   - `light`: test the most consequential premise.
-   - `standard`: cover main assumptions, failure paths, boundaries, alternatives, and success measures.
-   - `deep`: follow each consequential branch within scope, including incentives, reversibility, and second-order effects.
-3. Ask only questions whose prerequisites are settled. Use `adaptive` by default: group independent choices by topic, usually 3–7 when helpful, but isolate a question that could redirect the discussion. In `single` ask one; in `batch` ask all currently answerable relevant questions.
-4. Present numbered challenges using concrete counterexamples. Explain the consequence, recommend a response or test when justified, and wait for answers. For example: if the only sign-in provider fails, is a total lockout acceptable?
-5. Rebuild the questions after each reply. Track resolved choices, accepted risks, and unknowns separately. Drop irrelevant branches. Do not treat a skipped question as agreement.
-6. Stop when the selected risks are addressed, explicitly accepted, or deferred; also stop on user request or stalled progress. Report unresolved exposure instead of looping.
+Check facts before challenging assumptions. In `light` mode test the most consequential premise. In `standard` (default), cover main assumptions, failure paths, boundaries, alternatives and success measures. In `deep`, follow consequential branches including incentives, reversibility and indirect effects. Stay within scope and budget.
+
+Ask numbered questions only when prerequisites are settled. Default `adaptive` groups independent challenges but isolates pivotal ones. Use `single` for one or `batch` for all currently answerable challenges. For each challenge, give a concrete counterexample, its consequence and a test or response when justified. Wait for answers.
+
+# Verification
+
+Keep only questions that could change the decision or risk response. Drop irrelevant branches after each reply. Silence is not agreement. Stop when risks are addressed, explicitly accepted or deferred, on request, or when progress or budget runs out.
 
 ## Outputs
 
-In simple Chinese, lead with the most consequential issue. Summarize what changed, accepted trade-offs, unresolved risks, and the smallest useful validation step.
+In simple Chinese lead with the biggest exposure. Distinguish changed decisions, accepted trade-offs, deferred and unresolved risks. Give the smallest useful check.
 
-Reply in chat unless explicitly asked to save. Use the matching work folder, normally `.protean/work/<summary>/requirement.md`. Preserve existing text, use the project language or else the conversation language, and verify any saved changes.
-
-## Supporting Files
-
-- For evidence and handoffs, see [requirements conventions](../_shared/references/requirements.md) if available.
+Reply inline unless explicitly asked to save. Use the matching work folder, normally `.protean/work/<summary>/requirement.md`. For saves or handoffs, follow [requirements conventions](../_shared/references/requirements.md). Preserve existing text and verify edits.
