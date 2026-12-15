@@ -5,31 +5,30 @@ metadata:
   type: atomic
 ---
 
-# Explore possible directions
+# Goal
+
+Give the intended audience worthwhile alternatives to the current situation, not a quota of ideas. Favor the user's priorities over novelty.
 
 ## Inputs
 
-Problem or opportunity, intended users, known evidence, constraints, and optional focus. Ask if the subject or desired outcome is unclear.
+Use the problem, affected users, baseline, known friction, evidence and limits. Ask if the subject or desired outcome is unclear.
+
+# Constraints
 
 ## Scope
 
-Run only on explicit user request or as a named step in an authorized flow. Do not invoke other Skills, manage Skills, or commit.
-Explore alternatives, not a unilateral decision or a specification. Treat expected benefits as hypotheses unless supported by evidence. Do not expand the user's scope to make an idea sound better.
+Run only on explicit request or as a named step in an authorized flow. Do not invoke or manage Skills, commit, choose for the user, specify or build a solution.
 
 ## Workflow
 
-1. Restate the user problem separately from any proposed solution. Identify the current baseline, known friction, and constraints that rule ideas out.
-2. Generate distinct approaches before ranking. Consider simplifying or removing a step, reusing something that works, and changing the workflow rather than adding a feature.
-3. Merge cosmetic variants. Challenge each candidate: who benefits, what must be true, what could go wrong, and why not keep the baseline?
-4. Retain options with different trade-offs. Explain likely value, cost, and uncertainty without invented scores. If none fit, explain which constraint rules them out.
-5. Give each survivor a small experiment or observation that could disprove its central assumption. Stop before choosing or building it.
+Within the [effort limit](../_shared/references/wish-driven.md), explore distinct ways to improve the outcome, including reuse, removal or doing nothing. Stop when further ideas are cosmetic, unlikely to change the shortlist, or beyond budget.
+
+Use only supplied or authorized feedback. For previously covered ideas, identify the new value. Reopen a deferred idea only with fresh evidence that meets the stated condition; explain what changed. Do not repeat unchanged pitches or start monitoring.
+
+# Verification
+
+For each survivor, identify who benefits, what they can do, the original source for factual claims, trade-offs and a cheap test that could disprove the benefit. Label predicted benefits as hypotheses. If a required source is missing, flag the gap rather than recommend. Exclude ideas that violate hard constraints; explain if none qualify.
 
 ## Outputs
 
-In simple Chinese, present the strongest directions first, with the need, trade-off, and cheapest useful check for each. Distinguish evidence from hypotheses.
-
-Reply in chat unless explicitly asked to save. Confirm a project-local destination if none is clear. Preserve existing text, use the project language or else the conversation language, and verify any saved changes.
-
-## Supporting Files
-
-- For evidence and handoffs, see [requirements conventions](../_shared/references/requirements.md) if available.
+In simple Chinese, lead with the strongest directions and why they beat the baseline. Avoid invented scores. Reply inline unless saving is explicitly requested. Confirm an unclear project-local destination; follow [requirements conventions](../_shared/references/requirements.md) for evidence, preservation and verified writes.

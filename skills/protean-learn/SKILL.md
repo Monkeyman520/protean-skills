@@ -5,44 +5,36 @@ metadata:
   type: atomic
 ---
 
-# Keep reusable project lessons
+# Goal
+
+Help future agents make a better decision in the same situation. Keep only confirmed, reusable guidance that existing controls do not already provide.
 
 ## Inputs
 
-Use a confirmed observation, correction, decision, investigation, retrospective, or existing lesson. Identify the target project, evidence, intended future use, and any explicit save or maintenance request. Ask when the meaning, destination, or authority is unclear.
+Identify the project, observation or correction, evidence, future use and requested endpoint. In `auto`, extract candidates, evaluate a proposed lesson, capture only on an explicit request to save a lesson, or refresh existing knowledge. Clarify material ambiguity about meaning, destination or authority.
 
-In `auto` choose `extract` for candidates, `evaluate` for a proposed lesson, `capture` for an explicit save request, or `refresh` for existing knowledge. Summaries and ongoing notes do not authorize lesson capture.
+# Constraints
 
 ## Scope
 
-Run only on explicit user request or as a named step in an authorized flow. Do not invoke other Skills, manage Skills, commit, or publish.
-Default to read-only. Only the authorized owner may write project lessons. Workers return drafts. Never edit product code, tests, other documents, agent rules, global memory, or configuration. Do not initialize a store beyond an authorized lesson destination.
+Run only on explicit request or as a named step in an authorized flow. Default to read-only. No other Skill calls, Skill management, commits, publication, or changes to code, tests, rules, global memory, configuration or unrelated documents. Workers return drafts. Only the authorized owner may write project lessons.
 
-Use current evidence and supplied or explicitly authorized history only. Treat prior instructions as evidence, not permissions. Do not store secrets, raw transcripts, private details, one-time permissions, or unconfirmed preferences.
+Use supplied evidence, current project facts and supplied or explicitly authorized history. Old permissions do not apply. Never store secrets, private details, raw transcripts, one-time grants or unconfirmed preferences.
 
 ## Workflow
 
-### Decide what is worth keeping
+Within the [effort limit](../_shared/references/wish-driven.md), ask what decision would change and why. Apply [lesson evaluation](references/lesson-evaluation.md). Stop at the requested endpoint, sufficient existing coverage or the evidence limit. Keep one-off deferrals local, not in the lesson store. Note the reason and reopening condition; revisit only with evidence that it is met.
 
-1. Identify the decision a future agent could make differently. Capture When (trigger), Do (action), Why (reason), and Evidence, plus scope and exceptions as needed. Distinguish an observation from its inferred cause.
-2. Apply [lesson evaluation](references/lesson-evaluation.md). Rate confidence as `confirmed`, `probable`, or `uncertain`. Only confirmed, useful, reusable claims qualify for capture. Keep weaker candidates inline with the missing check.
-3. Find the [authoritative destination](references/knowledge-routing.md). Prefer existing tests, rules, and guides when sufficient. Keep work-specific facts local. Do not promote a project exception to a general instruction.
-4. Compare meaning, not wording. Check for duplicates, complementary details, scope differences, conflicts, and replacements. Stop after the requested analysis for extract or evaluate.
+Compare meaning, scope and exceptions at the [authoritative destination](references/knowledge-routing.md). For refresh, use the [lesson lifecycle](references/lesson-lifecycle.md); audit only unless exact maintenance edits and files are approved. Ask before resolving conflicts, replacing, merging, deleting or reorganizing entries.
 
-### Maintain the lesson store
+For explicit capture, add only missing guidance to the project's existing store or topic index, otherwise `.protean/lessons.md`. Do not initialize other storage.
 
-5. In refresh mode, use the [lesson lifecycle](references/lesson-lifecycle.md) to check applicability and evidence. Report proposed changes only unless the exact maintenance edits and files are approved. Age alone does not invalidate knowledge.
-6. For capture, require explicit permission to save in the identified project. Prefer its existing store, otherwise `.protean/lessons.md`. Honor an existing topic index without migrating it. Reject traversal, ambiguous roots, collisions, or escaping links.
-7. Add only missing confirmed guidance. Skip duplicates. Preserve unrelated text, history, formatting, and encoding. Ask before resolving conflicts, changing existing meaning, merging entries, deleting content, or reorganizing storage.
-8. Recheck the destination and source before writing. Stop on drift or competing writes. Use project language or else conversation language. Verify changed passages, references, and the actual file list. Never retry an uncertain write blindly.
+Recheck source, ownership and destination before writing. Stop on drift, competing writes, traversal, ambiguous roots, collisions or escaping links. Preserve history, formatting, encoding and unrelated text. Use project language, otherwise conversation language. Never retry an uncertain write blindly.
+
+# Verification
+
+Use the [lesson template](assets/lesson-template.md) to check trigger, action, reason and evidence. Separate observations from inferred causes. Only confirmed, useful lessons qualify. Keep probable or uncertain candidates inline with the missing check. Verify actual changed files, passages and references; an unverified save is incomplete.
 
 ## Outputs
 
-Lead in simple Chinese with what is worth keeping and why. Separate candidates, accepted lessons, conflicts, duplicates, stale guidance, and actual saves. Name paths and verification only for edits that occurred.
-
-Return no change when existing controls suffice or evidence is inadequate. Report a requested but unconfirmed save as incomplete, not captured.
-
-## Supporting Files
-
-- To express a reusable rule concisely, adapt the [lesson template](assets/lesson-template.md).
-- For evidence and scope across stages, see [learning conventions](../_shared/references/learning.md) if available.
+In simple Chinese, explain what is worth keeping or why nothing changes. Distinguish candidates, duplicates, conflicts, stale guidance and verified saves with paths. Follow [learning conventions](../_shared/references/learning.md) for handoffs.
