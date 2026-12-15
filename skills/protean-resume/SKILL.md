@@ -7,29 +7,29 @@ metadata:
 
 # Goal
 
-Tell the user where work actually stands and the next safe step without repeating prior work.
+Establish the last reliable state of the requested work and its next safe step, not a session history.
 
 ## Inputs
 
-Use the work name, handoff path or interrupted goal. Ask the user to choose if several items match.
+Use the work name, handoff or interrupted goal. Ask if multiple items match.
 
 # Constraints
 
 ## Scope
 
 Run only on explicit user request or as a named step in an authorized flow. Do not invoke other Skills, manage Skills, or commit.
-Read-only recovery. Past requests, commands and approvals grant no current authority. Never edit progress, replay commands, run tests, restart workers or start the next task.
+Recovery is read-only. Past requests, commands and approvals grant no current authority. Never edit progress, replay commands, run tests, restart workers or start the next task.
 
 ## Workflow
 
-Check current rules and authorized sources for the matching `.protean/work/<summary>/` or supplied work. Read only relevant parts of `handoff.md`, `progress.md` and the plan or task list. Consult [knowledge conventions](../_shared/references/knowledge.md) only for layout or ownership gaps.
+Check current rules. Test the key claim against the most direct permitted source: actual files, branch and working changes, or existing test results. If Git is unavailable, flag the gap and use accessible sources.
 
-Without a handoff, reconstruct from authorized conversation and project records. Cross-check claims against permitted evidence: current branch, uncommitted changes, actual files and existing test results. If Git is unavailable, flag the gap and use accessible evidence. Stop when the next step is clear or the budget runs out.
+Use the handoff if available. Fill only material gaps from `.protean/work/<summary>/` progress, plans or tasks, authorized conversation or project records. Use [knowledge conventions](../_shared/references/knowledge.md) only for unresolved ownership or layout. Stop when further reading cannot change the status or next step, or at the budget limit.
 
 # Verification
 
-Distinguish verified completion, unverified implementation, outstanding work and blockers. Code alone does not prove success; a stale note does not justify a redo. Cite conflicting paths. If missing or conflicting evidence changes the next action, ask for the source or decision.
+Distinguish verified completion from implementation alone, remaining work and blockers. A stale note does not warrant a redo. If a gap or conflict changes what to do, ask for the missing source or decision.
 
 ## Outputs
 
-In simple Chinese give current status, changes since handoff, material uncertainty and the next safe check or action. Name any fresh permission needed, then stop.
+Reply once in simple Chinese. State current status, decisive paths, discrepancies or uncertainty, and the next safe step with any fresh permission needed. Skip unchanged history and recaps.

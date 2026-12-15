@@ -7,33 +7,33 @@ metadata:
 
 # Goal
 
-Keep one reliable record of each durable change. If nothing qualifies, write nothing.
+Save each durable change once, where it belongs. If nothing qualifies, say why and stop before exploring destinations.
 
 ## Inputs
 
-Use the recording request, authorized evidence and any named destination. Clarify ambiguous work or meaning.
+Use the requested scope, authorized evidence and any named target. Clarify ambiguous work or meaning.
 
 # Constraints
 
 ## Scope
 
 Run only on explicit user request or as a named step in an authorized flow. Do not invoke other Skills, manage Skills, or commit.
-Separate confirmed decisions from observations and proposals. Never turn suggestions into decisions, redesign plans or store secrets or raw transcripts. Edit root `AGENTS.md` only when explicitly targeted; preserve its registration block.
+Separate decisions, observations and proposals. Never promote suggestions to decisions, redesign plans or store secrets or raw transcripts. Edit root `AGENTS.md` only if explicitly targeted; preserve its registration block.
 
-Save only explicitly supplied, confirmed, reusable lessons with specific lesson save permission and When, Do, Why and Evidence. Ongoing notes do not qualify. Respect the existing store. Never extract lessons or change their lifecycle.
+Lessons require specific save permission and explicitly supplied, confirmed, reusable guidance with When, Do, Why and Evidence. Ongoing notes do not qualify. Respect the existing store. Never extract lessons or change their lifecycle.
 
 ## Workflow
 
-Prefer the authoritative document. Otherwise use `.protean/` for shared facts and `.protean/work/<summary>/` for one goal. Reuse matching folders; new names use unnumbered English kebab-case or one explicit legal component. Reject traversal, collisions and project escapes. For layout gaps see [knowledge conventions](../_shared/references/knowledge.md).
+Use a clear target directly; skip routing. Otherwise prefer existing sources, then `.protean/` for shared facts or the matching `.protean/work/<summary>/` for one goal. See [document routing](references/document-routing.md) for mixed or unclear targets, [knowledge conventions](../_shared/references/knowledge.md) for layout gaps.
 
-Route needs to `requirement.md`, acceptance to `spec.md`, agreed approaches to `plan.md` and progress to `progress.md`. Keep decisions and reasons in the appropriate local or shared `adr/`. Use [document routing](references/document-routing.md) for mixed or uncertain cases.
+Defaults: `requirement.md` for needs, `spec.md` for acceptance, `plan.md` for agreed approaches, `progress.md` for status, local or shared `adr/` for decisions and reasons. Reuse folders; new work names use unnumbered English kebab-case or one explicit legal component. Reject traversal, collisions and project escapes.
 
-Skip semantic duplicates. Ask before resolving conflicts. For changes to global rules, principles or significant decisions, preview and wait for approval unless the user specified the exact edit. Recheck targets; stop on drift or insufficient verification budget. Edit only requested passages in the project's document language or else the conversation language. Cite decisive sources and link instead of copying.
+Skip semantic duplicates. Ask before resolving conflicts. Preview global rules, principles or significant decisions and await approval unless the user specified the exact edit. Recheck the target before writing. Stop on drift or insufficient time to verify. Edit only requested passages in the project's document language or else the conversation language. Link to decisive sources rather than copying.
 
 # Verification
 
-Read back saved passages and links. Check scope, rationale and status against the evidence. Confirm only intended files and text changed, preserving unrelated formatting. Stop on mismatch.
+Read back edits and links. Check rationale, scope and status against evidence. Verify only intended files and passages changed, preserving formatting. Stop on mismatch.
 
 ## Outputs
 
-In simple Chinese give changed paths, key updates and verification gaps. Explain material skips or blockers.
+Reply once in simple Chinese with the path, change and verification result or blocker. Do not repeat the saved text.
