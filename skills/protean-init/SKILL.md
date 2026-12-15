@@ -22,11 +22,13 @@ Preview first. Never replace knowledge, install tools, change Git settings or re
 
 ## Workflow
 
-Check relevant rules, README and target paths. Use [knowledge conventions](../_shared/references/knowledge.md) only for unresolved layout or ownership. Reuse sources; propose `.protean/context.md` only for verified facts or links. Use the project's document language or else the conversation language. No secrets, guesses or empty scaffolds.
+Apply current rules to known facts. Handle only requested changes. For any pointer proposal or edit, first follow [registration rules](references/registration.md). On ambiguous markers, show the region, ask for boundaries and stop.
 
-For `none`, leave agent files alone. Stop at ambiguous markers: show the affected region and ask for boundaries. Follow [registration rules](references/registration.md) before proposing or editing any pointer. For `minimal` (recommended), offer only the three-line block in root `AGENTS.md`; for `custom`, agree on target, placement and text.
+- Setup: Without registration or with `none`, leave agent files untouched. Reuse the README and relevant sources. Propose `.protean/context.md` only for verified facts or links. Use the project's document language or else the conversation language. No secrets, guesses or empty scaffolds. See [knowledge conventions](../_shared/references/knowledge.md) only if ownership or location is unclear.
+- Register: Offer only the three-line root `AGENTS.md` block for `minimal` (recommended). Agree on target, placement and text for `custom`. Register only existing destinations.
+- Repair or remove: Check the requested pointer and its boundaries, not the whole knowledge store.
 
-Preview affected paths and content, showing pointer changes as a diff. Wait for explicit approval. Creating a missing agent file needs separate consent. Skip identical edits. Before writing, recheck paths and text; stop on drift, project escape or insufficient time to verify. Register only existing destinations.
+Skip identical edits. Preview paths, content and any pointer diff. Require explicit approval and separate consent to create a missing agent file. Recheck paths and text before writing; stop on drift, project escape or insufficient time to verify.
 
 # Verification
 
