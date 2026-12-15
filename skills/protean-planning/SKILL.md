@@ -5,58 +5,48 @@ metadata:
   type: orchestrator
 ---
 
-# Coordinate a delivery plan
+# Goal
+
+Deliver the requested planning result without rebuilding valid work or starting execution.
 
 ## Inputs
 
-A goal from conversation, spec, existing plan, task set, or schedule. Accept a requested endpoint, planning depth, persistence limits, and scheduling preferences. No initialization or preset artifact is required.
+Use the goal or current spec, plan, tasks or schedule. Honor the requested endpoint, depth, save limits and scheduling preferences. No setup or preset artifact is required.
+
+# Constraints
 
 ## Scope
 
 Run only on explicit user request or as a named step in an authorized parent flow. Advice is not authorization to run a workflow. A clear request to run this predefined flow delegates only relevant steps below. For an ambiguous or custom flow, show steps and wait for approval.
 
 Use only the named Skills under this repository's `skills/`. No implementation, execution workers, registration, Skill management, commits, or publication. Approval of a plan is not execution authority.
+Children and retries share the remaining budget. Stop at the requested result, a permission gate or the effort limit.
 
 ## Workflow
 
-### Select the endpoint
+Check intent, acceptance, exclusions, ownership and current evidence. Ask about material gaps. Default to an approach, checkable work, order, concurrency and verification. Honor narrower requests: for an approach alone, stop before defining tasks. When scheduling existing tasks, check coverage and conflicts, then schedule directly if sufficient. Never force subdivisions or files.
 
-1. Establish the goal, acceptance criteria, exclusions, and permissions. Reuse existing sources after checking current intent and evidence. Ask about unclear ownership or material gaps.
-2. Default to complete logical planning: cover how to deliver, task boundaries, order, concurrency, and verification. A narrower request wins. Pick depth using `auto` unless specified:
-   - `light`: explain a small reversible change and its checks in a short brief.
-   - `standard`: plan outcomes, dependencies, safe groups, and acceptance checks.
-   - `complex`: include explicit contracts, shared resources, checkpoints, and recovery.
-3. Use the smallest route that fulfills the request. A single task needs no artificial subdivision. Do not force a file for each concept.
+Choose depth with `auto` unless specified: `light` for a small reversible change and checks, `standard` for outcomes, dependencies, safe groups and acceptance, `complex` for explicit contracts, shared resources, checkpoints and recovery.
 
-### Route by missing output
+Use only the steps needed for missing results, in dependency order:
 
-| Need | Allowed step |
-| --- | --- |
-| Existing project facts | `protean-context` |
-| A material technical evidence gap | `protean-research` |
-| Local user decision | `protean-clarify` |
-| Compare consequential options | `protean-decide` |
-| Implementation approach | `protean-plan` |
-| Verifiable task definitions | `protean-slice` |
-| Ordering or schedule validation | `protean-schedule` |
-| Explicitly authorized durable knowledge | `protean-record` |
+- Read known sources directly. For missing project facts use `protean-context`; for a material technical evidence gap use `protean-research`.
+- Use `protean-clarify` for a local user choice or `protean-decide` to compare consequential options. A proposal is not a decision.
+- Use `protean-plan` for the approach, `protean-slice` for task definitions and `protean-schedule` for ordering or validation. Confirm coverage first. Default to `barrier`.
+- Use `protean-record` only for separately authorized durable knowledge, never to duplicate an artifact.
 
-4. Pass the smallest useful handoff: source, outcome, settled constraints, checks, unresolved choices, allowed paths, and write limits. Require each step to return its result here. Never pass a proposal as a decision.
-5. Assign one dispatch owner for a broad investigation: this coordinator or the research step, never both. Workers return evidence without further delegation. As owner, use authorized read-only subagents on distinct questions, then equivalent independent workers if needed. No shared writes. Disclose sequential fallback; stop if mandatory parallelism is unavailable. One coordinator reconciles findings.
-6. Reconcile task coverage before scheduling. Use barrier by default. Preserve user constraints and stable IDs. Reject circular dependencies, stale schedules, or unresolved conflicts as execution-ready output.
-7. If a child is missing, disclose it. Substitute only reliable, permitted methods; stop if a required capability or evidence is unavailable. Retry a failed step at most once after a material change.
+Pass each step only needed sources, outcomes, constraints, checks, open choices, permitted paths and write limits. Require results back here. Follow [routing guidance](references/routing.md) for alternate starting points, recovery or specialist handoffs.
 
-### Verify and stop
+For broad investigation choose one dispatch owner: this coordinator or research. As owner use authorized read-only subagents on distinct questions, then equivalent independent workers if needed. No shared writes or further delegation. Disclose sequential fallback; stop if required parallelism is unavailable. One coordinator reconciles evidence.
 
-Check each material criterion against an approach, owner, and proposed check. Report outstanding decisions and affected downstream artifacts. When the problem itself changes, stop the affected branch and recommend returning to requirements discussion.
+Disclose missing children. Substitute only reliable permitted methods. Stop if required evidence or capability is missing. Retry a failed step at most once after a material change.
 
-Default to chat. Only save named, approved artifacts in the matching `.protean/work/<summary>/`. Assign one writer per file, preserve project language and unrelated content, and read back saved results. Keep runtime state out of planning files.
+# Verification
+
+Within the requested scope trace each material criterion to an approach, owner and proposed check or blocker. Preserve user limits and stable IDs. Never present cycles, stale schedules or unresolved conflicts as ready. If the problem changes, stop the affected branch and return it for requirements discussion.
+
+Default to chat. Save only named approved artifacts in the matching `.protean/work/<summary>/`. Assign one writer per file. Preserve project language and unrelated text, exclude runtime state and read back saved results. For ownership questions see [planning conventions](../_shared/references/planning.md).
 
 ## Outputs
 
-In simple Chinese, lead with the approach and readiness. Show the execution order, parallel limits, checks, and blockers proportional to the request. Separate planned checks from observed evidence. Report what was reused, changed, saved, or left pending. Stop at the selected endpoint.
-
-## Supporting Files
-
-- For alternate starting points, recovery, or specialist handoffs, follow [routing guidance](references/routing.md).
-- For artifact ownership and handoffs, see [planning conventions](../_shared/references/planning.md) if available.
+Lead in simple Chinese with readiness and the requested result. Give relevant order, parallel limits, checks and blockers once. Distinguish proposals from observations. Identify reuse, changes, saves, pending decisions and affected downstream artifacts without repeating child reports.
