@@ -7,33 +7,31 @@ metadata:
 
 # Goal
 
-Help contributors find reliable project facts with the smallest useful setup. Registration is optional; neither step is a prerequisite for other work.
+Make reliable project facts easy to find. Setup is optional and needs no registration.
 
 ## Inputs
 
-Confirm the project root and requested setup or pointer change. Registration modes: `none`, `minimal` (recommended) or `custom`.
+Confirm the root and requested change. Ask about ambiguous roots or file types.
 
 # Constraints
 
 ## Scope
 
 Run only on explicit user request or as a named step in an authorized flow. Do not invoke other Skills, manage Skills, or commit.
-Preview before writing. Never replace existing knowledge, install tools, change Git settings or register other agents. Pointer removal must keep the host file and project knowledge.
+Preview first. Never replace knowledge, install tools, change Git settings or register other agents. Remove only an explicitly approved pointer, never its host file or project knowledge.
 
 ## Workflow
 
-Check project rules, README and relevant paths. Ask about ambiguous roots or file type conflicts. Use [knowledge conventions](../_shared/references/knowledge.md) only for layout or ownership gaps.
+Check relevant rules, README and target paths. Use [knowledge conventions](../_shared/references/knowledge.md) only for unresolved layout or ownership. Reuse sources; propose `.protean/context.md` only for verified facts or links. Use the project's document language or else the conversation language. No secrets, guesses or empty scaffolds.
 
-Reuse existing sources. Propose `.protean/context.md` only for verified facts or links, in the project's document language or else the conversation language. Omit secrets, guesses and empty scaffolds.
+For `none`, leave agent files alone. Stop at ambiguous markers: show the affected region and ask for boundaries. Follow [registration rules](references/registration.md) before proposing or editing any pointer. For `minimal` (recommended), offer only the three-line block in root `AGENTS.md`; for `custom`, agree on target, placement and text.
 
-For `none`, leave agent files alone. Before proposing or changing a pointer, follow [registration rules](references/registration.md). Offer only the three-line block in root `AGENTS.md` for `minimal`; agree on target, placement and text for `custom`. Stop on ambiguous markers; ask for exact boundaries.
-
-Show paths, content and any pointer diff. Require explicit approval and separate consent to create a missing agent file. Reserve time for verification. Recheck paths and previewed text. Stop on drift or project escape. Skip identical changes. Only register a destination once it exists.
+Preview affected paths and content, showing pointer changes as a diff. Wait for explicit approval. Creating a missing agent file needs separate consent. Skip identical edits. Before writing, recheck paths and text; stop on drift, project escape or insufficient time to verify. Register only existing destinations.
 
 # Verification
 
-Check saved facts, links, approved block boundaries and unchanged surrounding bytes. Report any failure without widening the edit.
+Check facts and links. After edits verify saved content, approved block boundaries and unchanged surrounding bytes. Never widen a failed edit.
 
 ## Outputs
 
-In simple Chinese distinguish knowledge readiness from registration. Name changes, reuse, skips or blockers. Flag unverified host support.
+Reply once in simple Chinese. Show the preview or verified outcome without a recap. Distinguish knowledge readiness from registration; note material skips, blockers or unverified host support.
