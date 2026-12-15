@@ -7,7 +7,7 @@ metadata:
 
 # Goal
 
-Give the intended audience worthwhile alternatives to the current situation, not a quota of ideas. Favor the user's priorities over novelty.
+Offer useful alternatives to the current situation. Favor the user's priorities over novelty.
 
 ## Inputs
 
@@ -23,16 +23,18 @@ Consider what users could lose even if the idea works. Treat risks suggested by 
 
 ## Workflow
 
-Within the [effort limit](../_shared/references/wish-driven.md), explore distinct ways to improve the outcome, including reuse, removal or doing nothing. Stop when further ideas are cosmetic, unlikely to change the shortlist, or beyond budget.
+Consider distinct approaches, including reuse, removal or no change. Respect the budget and requested count without padding. Stop when further ideas add no value. See [effort guidance](../_shared/references/wish-driven.md) only for unclear limits.
 
-Use only supplied or authorized feedback. For previously covered ideas, identify the new value. Reopen a deferred idea only with fresh evidence that meets the stated condition; explain what changed. Do not repeat unchanged pitches or start monitoring.
+Use supplied or authorized feedback only. For prior ideas, show new value. Reopen a deferred idea only with fresh evidence meeting its condition; explain what changed. No repeat pitches or monitoring.
 
 # Verification
 
-For each survivor, identify who benefits, what they can do, the original source for factual claims, trade-offs and a cheap test that could disprove the benefit. Label predicted benefits as hypotheses. If a required source is missing, flag the gap rather than recommend. Exclude ideas that violate hard constraints; explain if none qualify.
+Reject hard constraint violations. For each viable idea, identify the user, action, trade-off and a cheap test that could disprove the expected benefit. Label hypotheses. Cite original sources for factual claims; flag missing required sources instead of recommending. Explain if nothing qualifies.
 
 For each affected option, explain what could go wrong and how to check it. When people share data or devices, state who else could see or retain the information and how, even offline. Skip unrelated warnings.
 
 ## Outputs
 
-In simple Chinese, lead with the strongest directions and why they beat the baseline. Avoid invented scores. Reply inline unless saving is explicitly requested. Confirm an unclear project-local destination; follow [requirements conventions](../_shared/references/requirements.md) for evidence, preservation and verified writes.
+In simple Chinese, lead with what beats the baseline and why. State shared facts once, then only the differences that matter for each option. Avoid invented scores and recaps.
+
+Reply inline unless explicitly asked to save. Confirm unclear project-local destinations. For saves or disputed evidence, follow [requirements conventions](../_shared/references/requirements.md).

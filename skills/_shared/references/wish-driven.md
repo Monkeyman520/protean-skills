@@ -1,6 +1,6 @@
 # Wish-driven design
 
-Give the model a result to achieve, room to choose a method, and a way to tell whether it worked. Do not turn these prompts into a questionnaire.
+Define the result, limits and proof. Choose the smallest effort that meets them. Do not turn these prompts into a questionnaire or a report outline.
 
 ## Goal
 
@@ -10,13 +10,15 @@ Name the beneficiary, observable change, and priority when goals compete. Separa
 
 - Keep explicit procedures, safety checks, approvals, and recovery rules binding. Leave other methods open. Advice is not permission to act; access is not permission to share, write, or publish.
 - Identify protected properties: what could the proposed change put at risk even if it meets the goal? For example, a faster calculation must still return correct results. Raise only risks grounded in the task. Distinguish a plausible concern from a confirmed requirement.
-- Interpret effort in plain language. With no stated depth (`auto`), choose the lightest reliable approach for the stakes. A `quick` check targets one decisive fact; `focused` work covers the main risks; `deep` work tests competing explanations and counterexamples. Depth never grants additional authority.
+- Use the lightest reliable approach (`auto`): `quick` for a decisive fact, `focused` for main risks, `deep` for competing explanations and counterexamples. Depth never grants authority.
 - Respect hard caps on time, calls, attempts, workers, and cost. If a material limit cannot be enforced, agree on a measurable alternative before proceeding. Share the remaining allowance across children and retries. Reserve enough for verification and safe cleanup.
-- Finish early when the goal is proven. Stop at a gate, cancellation, the limit, or when another attempt is unlikely to help. Name the gap instead of weakening a check or silently spending more.
+- Reuse current evidence. Open optional references only for a specific gap. Stop when done, at a gate or limit, on cancellation, or when more work is unlikely to help. Never skip required checks or silently extend a budget.
 
 ## Verification
 
-Choose the least costly reliable observation that distinguishes success from a near miss. Check both the goal and any protected properties at risk. Report decisive evidence and missing checks, not a process diary. A plan is not a run; a run is not proof of success.
+Check the goal and protected properties against a plausible failure. A plan is not a run; a run is not proof of success.
+
+Lead with the result, decisive evidence and material gaps. State shared facts once. Omit process narration and recaps unless requested. Preserve required evidence, risks and requested detail.
 
 ## Feedback when relevant
 
