@@ -22,22 +22,22 @@ Plan only. Do not start workers, run business tasks, pass checkpoints, or write 
 
 ## Workflow
 
-Choose one operation: `generate` (default), `validate` supplied waves as-is, `reschedule` only outstanding work after reconciling progress, or `explain` constraints and trade-offs. Validation and explanation are read-only.
+Perform one operation: `generate` (default), `reschedule` only outstanding work after reconciling progress, `validate` supplied waves as-is or `explain` constraints. The last two are read-only.
 
-Inspect real prerequisites, contracts, migrations, generated files, write targets, services, test data and integration cost. Separate start dependencies, final checks and writer conflicts. Prefer distinct owners or isolated resources; worktrees alone do not isolate contracts or services. Ask before changing boundaries.
+Check relevant contracts, migrations, writes, generated files, services, test data and integration cost using permitted evidence. Distinguish start gates, final checks and writer conflicts. Prefer separate owners or isolated resources; worktrees alone do not isolate services or contracts. Ask before changing boundaries.
 
-Encode conflicts, hard order, priorities, checkpoints and capacity. Use `barrier` (default, finish the group), `ready` (refill slots), `serial` or `auto` (capacity and gates). Disclose conservative serialization. Stop if mandatory parallelism is impossible.
+Encode hard order, conflicts, priorities, capacity and checkpoints. Use `barrier` (default), `ready`, `serial` or `auto`. Disclose conservative serialization. Stop if required parallelism is impossible.
 
-Follow the [scheduler protocol](references/scheduling.md). Reject duplicate keys before normalizing Markdown or YAML to JSON. Use the [Python calculator](scripts/schedule.py) first or [Node.js calculator](scripts/schedule.mjs) on request or if Python is unavailable. Calculators check declared constraints only. If neither works, mark manual analysis unverified. Never switch engines to bypass errors.
+Follow the [scheduler protocol](references/scheduling.md). Reject duplicate keys before normalizing Markdown or YAML to JSON. Use the [Python calculator](scripts/schedule.py) first or [Node.js calculator](scripts/schedule.mjs) on request or when Python is unavailable. Never switch to bypass errors. If neither works, mark manual analysis unverified.
 
 # Verification
 
-Check coverage, order, conflicts, limits, fingerprints, live locks, warnings and blocked branches. Preserve user limits, IDs and valid results. Recheck affected evidence on drift. Never drop a constraint. If input is invalid or cyclic, withhold executable waves, explain the blocker and request a correction.
+Calculators cover declared inputs only. Check coverage, order, conflicts, limits, fingerprints, locks, warnings and blocked branches. Preserve IDs, all constraints and valid results. Never drop an edge to force a solution. Recheck affected evidence on drift. For invalid input or a cycle, stop with the conflict and correction needed, not executable waves.
 
-Check that consumers can finish: allow compatible same-wave verification providers; otherwise place providers first. Flag verification stalls. Hold new starts on a live stall and propose reordering, capacity changes or a separate integration task for approval. Require the execution coordinator to recheck state, permissions and verification before dispatch.
+Ensure final checks can finish: allow compatible same-wave verification; otherwise put providers first. Flag stalls. On a live stall hold new starts and seek approval for reordering, capacity changes or a separate integration task. The execution coordinator must recheck state, permission and verification before dispatch.
 
 ## Outputs
 
-In simple Chinese answer the requested operation once. For a schedule show strategy, groups, next eligible tasks, logical and effective capacity, critical path, checkpoints, blockers and uncertainty. Never invent durations or claim optimality.
+In simple Chinese give the verdict and reason for validation, or the binding trade-offs for explanation. For schedules show ordered groups once, with strategy, next eligible tasks, logical and effective capacity, critical path, checkpoints, blockers and gaps. Explain simple orders in one place. No calculator dump, invented durations or optimality claims.
 
-Default to chat. Reserve time for required checks or stop. Save only an authorized, valid generated or revised schedule to `.protean/work/<summary>/waves.md`. Preserve unrelated text and project language. Read back and validate saved groups against the same inputs. For ownership or handoffs see [planning conventions](../_shared/references/planning.md).
+Default to chat. Save only valid generated or revised schedules with permission to `.protean/work/<summary>/waves.md`. Read back saved groups and validate against the same inputs. Do not write without time to verify. Preserve unrelated text and project language. For unresolved ownership or handoffs see [planning conventions](../_shared/references/planning.md).

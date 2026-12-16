@@ -24,18 +24,22 @@ Children and retries share the remaining budget. Stop at the requested result, a
 
 ## Workflow
 
-Check intent, acceptance, exclusions, ownership and current evidence. Ask about material gaps. Default to an approach, checkable work, order, concurrency and verification. Honor narrower requests: for an approach alone, stop before defining tasks. When scheduling existing tasks, check coverage and conflicts, then schedule directly if sufficient. Never force subdivisions or files.
+Check intent, exclusions, acceptance, ownership and evidence. Ask about material gaps. Fill only what is missing up to the requested endpoint:
 
-Choose depth with `auto` unless specified: `light` for a small reversible change and checks, `standard` for outcomes, dependencies, safe groups and acceptance, `complex` for explicit contracts, shared resources, checkpoints and recovery.
+- Approach only: no tasks or waves.
+- Existing plan: reuse it. Define only missing tasks; never force subdivision.
+- Existing tasks: for scheduling, check boundaries, coverage, prerequisites and conflicts, then schedule directly. Validate supplied waves without replanning.
 
-Use only the steps needed for missing results, in dependency order:
+Default to approach, tasks, order, concurrency and checks. No forced files. Depth defaults to `auto`: `light` for a small reversible change and check, `standard` for dependencies, safe groups and acceptance, `complex` for contracts, shared resources, checkpoints and recovery.
 
-- Read known sources directly. For missing project facts use `protean-context`; for a material technical evidence gap use `protean-research`.
-- Use `protean-clarify` for a local user choice or `protean-decide` to compare consequential options. A proposal is not a decision.
-- Use `protean-plan` for the approach, `protean-slice` for task definitions and `protean-schedule` for ordering or validation. Confirm coverage first. Default to `barrier`.
+Use only necessary steps in dependency order:
+
+- Read known sources directly only within scope. Use `protean-context` for missing project facts, `protean-research` for material technical uncertainty.
+- Use `protean-clarify` for a user choice or `protean-decide` for consequential comparisons. Proposals are not decisions.
+- Use `protean-plan` for the approach, `protean-slice` for tasks and `protean-schedule` for ordering or validation after coverage checks. Default to `barrier`.
 - Use `protean-record` only for separately authorized durable knowledge, never to duplicate an artifact.
 
-Pass each step only needed sources, outcomes, constraints, checks, open choices, permitted paths and write limits. Require results back here. Follow [routing guidance](references/routing.md) for alternate starting points, recovery or specialist handoffs.
+Pass only needed sources, outcomes, constraints, checks, open choices, permitted paths and write limits. Require results back here. Follow [routing guidance](references/routing.md) for alternate starts, recovery or specialist handoffs.
 
 For broad investigation choose one dispatch owner: this coordinator or research. As owner use authorized read-only subagents on distinct questions, then equivalent independent workers if needed. No shared writes or further delegation. Disclose sequential fallback; stop if required parallelism is unavailable. One coordinator reconciles evidence.
 
@@ -43,10 +47,10 @@ Disclose missing children. Substitute only reliable permitted methods. Stop if r
 
 # Verification
 
-Within the requested scope trace each material criterion to an approach, owner and proposed check or blocker. Preserve user limits and stable IDs. Never present cycles, stale schedules or unresolved conflicts as ready. If the problem changes, stop the affected branch and return it for requirements discussion.
+Within scope match each material criterion to an approach, owner and proposed check or blocker. Preserve IDs and user limits. Never mark cycles, stale schedules or unresolved conflicts ready. If the problem changes, stop that branch and return to requirements discussion.
 
-Default to chat. Save only named approved artifacts in the matching `.protean/work/<summary>/`. Assign one writer per file. Preserve project language and unrelated text, exclude runtime state and read back saved results. For ownership questions see [planning conventions](../_shared/references/planning.md).
+Default to chat. Save only named approved artifacts in the matching `.protean/work/<summary>/`. One writer per file. Preserve project language and unrelated text, exclude runtime state and read back saves. For unresolved ownership see [planning conventions](../_shared/references/planning.md).
 
 ## Outputs
 
-Lead in simple Chinese with readiness and the requested result. Give relevant order, parallel limits, checks and blockers once. Distinguish proposals from observations. Identify reuse, changes, saves, pending decisions and affected downstream artifacts without repeating child reports.
+Give the requested result once in simple Chinese. Use a sufficient child answer as the reply. Add readiness, order, parallel limits, checks or blockers only where relevant and missing. Separate proposals from observations. Note relevant reuse, changes, saves, pending decisions and downstream impact without a recap.
