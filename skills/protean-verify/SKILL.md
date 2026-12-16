@@ -5,11 +5,15 @@ metadata:
   type: atomic
 ---
 
-# Verify a completion claim
+# Goal
+
+Tell the owner whether the exact completion claim is supported now and what, if anything, still blocks it.
 
 ## Inputs
 
 Identify the claim, task, wave, or run scope, actual version including local edits, agreed criteria, exclusions, required methods and approvals. Use available observations, test results, review findings, acceptance comparisons, and worker reports. Clarify material gaps in the claim itself.
+
+# Constraints
 
 ## Scope
 
@@ -20,30 +24,18 @@ Use only permitted direct observations needed to settle the claim, such as readi
 
 ## Workflow
 
-### Identify what must be proven
+Separate mandatory checks and human decisions from optional improvements. Trace each obligation to actual outputs and assertions, not labels, plans, exit codes or worker summaries.
 
-1. State the exact outcome and version. Separate mandatory checks, human decisions, and optional improvements. Do not require every possible quality step.
-2. Map each required claim to an observable result and its source. Check actual outputs and relevant assertions, not just labels, exit codes, or worker summaries. A plan is not a result.
+Reuse unaffected proof. After changes compare relevant content, criteria, dependencies, data, environment and integration state. Recheck affected claims. If impact is unclear, widen the evidence review, not execution rights. Apply [evidence validity](references/evidence-validity.md): `current`, `stale`, `missing`, `conflicting`, `inapplicable` or `waived`.
 
-### Establish applicability
+Reconcile open findings, original failure triggers and required independence. A fix attempt, skip or unexplained successful retry cannot clear a concern. Match approvals to owner, scope and version. Material changes invalidate affected approvals. A valid waiver changes obligations, not test results.
 
-3. Compare target content, acceptance rules, dependencies, data, environment, and integration state. Apply [evidence validity](references/evidence-validity.md): `current`, `stale`, `missing`, `conflicting`, `inapplicable`, or `waived`. Only current supporting evidence proves an active obligation.
-4. Preserve unaffected proof. Recheck affected claims after edits, integration, fixes, or changed inputs. If impact is unclear, widen the evidence review, not execution authority.
-5. Reconcile open findings, original failure triggers, and required independence. An attempted fix, a skipped case, or an unexplained successful retry does not resolve a required concern.
-6. Match each required approval to its owner, scope, and current version. Material changes invalidate affected approvals. A valid waiver changes the obligation; it does not establish a pass for the omitted check.
+# Verification
 
-### Decide and stop
+Use the [completion gates](references/completion-gates.md) for this scope. Separate worker results cannot prove integration or overall completion. Respect holds and preserve all known failures. Stop at the endpoint, an authority boundary or the effort limit.
 
-7. Apply the [completion gates](references/completion-gates.md) to the scoped claim. Do not infer integrated success from separate worker results or global completion from a task.
-8. Stop at the requested boundary, missing authority, or exhausted budget. Return a decision and the smallest remaining action; never dispatch it yourself.
+Return one status: `cancelled` after confirmed cancellation, `waiting` for a required decision, `failed` for a demonstrated failure, `blocked` for a missing prerequisite or `unverified` for insufficient evidence. Use `passed` only when current evidence supports all active obligations, required decisions are complete and no blocker remains.
 
 ## Outputs
 
-Lead in simple Chinese with one worker result: `passed` only with sufficient current proof, `failed` for demonstrated failure, `blocked` for missing prerequisites, `unverified` for inadequate proof, `waiting` for a required decision, or `cancelled` after confirmed cancellation.
-
-State scope, version, decisive observations, limitations, unresolved obligations, and any waivers. Report other relevant failures even during a hold. Send the result to the owner; it does not authorize acceptance, commit, merge, or release.
-
-## Supporting Files
-
-- For a multi-gate decision, adapt the [verification template](assets/verification-template.md).
-- For finding status and handoffs, see [quality conventions](../_shared/references/quality.md) if available.
+Lead in simple Chinese with that status. Give scope, version, decisive observations, limits, unresolved obligations, waivers and the smallest next action once. Never dispatch it or infer acceptance, commit, merge or release authority. Use the [verification template](assets/verification-template.md) for a complex decision and [quality conventions](../_shared/references/quality.md) for handoffs.

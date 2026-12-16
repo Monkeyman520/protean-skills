@@ -5,11 +5,15 @@ metadata:
   type: atomic
 ---
 
-# Simplify without changing behavior
+# Goal
+
+Make the code easier to understand without changing its observable contract. Fewer lines alone are not an improvement.
 
 ## Inputs
 
 Use a named change, file, module, project, or snippet. Identify the current version, requested benefit, allowed paths, preserved behavior, exclusions, and available baseline evidence. Clarify whether a numeric target is mandatory or aspirational.
+
+# Constraints
 
 ## Scope
 
@@ -20,26 +24,18 @@ Do not fix bugs, change public contracts, redesign ownership, introduce dependen
 
 ## Workflow
 
-### Understand before editing
+Pin the baseline including local edits and existing failures. Inspect relevant callers, tests and non-obvious branches; consult history only when useful and authorized. Prefer a passing baseline. Identify what an observer could notice: outputs, errors, order, side effects, compatibility, cleanup and operational constraints.
 
-1. Pin the baseline, including local modifications. Inspect relevant callers, tests, history when useful, and the reason for each non-obvious branch. Preserve other contributors' work.
-2. Identify the observable contract: outputs, errors, ordering, side effects, compatibility, cleanup, and relevant operational constraints. Prefer existing evidence from a passing baseline. If preservation cannot be assessed safely, return proposals only.
-3. Evaluate [simplification candidates](references/simplification-patterns.md). Explain the concept, duplicate state, or caller obligation that would disappear and why the remaining code is clearer.
-4. In audit mode, report candidates, retained safeguards, risks, and checks needed. Stop without edits or claims that proposed changes were verified.
+Select [simplifications](references/simplification-patterns.md) by what readers or callers no longer need to track. Skip uncertain candidates. In audit mode or without a safe basis for comparison, propose changes and checks only.
 
-### Apply only authorized changes
+When authorized, apply one coherent transformation at a time. Preserve others' work. Do not move complexity elsewhere, obscure intent with shorthand or force deletions to meet a quota.
 
-5. Make one small coherent transformation at a time. Do not relocate complexity or replace clear code with clever shorthand. Skip a candidate if its purpose or reach is uncertain.
-6. Compare the actual change and [check behavior preservation](references/behavior-preservation.md) using permitted direct checks. Honor the caller's exclusions and budget. Return missing specialist checks to the owner.
-7. On a regression, stop and report the affected paths and last known good result. Undo only your own isolated edit when safe and authorized; never reset the workspace. After further edits, invalidate affected evidence.
-8. Stop when the requested benefit is achieved, no safe improvement remains, a gate is unmet, or two attempts make no progress. Do not force deletions to meet a quota.
+# Verification
+
+Inspect the actual diff and [compare behavior](references/behavior-preservation.md) with equivalent permitted checks, including relevant failure paths. Invalidate affected proof after further edits. Return missing specialist work to the owner.
+
+On regression stop and report affected paths and the last known good result. Undo only your isolated edit when safe and authorized. Never reset the workspace. Stop at the requested benefit, a gate or budget limit, when no safe improvement remains or after two attempts without progress.
 
 ## Outputs
 
-Lead in simple Chinese with the mode, proposed or actual changes, and concrete reduction in understanding cost. State affected paths, preserved contracts, checks actually performed, skipped candidates, and remaining risks.
-
-For applied changes require both the requested benefit and current behavior evidence before passing. Report an unmet mandatory threshold or unverified preservation explicitly. A useful audit or a shorter file is not proof of a safe edit.
-
-## Supporting Files
-
-- For finding status and handoffs, see [quality conventions](../_shared/references/quality.md) if available.
+In simple Chinese give the mode, proposed or actual change, concrete benefit and retained safeguards once. Identify paths, checks performed, skipped candidates and risks. An audit is not proof of a safe edit. Pass an applied change only with the requested benefit and current behavior evidence. Flag unmet mandatory thresholds and missing proof. See [quality conventions](../_shared/references/quality.md) for handoffs.
