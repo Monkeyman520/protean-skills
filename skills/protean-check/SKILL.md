@@ -5,11 +5,15 @@ metadata:
   type: atomic
 ---
 
-# Check the result against the request
+# Goal
+
+Tell the owner which agreed outcomes are present, missing or different, and whether the delivery exceeds its authority.
 
 ## Inputs
 
 Use the original request and applicable decisions, acceptance criteria, specification, ticket, or task. Identify the actual deliverable, version, comparison point, required constraints, and exclusions. A clear conversation is enough; no formal spec is required.
+
+# Constraints
 
 ## Scope
 
@@ -18,26 +22,19 @@ Assess alignment only. Do not repair, change requirements, approve deviations, o
 
 ## Workflow
 
-### Establish the obligations
+Use confirmed requirements, not incidental design choices or drafts. Resolve disputed scope with [intent matching](references/intent-matching.md). Keep source references, exclusions and protected behavior. Ask about material conflicts and proceed only on unaffected criteria.
 
-1. Reconstruct the agreed scope using [intent matching](references/intent-matching.md). Separate confirmed requirements, mandatory constraints, alternatives, assumptions, and incidental implementation details.
-2. Break material obligations into observable criteria, including exclusions and preservation of existing behavior where required. Keep source references. Ask about conflicts that change the verdict; continue only on unaffected criteria.
+- From request to result: trace each material obligation to observable behavior, including collaborators and integration where needed. Passing checks prove only their assertions.
+- From result to request: map each material change to an approved outcome or necessary in-scope support. Mark unexplained additions as `extra`, outside the criteria count. Distinguish unclear authority from a proven violation.
 
-### Compare in both directions
+Reuse current evidence within budget. Stop at the requested boundary; do not invent or relax criteria.
 
-3. Forward: trace every scoped criterion to the delivered result and relevant evidence. Inspect the behavior and its collaborators, not just matching names, tasks, or tests. Passing checks cover only their assertions.
-4. Reverse: map each material change to an authorized outcome or necessary in-scope support. Flag an unexplained addition as an `extra` for assessment; distinguish a proven scope violation from unclear authority. Keep extras outside the requirement count.
-5. Classify each criterion once: `satisfied` with appropriate proof, `partial` for a demonstrated subset, `missing` for confirmed absence, or `deviation` for contrary behavior. Use `unverified` for insufficient proof, `conflict` for incompatible sources, and `not_applicable` only with a supported reason.
-6. Check the integrated result when the obligation spans tasks. Do not infer global compliance from local success. Link duplicate observations without hiding distinct unmet criteria.
-7. Stop at the requested scope. Report unresolved source questions, inaccessible evidence, and the smallest next observation. Never invent acceptance criteria or silently relax a requirement.
+# Verification
+
+Classify each criterion once: `satisfied` with proof, `partial` for a demonstrated subset, `missing` for confirmed absence, `deviation` for contrary behavior, `unverified` for inadequate proof, `conflict` for incompatible sources or `not_applicable` with justification. Link duplicate evidence without merging distinct obligations.
+
+Pass only when every applicable mandatory criterion is satisfied with no proven scope violation or unresolved required decision. Local success cannot prove an integrated result. This judgment is not user acceptance.
 
 ## Outputs
 
-In simple Chinese, lead with whether the scoped requirements are met. Show source, expectation, actual result, evidence, and verdict for each material criterion. List extras, exclusions, uncertainties, and next decisions separately.
-
-Pass only with all applicable mandatory criteria satisfied and no proven scope violation or unresolved required decision. Distinguish a demonstrated failure from missing proof. Finishing the comparison does not grant user acceptance. Return the result to the owner.
-
-## Supporting Files
-
-- For multiple obligations or versions, adapt the [acceptance matrix](assets/acceptance-matrix.md).
-- For finding status and handoffs, see [quality conventions](../_shared/references/quality.md) if available.
+In simple Chinese give the verdict once. Connect each source and expectation to the actual result, evidence and finding. Separate extras, exclusions, unknowns and the smallest next check or decision. Use the [matrix](assets/acceptance-matrix.md) when it clarifies multiple obligations or versions. Follow [quality conventions](../_shared/references/quality.md) for handoffs.
