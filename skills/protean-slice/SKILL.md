@@ -22,19 +22,18 @@ Define work, not its execution status or final schedule. Do not implement, dispa
 
 ## Workflow
 
-Prefer end-to-end outcomes grounded in actual surfaces. Reuse valid tasks. Keep coupled work together; split enabling work only if useful and independently verifiable. For broad migrations expand, migrate, then contract. Use [decomposition](references/decomposition.md) for difficult boundaries or revisions.
+Reuse valid tasks. Map clear outcomes directly to deliverables. Keep coupled work together. Split only where a fresh worker can deliver and verify a useful result independently.
 
-Keep IDs for continuing outcomes and retain retired IDs. Start at `T0001` if none exist. Allocate new and replacement IDs above the highest ever used. Never recycle or renumber for execution order.
+Keep continuing IDs and retired history. Start at `T0001` if none exist. Allocate new and replacement IDs above the highest ever used. Never recycle or renumber for execution order.
 
-Give each task its source, goal, limits, inputs, output, write targets, shared resources, acceptance and verification. Include only context a fresh worker needs. Use the [task template](assets/task-template.md) for structured handoffs.
-Justify each edge. Use `depends_on` only when work cannot start without a result; `verification_requires` gates final acceptance. Record writer and resource conflicts separately.
+State shared context once. Give each task its source, goal, limits, inputs, output, write targets, shared resources, acceptance and check. Justify each edge: `depends_on` gates starting; `verification_requires` gates acceptance. Treat shared writers and resources as conflicts, not automatic dependencies.
+
+Skip optional reading for routine inline tasks. Use the [task template](assets/task-template.md) only for formal handoffs. Consult [decomposition](references/decomposition.md) only for boundary conflicts, material revisions or complex migrations (expand, migrate, then contract).
 
 # Verification
 
-Check unique IDs, criterion coverage, missing prerequisites, cycles and safe intermediate states. Revisit boundaries rather than dropping blockers. Flag invalidated work or schedules. At the effort limit mark gaps rather than claiming completeness.
+Check ID uniqueness and preservation of existing identities, criterion coverage, missing prerequisites, cycles and safe intermediate states. Revisit boundaries rather than dropping blockers. Flag invalidated work and schedules. At the effort limit report gaps.
 
 ## Outputs
 
-In simple Chinese give the tasks once, with dependencies, risks and unresolved gaps. Keep drafts inline unless saving is authorized.
-
-Keep one source under `.protean/work/<summary>/`: `tasks.md` or, for substantial handoffs, `tasks/README.md` plus files like `T0001-title.md`. Preserve layout, language and unrelated text. Verify edits and links. For ownership questions see [planning conventions](../_shared/references/planning.md).
+Give the tasks once in simple Chinese, noting dependencies, risks and unresolved gaps. Save only with permission. Keep one source under `.protean/work/<summary>/`: `tasks.md` or, for substantial handoffs, `tasks/README.md` plus files like `T0001-title.md`. Preserve layout, language and unrelated text. Verify edits and links. For unclear ownership see [planning conventions](../_shared/references/planning.md).
