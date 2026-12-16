@@ -5,11 +5,15 @@ metadata:
   type: atomic
 ---
 
-# Prepare a handoff
+# Goal
+
+Give the next person enough reliable context to take one safe next step without replaying the session.
 
 ## Inputs
 
 Current goal, available session evidence, and optional work directory or output preference: summary only, save only, or both.
+
+# Constraints
 
 ## Scope
 
@@ -18,16 +22,16 @@ Return a summary inline by default, even when the work directory is obvious. Sav
 
 ## Workflow
 
-1. Match the goal to `.protean/work/<summary>/` or the specified project-local directory. If the work directory cannot be listed or located from known paths, state that limit instead of guessing directory names. If saving was requested but the destination is missing or ambiguous, ask before writing. Reject paths that escape the project.
-2. Compare the conversation, existing notes, files, and Git status or diff where available. Separate completed, in-progress, and remaining work. Identify uncommitted changes without assuming authorship.
-3. Capture relevant decisions, limits, blockers, failed attempts and causes if known, checks and results, and one concrete next action. Mark unverified items. Past permissions are not transferable.
-4. Link to authoritative files rather than copying plans, secrets, or transcripts. Omit empty sections. Use the project's document language, otherwise the conversation language.
-5. If saving, preserve user-authored content, ask about conflicts, and update only changed handoff details. Recheck the saved note against available evidence and verify its links.
+Reuse confirmed facts. Resolve material gaps or drift against permitted notes, files and Git status or diff within budget. Distinguish completed, ongoing and remaining work. Flag uncommitted changes without assuming authorship.
+
+Capture decisions, constraints, blockers, failed attempts and known causes, actual checks and results relevant to resuming. Link authoritative files instead of copying plans. Omit empty sections, secrets and transcripts. Past permission does not transfer.
+
+Only for relevant notes or saving, match the goal to `.protean/work/<summary>/` or the specified project-local directory. Consult [knowledge conventions](../_shared/references/knowledge.md) if layout or ownership is unclear. Disclose listing or location limits; never guess or escape the project. Ask before writing to a missing, ambiguous or conflicting destination. Preserve user text and update only changed details in the project document language, otherwise the conversation language.
+
+# Verification
+
+Check that the next action follows from actual state and mark unknowns. For a save, read back the note, compare it to evidence and verify links before claiming success.
 
 ## Outputs
 
-Use simple Chinese for the requested summary or a brief save receipt. Identify the next action, any limits on verification, and the saved path if written. If saving fails, say so and provide the handoff inline.
-
-## Supporting Files
-
-- If available, consult [knowledge conventions](../_shared/references/knowledge.md) for project layout and ownership. This Skill also works without that reference.
+In simple Chinese give the requested summary or brief save receipt with the next action, verification limits and saved path if applicable. For both, include the receipt with the summary. If saving fails, disclose it and deliver the handoff inline.
