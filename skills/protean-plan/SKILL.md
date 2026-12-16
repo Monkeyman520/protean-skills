@@ -22,18 +22,20 @@ Plan only. Do not implement, execute proposed checks, assign workers, or change 
 
 ## Workflow
 
-Check relevant sources, interfaces and decisions. Keep valid parts of the existing plan. Cite actual locations; mark proposed paths and explain how to settle unknowns.
+Reuse confirmed facts and valid prior work. For missing decisions identify the responsible role, ask and plan only unaffected work. Do not search for policy the user says is undecided.
 
-Prefer reuse. Order changes by real prerequisites, showing each result and the interfaces it consumes or changes. For consequential choices compare alternatives, ownership, compatibility and cost. If a material choice is unresolved, ask the responsible owner for a decision and plan only unaffected work.
+Inspect only permitted sources needed to choose or check the approach. Cite real paths, label proposed ones and state how to resolve evidence gaps. Stop at sufficient evidence or the effort limit.
 
-Use the [plan template](assets/plan-template.md) only when structure helps. For revisions explain what changed and why. Never silently replace an approved approach.
+Order changes by prerequisite, naming affected interfaces and results. Compare alternatives, ownership, compatibility and cost only for consequential choices. Explain revisions and downstream tasks or schedules to recheck. Never silently replace an approved approach.
+
+Use the [template](assets/plan-template.md) only for complex plans or on request. See [planning conventions](../_shared/references/planning.md) only for unclear ownership or handoffs.
 
 # Verification
 
-Trace each material criterion to an owning step and observable check or blocker. Check intermediate states, credible failures and relevant migration, reversibility and rollback needs. Flag affected tasks and schedules for review. Stop at a supported approach or the effort limit; disclose missing evidence.
+Pair each material criterion with a step and observable check or blocker. Consider credible failures, safe intermediate states and relevant migration, reversibility and rollback needs.
 
 ## Outputs
 
-Lead in simple Chinese with the approach, proposed checks and blockers. For small changes give the change, boundary and check once.
+Give the approach directly in simple Chinese. Pair risks and checks with their steps. For a small change, give one brief explanation including any blockers.
 
-Save only when authorized to the matching `.protean/work/<summary>/plan.md`. Preserve unrelated text and project language, otherwise use the conversation language. Read back against sources. For ownership or handoff questions see [planning conventions](../_shared/references/planning.md).
+Save only with permission to the matching `.protean/work/<summary>/plan.md`. Preserve unrelated text. Use the project language or else the conversation language. Read back and check saved content against sources.
