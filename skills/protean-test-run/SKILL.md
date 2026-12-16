@@ -24,22 +24,24 @@ Execute only authorized checks. No new tests, fixes, snapshot acceptance, instal
 
 Use the lightest sufficient effort (`auto`: `quick`, `focused` or `deep`) within the remaining budget. Never drop required checks.
 
-Check the working directory, version including local edits, relevant scripts, filters, settings, hooks and prerequisites. Confirm data, isolation, resource caps, cleanup and effects on accounts, network, artifacts and shared state. Pause before unsafe or unauthorized operations.
+For a specified method, verify its scope and safety without surveying alternatives. Otherwise choose the smallest reliable existing check and permitted tool for the goal. Disclose substitutions and limits; block if a required method is unavailable.
 
-Use the specified method. If unspecified, choose the most reliable permitted project or agent tool. Disclose substitutions and limits; block if a required method is unavailable. Consult only relevant guidance for [browser](references/browser.md), [API](references/api.md) or [performance](references/performance.md) checks.
+Reuse confirmed facts for the current version and environment. Verify remaining prerequisites: working directory, local edits, scripts, filters, settings, hooks, data, isolation, resource caps, cleanup and effects on accounts, network, artifacts and shared state. Pause before unsafe or unauthorized operations. Consult [browser](references/browser.md), [API](references/api.md) or [performance](references/performance.md) guidance only for relevant gaps.
 
-Reserve budget, run the selection and observe actual matches, assertions, results and exit status where applicable. Respect timeouts and stop rules. Reconcile live processes and effects after timeout before further action.
+Reserve budget and run the selection. Capture matches, assertions, results and applicable exit status. Honor timeouts and stops. Reconcile live processes and effects after timeout before further action.
 
-Never retry deterministic failures or automatically repeat real effects. Only for suspected instability, rerun unchanged safe checks with permission (default two extra attempts maximum). Retain every attempt. Count reruns separately from repairs against the same budget. Stop on sufficient evidence, a gate, exhaustion or two attempts without progress.
+Never retry deterministic failures or automatically repeat real effects. Only for suspected instability, rerun unchanged safe checks with permission (default two extra attempts maximum). Retain every attempt. Count reruns separately from repairs against the same budget. Stop at a gate, exhaustion or two attempts without progress.
 
 # Verification
 
-Compare expected and observed behavior per case. Distinguish `passed` from `failed` assertions, execution `error`, `blocked` prerequisites, `skipped` or `not_run` cases and `flaky` results across comparable attempts. Zero matches, skips, missing proof, human instructions or exit zero alone cannot establish success. Separate case counts from attempts.
+Zero matches leave the requested behavior unverified. Report the selector, count and exit status; do not widen the search. Skips, missing proof, human instructions or exit zero alone cannot establish success.
 
-Distinguish suspected product, test, environment or dependency faults from instability and unknowns. Cite observations and uncertainty, not just exit codes. A baseline claim needs comparable prior evidence. See [testing conventions](../_shared/references/testing.md) for ambiguous status or handoffs.
+Compare expected and observed behavior per case. Keep `passed`, `failed`, `error`, `blocked`, `skipped` and `not_run` distinct. Mark conflicting comparable outcomes `flaky`. Count cases separately from attempts.
+
+Stop on sufficient evidence. Separate suspected product, test, environment or dependency faults from instability and unknowns; do not expand into debugging. Baseline claims need comparable prior evidence. See [testing conventions](../_shared/references/testing.md) for ambiguous status or handoffs.
 
 ## Outputs
 
-In simple Chinese give the outcome once, with version, method, counts, attempts, expected vs actual behavior, failures, omissions and next decision. Return redacted evidence inline. Use the [template](assets/test-evidence.md) only for structured handoffs.
+Give one redacted result in simple Chinese. Group matching outcomes; include version, method, counts, attempts, expected vs actual behavior, failures, omissions and any needed decision. Default to inline; use the [template](assets/test-evidence.md) only for structured handoffs.
 
 Only an authorized standalone owner may update the matching `verification.md`. Preserve unrelated text, use project or conversation language and read back edits.
