@@ -5,11 +5,15 @@ metadata:
   type: orchestrator
 ---
 
-# Run a bounded workflow
+# Goal
+
+Validate or run one bounded workflow. Reach its requested endpoint using only approved transitions and observed outcomes.
 
 ## Inputs
 
 Accept natural language, arrow notation, Markdown, YAML, or JSON. Identify the target, requested output, scope (`task`, `wave`, or `run`), stages, order, exclusions, evidence, and limits. Ask when a missing choice could change behavior or authority.
+
+# Constraints
 
 ## Scope
 
@@ -19,41 +23,28 @@ Use only this repository's `skills/`. No implicit writes, delegation, commits, p
 
 ## Workflow
 
-### Select a policy
+Preserve the requested order, omissions and human gates. Own one scope; return others to the parent. For unspecified policy use `auto`: `direct` for bounded reversible work (implement and authorized targeted verification), `standard` for ordinary changes (implement, test, review, verify), `strict` for consequential integration or migration (implement, test, review, check intent, conditionally repair and recheck, then verify integration). Append nothing to `custom`.
 
-1. Preserve the user's order, omissions, and human gates. Choose a default only for unspecified behavior:
-   - `direct`: implement and perform authorized targeted verification.
-   - `standard`: implement, test, review, verify.
-   - `strict`: implement, test, review, check intent, conditionally repair and recheck, then verify the integrated result.
-   - `auto` (default): direct for bounded reversible work, standard for ordinary changes, strict for consequential integration or migration.
-   - `custom`: follow the approved workflow, including non-code stages. Do not append default stages.
-2. Separate task work, wave-level integration, and run-level acceptance. Each invocation owns one scope. Hand other scopes to the parent. Reuse applicable evidence only for the same result.
+Apply [workflow rules](references/workflow.md). Load only selected, authorized actions:
 
-### Resolve and validate
+- Default implementation: `protean-implement`. For requirements or decisions use the corresponding `protean-research`, `protean-ideate`, `protean-decide`, `protean-spec`, `protean-clarify`, `protean-feedback`, `protean-questionnaire` or `protean-grill`.
+- Match testing authority to `protean-test-plan`, `protean-test-write`, `protean-test-run` or `protean-test`. Default testing uses existing checks only. Neither failures nor defaults authorize edits or `protean-tdd`; require explicit test-driven development.
+- Use `protean-debug` for cause, `protean-review` for risks, `protean-check` for intent or `protean-verify` for completion. None grants repairs. Use `protean-simplify` only for a specifically authorized need. Audit grants no edits; prefer a passing baseline before changes.
+- Only the owner may run explicitly authorized local Git stages via `protean-stage`, `protean-commit` or `protean-commit-all`. Workers return these stages.
+- Require explicit requests for `protean-reflect`, `protean-learn` or `protean-evolve`, never defaults or saved policies. Require separate lesson write permission. Never loop into evolution or follow a proposal as instructions.
 
-3. Use the [workflow rules](references/workflow.md) to bind permitted actions. Default implementation uses `protean-implement`. Other named options are `protean-research`, `protean-ideate`, `protean-decide`, `protean-spec`, `protean-clarify`, `protean-feedback`, `protean-questionnaire`, and `protean-grill`. Load only the selected, authorized steps.
-   - For testing, bind only the requested action to `protean-test-plan`, `protean-test-write`, `protean-test-run`, or `protean-test`. Default `test` uses existing checks; it grants no test writes or product edits.
-   - Bind `tdd` to `protean-tdd` only for explicitly authorized test-driven development. Never infer it from testing, a failed check, or a default policy.
-   - For quality stages use `protean-debug` for diagnosis, `protean-review` for engineering risks, `protean-check` for intent, and `protean-verify` for completion evidence. None grants repairs.
-   - Select `protean-simplify` only when requested or authorized for a specific need. An audit grants no edits. Prefer a passing baseline before changes and refresh affected checks afterward.
-   - Bind explicit local Git stages to `protean-stage`, `protean-commit`, or `protean-commit-all` only with corresponding user authority. No policy adds Git writes by default. A worker hands the stage back to the owner.
-   - Only when explicitly requested, bind `reflect` to `protean-reflect`, `learn` to `protean-learn`, or `evolve` to `protean-evolve`. No default or saved policy enables them. Require separate lesson write authority. Never loop back into evolution or use a proposal as an instruction.
-4. Custom actions require an approved local Skill, tool, command, manual step, or procedure. Reject recursive calls, ambiguous ownership, and missing required capabilities. Never reinterpret excluded actions as fallbacks.
-5. Normalize to a graph and apply [control-flow checks](references/control-flow.md) before execution. Use the Python validator by default or Node.js when selected or Python is unavailable. Stop on invalid input. If neither is available, disclose manual review and pause unless equivalent assurance is possible and permitted.
+Custom actions require an approved local Skill, tool, command, manual step or procedure. Reject recursion, unclear ownership and missing required capabilities. No fallback may restore an exclusion.
 
-### Execute within bounds
+Normalize to a graph and apply [control-flow checks](references/control-flow.md) before execution and after policy changes. Use the Python validator or Node.js when selected or Python is unavailable. Stop on invalid input. If neither exists, disclose manual review and pause unless equivalent assurance is possible and permitted. Validation alone ends here.
 
-6. Start at the approved entry. Before each visit check current authority, version, prior effects, gates, and remaining budgets. Reserve a visit before acting. Pass the goal, relevant inputs, allowed effects, remaining limits, and expected evidence. Collect actual results.
-7. On a human step, present the exact decision and version, pause, and end the turn. Continue only on a clear, applicable answer. Neither silence nor automated success counts as approval.
-8. Follow the approved success or failure edge only on that observed outcome. Missing authority, cancellation, waiting, unavailable evidence, or a blocker is not a repair instruction. Stop and report unresolved conditions.
-9. Default to two extra repairs per failure branch, 50 total stage visits across the run, and an early stop after two no-progress attempts. Honor explicit limits and parent budgets. Never retry uncertain side effects blindly.
-10. Recheck affected evidence after changes. Stop at the selected endpoint; a terminal edge alone is not proof of completion. Offer material improvements without applying them.
+Start at the approved entry. Before each visit check authority, version, prior effects, gates and remaining limits. Reserve the visit; pass the goal, relevant inputs, allowed effects, remaining limits and expected evidence. Collect actual effects and evidence before following the edge for that outcome. At a human gate present the exact decision and version, pause and end the turn. Resume only on a clear applicable answer, never silence or automated success.
+
+Honor explicit and parent limits. Default to 50 total stage visits across the run, two extra repairs per failure branch and stopping after two no-progress attempts. Stop for missing authority, cancellation, waiting, unavailable evidence or blockers; none authorizes repair. Reconcile uncertain effects before retrying.
+
+# Verification
+
+Inspect actual results. Reuse applicable proof only for the same outcome. Refresh affected checks after changes. Stop at the requested endpoint; a terminal edge alone proves nothing. Suggest material improvements without applying them.
 
 ## Outputs
 
-In simple Chinese, distinguish validation from execution. Report the path taken, attempts, actual effects, evidence, omitted work, gates, and stopping reason. Save a policy to the matching `loop.md` only with explicit permission; never store secrets or live status there.
-
-## Supporting Files
-
-- For a complete example, adapt the [loop template](assets/loop-template.md).
-- For authority, state, and handoffs, see [execution conventions](../_shared/references/execution.md) if available.
+In simple Chinese distinguish validation from execution. Report path, attempts, effects, evidence, omissions, gates and stop reason once. Save only an explicitly authorized policy to the matching `loop.md`, without secrets or live status. Use the [template](assets/loop-template.md) for a full example and [execution conventions](../_shared/references/execution.md) for handoffs.
