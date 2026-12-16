@@ -24,20 +24,15 @@ Children and retries share the remaining budget. Stop at the requested result, a
 
 ## Workflow
 
-Check intent, exclusions, acceptance, ownership and evidence. Ask about material gaps. Fill only what is missing up to the requested endpoint:
+Check intent, exclusions, acceptance, ownership and evidence. Ask about material gaps. For one requested result, go straight to the relevant step and verify its answer. Do not plan later stages.
 
-- Approach only: no tasks or waves.
-- Existing plan: reuse it. Define only missing tasks; never force subdivision.
-- Existing tasks: for scheduling, check boundaries, coverage, prerequisites and conflicts, then schedule directly. Validate supplied waves without replanning.
+- Approach: reuse a valid plan or use `protean-plan`. For an approach alone, stop before defining tasks.
+- Tasks: use `protean-slice` only for missing or affected definitions. Keep adequate tasks and never force subdivision.
+- Order or validation: check task coverage, boundaries, prerequisites and conflicts. Pass ready definitions directly to `protean-schedule` without replanning. Default to `barrier`. Validate supplied waves as given.
 
-Default to approach, tasks, order, concurrency and checks. No forced files. Depth defaults to `auto`: `light` for a small reversible change and check, `standard` for dependencies, safe groups and acceptance, `complex` for contracts, shared resources, checkpoints and recovery.
+Unless a narrower endpoint is requested, fill gaps in that order, including concurrency and checks. Depth defaults to `auto`: `light` for a reversible change and check, `standard` for dependencies, safe groups and acceptance, `complex` for contracts, shared resources, checkpoints and recovery.
 
-Use only necessary steps in dependency order:
-
-- Read known sources directly only within scope. Use `protean-context` for missing project facts, `protean-research` for material technical uncertainty.
-- Use `protean-clarify` for a user choice or `protean-decide` for consequential comparisons. Proposals are not decisions.
-- Use `protean-plan` for the approach, `protean-slice` for tasks and `protean-schedule` for ordering or validation after coverage checks. Default to `barrier`.
-- Use `protean-record` only for separately authorized durable knowledge, never to duplicate an artifact.
+Read known permitted sources directly. For gaps only, use `protean-context` for project facts, `protean-research` for technical evidence, `protean-clarify` for user choices or `protean-decide` for consequential comparisons. Proposals are not decisions. Use `protean-record` only for separately authorized knowledge, never to duplicate artifacts.
 
 Pass only needed sources, outcomes, constraints, checks, open choices, permitted paths and write limits. Require results back here. Follow [routing guidance](references/routing.md) for alternate starts, recovery or specialist handoffs.
 
@@ -47,10 +42,10 @@ Disclose missing children. Substitute only reliable permitted methods. Stop if r
 
 # Verification
 
-Within scope match each material criterion to an approach, owner and proposed check or blocker. Preserve IDs and user limits. Never mark cycles, stale schedules or unresolved conflicts ready. If the problem changes, stop that branch and return to requirements discussion.
+Verify the result against the request without repeating the work. Trace each in-scope criterion to an approach, owner and proposed check or blocker. Preserve IDs and user limits. Never mark cycles, stale schedules or unresolved conflicts ready. If the problem changes, stop that branch and return to requirements discussion.
 
 Default to chat. Save only named approved artifacts in the matching `.protean/work/<summary>/`. One writer per file. Preserve project language and unrelated text, exclude runtime state and read back saves. For unresolved ownership see [planning conventions](../_shared/references/planning.md).
 
 ## Outputs
 
-Give the requested result once in simple Chinese. Use a sufficient child answer as the reply. Add readiness, order, parallel limits, checks or blockers only where relevant and missing. Separate proposals from observations. Note relevant reuse, changes, saves, pending decisions and downstream impact without a recap.
+Reply once in simple Chinese. Reuse a sufficient child answer directly. Add only missing readiness, order, parallel limits, checks or blockers relevant to the request. Separate proposals from observations. Note material reuse, changes, saves, pending decisions and downstream impact without a recap.
