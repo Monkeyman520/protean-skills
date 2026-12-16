@@ -5,11 +5,15 @@ metadata:
   type: atomic
 ---
 
-# Stage exactly the selected changes
+# Goal
+
+Inspect, propose or stage exactly the requested changes while preserving every unrelated staged and unstaged choice.
 
 ## Inputs
 
 Identify the repository, worktree, target paths or behavior, exclusions, and any baseline or task evidence. Accept a change list, approved group, or plain request. Default to `auto`: `inspect` for current state, `plan` for proposed selection, `stage` only for a clear staging request.
+
+# Constraints
 
 ## Scope
 
@@ -20,27 +24,19 @@ Use existing Git tools. If a method cannot preserve both staged and unstaged wor
 
 ## Workflow
 
-### Establish selection
+Confirm the worktree, branch, HEAD or initial state and writer status. Stop on conflicts, unfinished operations, detached HEAD, unknown locks or missing authority. Inspect HEAD to index, index to worktree and relevant untracked content separately, including modes, deletions and both sides of renames. For `inspect`, stop here.
 
-1. Confirm the worktree, branch, HEAD or initial state, and exclusive writer. Stop on conflicts, unfinished operations, detached HEAD, unknown locks, or missing authority.
-2. Inspect HEAD to index, index to working tree, and relevant untracked content separately. Include mode changes, both sides of renames, and deletions. In inspect mode report and stop.
-3. Establish [change ownership](references/change-ownership.md) per file or hunk. Check ignored files, secrets, generated outputs, filters, submodules, and exclusions. Clarify uncertain boundaries.
-4. Propose exact paths or hunks, protected changes, and expected index result. In plan mode stop here. A proposed selection is not approval.
+Establish [ownership](references/change-ownership.md) for each selected file or mixed hunk. Check ignored files, secrets, generated outputs, filters, submodules and exclusions. Resolve uncertainty. For `plan`, return exact selections, protected work and expected index without writing.
 
-### Change the index
+Before a write require exclusive ownership, recheck authority and baseline, and apply [index protection](references/index-protection.md). Skip already exact selections.
 
-5. Apply [index protection](references/index-protection.md). Check the current baseline and allowed effects again. If the target is already staged exactly, report no change.
-6. For fully owned files, use literal named paths only. Never use blanket add, force, or directory-wide selection. Keep both authorized halves of a rename together.
-7. For mixed files use [partial staging](references/partial-staging.md) against the current index. Stop if content overlaps, separation changes meaning, or exact selection is unavailable.
-8. Re-read the complete staged delta and residual work. Compare the before and after entries, not merely the command status. Check that protected hunks, unrelated paths, working files, and HEAD were preserved.
-9. On unexpected effects or interruption, stop without clearing the index. Report the actual state and missing proof. Do not retry blindly.
+- Whole files: use literal names only, keeping both authorized rename halves together. Never use blanket, directory-wide or forced adds.
+- Mixed files: use [partial staging](references/partial-staging.md) against the current index. Stop if hunks overlap, separation alters meaning or selection cannot be exact.
+
+# Verification
+
+Reread the complete staged delta and residual work. Compare entries before and after, including protected hunks and unrelated paths. Confirm working files and HEAD stayed unchanged. On interruption, unexpected effects or exhausted budget, stop and account for actual state. Never clear the index or retry blindly.
 
 ## Outputs
 
-Lead in simple Chinese with what was inspected, proposed, or staged. Give selected paths or hunk descriptions, verified index changes, preserved or ambiguous content, and exclusions. Redact sensitive material.
-
-Return the candidate identity and any remaining blocker to the caller. Stage success is not approval to commit the whole index.
-
-## Supporting Files
-
-- For shared authority and handoffs, see [Git conventions](../_shared/references/git.md) if available.
+In simple Chinese report the inspected, proposed or verified selection once. Identify paths or hunks, index changes, protected or ambiguous content, exclusions and blockers. Redact sensitive details. Return the candidate identity per [Git conventions](../_shared/references/git.md). Staging does not authorize a commit.

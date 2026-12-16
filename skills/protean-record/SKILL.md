@@ -5,31 +5,35 @@ metadata:
   type: atomic
 ---
 
-# Record durable knowledge
+# Goal
+
+Save each durable change once, where it belongs. If nothing qualifies, say why and stop before exploring destinations.
 
 ## Inputs
 
-A recording request, relevant conversation or supplied history, and optional work name or destination. Use only accessible sources. Ask if the intended work or meaning is unclear.
+Use the requested scope, authorized evidence and any named target. Clarify ambiguous work or meaning.
+
+# Constraints
 
 ## Scope
 
 Run only on explicit user request or as a named step in an authorized flow. Do not invoke other Skills, manage Skills, or commit.
-Capture what is known; do not redesign a plan or treat model suggestions as decisions. Never save secrets or raw transcripts. Edit root `AGENTS.md` only when the user explicitly targets it; preserve the registration block.
+Separate decisions, observations and proposals. Never promote suggestions to decisions, redesign plans or store secrets or raw transcripts. Edit root `AGENTS.md` only if explicitly targeted; preserve its registration block.
 
-For lessons, record only explicitly supplied, confirmed, reusable guidance with specific lesson save permission. Require When, Do, Why, and Evidence. Ongoing notes alone do not qualify. Skip semantic duplicates, honor the existing store, and pause on conflicts. Do not extract lessons or change their lifecycle.
+Lessons require specific save permission and explicitly supplied, confirmed, reusable guidance with When, Do, Why and Evidence. Ongoing notes do not qualify. Respect the existing store. Never extract lessons or change their lifecycle.
+
 ## Workflow
 
-1. Extract durable changes. Separate confirmed decisions, observed facts, and open proposals. Cite the source when it affects trust. Leave out guesses.
-2. Locate the authoritative document. Use `.protean/` for shared knowledge and `.protean/work/<summary>/` for one goal. Reuse a matching directory or use an English kebab-case summary without numbering. Accept an explicit legal single directory name. Reject traversal, collisions, or paths outside the project.
-3. Route user needs to `requirement.md`, acceptance criteria to `spec.md`, an agreed approach to `plan.md`, and results to `progress.md`. Keep local decisions local; use `adr/` for important decisions and their reasons.
-4. Compare existing content. Skip duplicates. Show material conflicts and ask before resolving them. Ordinary requested updates can proceed; changes to global rules, principles, or significant decisions need approval unless the user already specified the exact edit.
-5. Update only affected passages. Preserve user text and formatting. Follow the project's document language, otherwise the conversation language. Link instead of copying. Recheck changed passages and links against the sources.
+Use a clear target directly; skip routing. Otherwise prefer existing sources, then `.protean/` for shared facts or the matching `.protean/work/<summary>/` for one goal. See [document routing](references/document-routing.md) for mixed or unclear targets, [knowledge conventions](../_shared/references/knowledge.md) for layout gaps.
+
+Defaults: `requirement.md` for needs, `spec.md` for acceptance, `plan.md` for agreed approaches, `progress.md` for status, local or shared `adr/` for decisions and reasons. Reuse folders; new work names use unnumbered English kebab-case or one explicit legal component. Reject traversal, collisions and project escapes.
+
+Skip semantic duplicates. Ask before resolving conflicts. Preview global rules, principles or significant decisions and await approval unless the user specified the exact edit. Recheck the target before writing. Stop on drift or insufficient time to verify. Edit only requested passages in the project's document language or else the conversation language. Link to decisive sources rather than copying.
+
+# Verification
+
+Read back edits and links. Check rationale, scope and status against evidence. Verify only intended files and passages changed, preserving formatting. Stop on mismatch.
 
 ## Outputs
 
-In simple Chinese, identify each changed path and its main update, then list unchanged items, unresolved questions, or missing evidence. If nothing is worth saving, write nothing.
-
-## Supporting Files
-
-- Use [document routing](references/document-routing.md) for mixed inputs or uncertain ownership.
-- If available, consult [knowledge conventions](../_shared/references/knowledge.md) for project layout and ownership. This Skill also works without that reference.
+Reply once in simple Chinese with the path, change and verification result or blocker. Do not repeat the saved text.

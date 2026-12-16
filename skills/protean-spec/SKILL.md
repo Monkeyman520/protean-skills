@@ -5,36 +5,36 @@ metadata:
   type: atomic
 ---
 
-# Define observable requirements
+# Goal
+
+Give readers a specification they can test against confirmed needs, without prescribing an implementation.
 
 ## Inputs
 
-User request, settled decisions, constraints, relevant sources or existing spec, and optional output destination. Ask which work item applies if several fit.
+Use the request, decisions, constraints, relevant sources, existing spec and any destination. Clarify which work item applies if several fit.
+
+# Constraints
 
 ## Scope
 
 Run only on explicit user request or as a named step in an authorized flow. Do not invoke other Skills, manage Skills, or commit.
-Define what must happen, not how to implement it. Include technical choices only as confirmed constraints. Never invent behavior, thresholds, architecture, or acceptance criteria to make the document look complete.
+Specify what must happen. Include technical choices only as confirmed constraints. Never invent behavior, thresholds or acceptance criteria. Stop at the spec; even approval does not authorize implementation.
 
 ## Workflow
 
-1. Check existing sources against current intent. Separate confirmed outcomes and exclusions from suggestions, assumptions, and unanswered questions. Ask before resolving contradictory requirements.
-2. Describe actors, scope, expected behavior, and relevant interfaces. Include boundary and failure scenarios only where supported. Preserve stable identifiers and unrelated content when revising.
-3. Pair each material requirement with an observable pass condition. Use a short checklist for simple behavior or Given/When/Then for conditional behavior. Flag missing criteria instead of guessing.
-4. Check both directions: every requirement is verifiable and every criterion traces to an agreed need or constraint. Return missing decisions to the user or coordinator before finalizing.
-5. Set the status for this version:
-   - `draft`: material gaps or conflicting decisions remain.
-   - `ready`: coherent, verifiable, and sufficient for planning, not yet approved.
-   - `approved`: ready and explicitly accepted by the user in this form. Reassess after substantive edits.
-6. Stop at the specification. Neither readiness nor approval grants permission to implement.
+Separate confirmed outcomes and exclusions from assumptions and suggestions. For conflicting sources, draft only agreed behavior, name the conflict and ask for the blocking decision. Do not silently pick a rule.
+
+Describe actors, scope, observable behavior and relevant interfaces. Include supported failures and boundaries. Preserve stable IDs and unrelated content on revision. Use a checklist or Given/When/Then as appropriate. Consult the [template](assets/spec-template.md) only when structure helps.
+
+# Verification
+
+Pair each requirement with an observable pass condition and trace every criterion back to an agreed need or constraint. Flag missing criteria rather than guessing. Report this version’s status even if the budget runs out:
+- `draft`: material gaps or conflicts remain. Return them to the user or coordinator.
+- `ready`: coherent, verifiable and sufficient for planning, not yet approved.
+- `approved`: ready and explicitly accepted by the user in this form. Reassess after substantive edits.
 
 ## Outputs
 
-In simple Chinese, lead with status and gaps, then supply the specification or a concise account of the saved changes.
+In simple Chinese, lead with status and any blockers. Give the spec or a concise account of verified changes, not both by default.
 
-Reply in chat unless explicitly asked to save. Use the matching work folder, normally `.protean/work/<summary>/spec.md`. Preserve existing text, use the project language or else the conversation language, and verify any saved changes.
-
-## Supporting Files
-
-- Adapt the [specification template](assets/spec-template.md) to the work. Keep only useful sections.
-- For evidence and handoffs, see [requirements conventions](../_shared/references/requirements.md) if available.
+Reply inline unless explicitly asked to save. Use the matching work folder, normally `.protean/work/<summary>/spec.md`. For saves or handoffs, follow [requirements conventions](../_shared/references/requirements.md). Preserve existing text and verify edits.

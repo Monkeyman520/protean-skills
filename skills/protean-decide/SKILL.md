@@ -5,31 +5,33 @@ metadata:
   type: atomic
 ---
 
-# Recommend a choice
+# Goal
+
+Help the user make a defensible choice, including keeping the current approach or waiting.
 
 ## Inputs
 
-Decision, options or proposed change, user priorities, constraints, and evidence. Ask if the decision owner, objective, or a trade-off that could reverse the recommendation is unclear.
+Use the decision, options, priorities, constraints and evidence. Clarify an unclear owner, objective or trade-off that could reverse the advice.
+
+# Constraints
 
 ## Scope
 
 Run only on explicit user request or as a named step in an authorized flow. Do not invoke other Skills, manage Skills, or commit.
-Advise, do not approve or implement. A recommendation remains `proposed`. Mark a choice `accepted`, `rejected`, or `deferred` only when the authorized decision maker actually says so.
+Advise only. Never approve or implement. Recommendations and unapproved drafts stay `proposed`. Use `accepted`, `rejected` or `deferred` only for an explicit decision by the authorized owner.
 
 ## Workflow
 
-1. Frame the choice and the cost of delaying it. Include doing nothing when viable. Separate hard constraints from preferences and identify irreversible consequences.
-2. Check the project's actual needs, prior decisions, and material claims against relevant evidence. Distinguish missing facts from choices only the user can make.
-3. Exclude options that break hard constraints, explaining why. Compare viable options on the same criteria, including migration cost, risk, and reversibility. Use supplied weights when meaningful; avoid false precision.
-4. Challenge the leading option with its strongest alternative. State which assumption or change in priorities would reverse the recommendation.
-5. If evidence cannot distinguish viable options, name the smallest fact, test, or decision needed. Do not manufacture a winner.
+Check decisive claims against current needs, evidence and relevant prior decisions. Explain exclusions for hard constraints. Compare remaining choices on the same priorities, including delay, migration cost, risk and reversibility. Include doing nothing when viable. Use meaningful supplied weights, not invented scores.
+
+Stop once the evidence settles the choice or the budget runs out. If options remain tied, name the smallest missing fact, test or user choice instead of forcing a winner.
+
+# Verification
+
+Test the recommendation against its strongest alternative. State what would reverse it. Reopen deferred advice only with fresh evidence meeting the original condition. Check that the reported status matches the owner's decision.
 
 ## Outputs
 
-Lead in simple Chinese with the recommendation or why it is blocked. Give decisive evidence, trade-offs, uncertainty, reconsideration conditions, and actual decision status.
+Lead in simple Chinese with the recommendation or blocker, status, decisive evidence, trade-offs, uncertainty and reconsideration conditions. Offer an ADR draft for durable choices; keep discussion drafts inline.
 
-Offer an ADR draft for a durable choice. Save only on explicit request; never turn a proposal into an accepted record. Confirm the exact destination and text for consequential updates unless already specified. Preserve history, follow the project language or else the conversation language, and verify the saved result.
-
-## Supporting Files
-
-- For evidence and handoffs, see [requirements conventions](../_shared/references/requirements.md) if available.
+Save only on explicit request. Confirm the exact destination and text of consequential changes unless already specified. Follow [requirements conventions](../_shared/references/requirements.md) for saves or handoffs. Preserve history and verify the saved result.

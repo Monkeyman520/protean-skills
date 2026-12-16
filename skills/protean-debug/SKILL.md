@@ -5,11 +5,15 @@ metadata:
   type: atomic
 ---
 
-# Find the cause of a failure
+# Goal
+
+Explain the observed failure well enough to guide the next decision. Prefer an honest gap to a confident guess.
 
 ## Inputs
 
 Start with a symptom, failed check, error, or performance change. Identify expected versus actual behavior, version, triggering conditions, last known good result, and allowed observations. A report or trace is enough to start.
+
+# Constraints
 
 ## Scope
 
@@ -20,25 +24,16 @@ Use existing project and agent tools within permission. Require specific authori
 
 ## Workflow
 
-### Establish the failure
+Use the original trigger and a trusted expectation. Compare the relevant versions, inputs, settings and environment. Distinguish an existing failure, product fault, broken check and missing prerequisite. Preserve the trigger before reducing it. Without execution rights reconstruct from permitted artifacts, marking unobserved steps.
 
-1. Choose `auto` by default: start `quick` for a clear local fault, use `focused` for competing causes, or go `deep` for intermittent, cross-system, or timing-sensitive failures. Escalate only when useful and permitted.
-2. Pin the symptom and source of the expectation. Compare relevant versions, inputs, configuration, and environment. Distinguish a baseline failure, product defect, broken check, and missing prerequisite.
-3. Use a safe [investigation method](references/investigation.md) to reproduce or reconstruct the failure. Preserve the original trigger before reducing it. Without execution rights, reason from available artifacts and state what was not observed.
+Default to `auto`: a decisive local trace can be `quick`; use `focused` contrasts for competing causes or go `deep` for intermittent, timing or cross-system failures within budget. Choose a safe [investigation method](references/investigation.md) when reproduction is difficult.
 
-### Test explanations
+Locate the earliest divergence. For each plausible explanation predict what would differ. Prefer the smallest permitted observation that could disprove the leading explanation. Stop once supported, at a gate or limit, or after two consecutive attempts without new information. Reconcile outstanding effects; clean up only owned artifacts with permission.
 
-4. Trace the earliest divergence between expected and actual state. Separate symptom, immediate cause, underlying mechanism, and contributing factors.
-5. Predict a distinguishing result for each plausible explanation. Prefer the smallest permitted observation that could disprove the leading one. Record counterevidence and eliminate refuted hypotheses.
-6. Apply the [causal evidence standard](references/causal-evidence.md). Classify the cause as `confirmed`, `probable`, or `unknown`. Use `refuted` for individual rejected hypotheses. A plausible story is not permission to repair.
-7. Stop when the requested diagnosis is supported, the budget ends, two consecutive attempts add no information, or the next observation requires new authority. Reconcile outstanding effects and remove only owned temporary artifacts when authorized.
+# Verification
+
+Apply the [causal evidence standard](references/causal-evidence.md). A `confirmed` cause links trigger, incorrect transition and effect while ruling out material alternatives. Use `probable` for a favored mechanism with a gap, `unknown` if unresolved and `refuted` for rejected hypotheses. Separate contributing factors from the immediate failure and underlying mechanism.
 
 ## Outputs
 
-Lead in simple Chinese with the supported cause or uncertainty. Give the trigger, decisive observations, counterevidence, limitations, and next discriminating check. Suggest the smallest correction and how to verify the original symptom, without applying it.
-
-Return the target version, evidence, and any residual effects to the caller. If a confirmed cause is required but absent, return unverified or blocked as appropriate. Never equate diagnosis with resolution.
-
-## Supporting Files
-
-- For finding status and handoffs, see [quality conventions](../_shared/references/quality.md) if available.
+In simple Chinese give the cause or uncertainty once, with version, trigger, decisive evidence, counterevidence, limits and residual effects. Suggest the next distinguishing check or smallest correction and how to verify the original symptom. Diagnosis is not resolution. If confirmation is required but absent, return unverified or blocked per [quality conventions](../_shared/references/quality.md).

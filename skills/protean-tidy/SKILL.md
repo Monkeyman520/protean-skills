@@ -5,30 +5,32 @@ metadata:
   type: atomic
 ---
 
-# Maintain project knowledge
+# Goal
+
+Find knowledge drift or apply an approved repair without losing meaning or history.
 
 ## Inputs
 
-Target project, work item, or document set. Mode: `inspect` (default) or `apply` with an approved list of changes.
+Confirm the target if unclear. Default to read-only `inspect`. Use `apply` only for explicitly approved actions and files.
+
+# Constraints
 
 ## Scope
 
 Run only on explicit user request or as a named step in an authorized flow. Do not invoke other Skills, manage Skills, or commit.
-Inspect without writing. Apply only after explicit approval of the exact actions and files. Root `AGENTS.md` is always advisory: suggest changes but never edit it. Do not change code or project configuration.
+Never edit root `AGENTS.md`, code or configuration. Keep completed work in place by default; update status there only with approval. Each archive, move or deletion and its affected references need explicit consent.
 
 ## Workflow
 
-1. Locate the requested sources in `.protean/`, `.protean/work/<summary>/`, or the existing project layout. Ask if the scope is unclear. Check only related references and evidence.
-2. Identify duplicate facts, broken links, stale status, conflicting decisions, and reusable local lessons. Distinguish a historical decision from an obsolete instruction. Flag uncertainty instead of guessing.
-3. Propose the smallest fix per finding, with paths and evidence. Prefer links to an authoritative copy. Preserve decision history by linking replacements. Suggest promotion to shared knowledge only when broadly applicable.
-4. Keep completed work in place and mark status in its existing document. Do not archive, move, or delete anything by default. Require explicit approval of each such action and affected references. Stop here in `inspect` mode.
-5. In `apply`, recheck the approved scope, source text, and project boundaries. Pause on drift, unresolved conflicts, or new targets. Preserve unrelated content and formatting. Use the project's document language, otherwise the conversation language.
-6. Verify changed passages, incoming and outgoing references, and the final file list. Do not broaden a repair after a failed check.
+Use the named paths directly. For unclear layout or ownership in `.protean/` or project documents, see [knowledge conventions](../_shared/references/knowledge.md). Choose one mode:
+
+- `inspect`: Check related sources for duplicates, broken links, stale status, conflicting decisions and reusable lessons. Distinguish history from obsolete instructions. Prefer links to authoritative copies or replacements. Suggest sharing only broadly applicable lessons. Stop before writing.
+- `apply`: Check only the approved repair and affected references, not general document health. Recheck project boundaries, paths and original text. Stop on drift, conflicts, new targets or insufficient time to verify. Skip unchanged content. Preserve unrelated text and formatting. Use the project's document language or else the conversation language.
+
+# Verification
+
+Support findings with current evidence. After edits read back saved passages, check incoming and outgoing links and verify the exact diff and file list. Report failed checks without widening repairs.
 
 ## Outputs
 
-In simple Chinese, separate findings and proposals from applied changes. Include affected paths, verification results, and unresolved items. Redact secrets. If no change is needed, say so and write nothing.
-
-## Supporting Files
-
-- If available, consult [knowledge conventions](../_shared/references/knowledge.md) for project layout and ownership. This Skill also works without that reference.
+Reply once in simple Chinese. For inspection, pair each finding with its path, evidence and smallest fix. For repairs, report only changed paths, edits and checks. Note material gaps or no change. Redact secrets.

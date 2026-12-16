@@ -5,11 +5,15 @@ metadata:
   type: atomic
 ---
 
-# Schedule verifiable work
+# Goal
+
+Show which tasks can safely overlap, start and finish, or why no feasible order exists. A preview is not dispatch authority.
 
 ## Inputs
 
-Accept a task list, conversation, existing waves, constraints, and optional progress. No prior Skill or file is required. Ask about unclear boundaries or conflicting hard limits before proposing an executable schedule.
+Use tasks, conversation or existing waves, constraints and any progress. No prerequisite Skill or file. Clarify uncertain boundaries or conflicting limits before claiming feasibility.
+
+# Constraints
 
 ## Scope
 
@@ -18,25 +22,22 @@ Plan only. Do not start workers, run business tasks, pass checkpoints, or write 
 
 ## Workflow
 
-1. Choose the single requested operation (do not run a second operation when one satisfies the request):
-   - `generate` (default): compute a schedule from task definitions.
-   - `validate`: check a supplied schedule without replacing it.
-   - `reschedule`: reconcile progress and rebuild only outstanding work.
-   - `explain`: show constraints, trade-offs, and why specific tasks cannot overlap.
-2. Inspect prerequisites, contracts, actual write targets, migrations, generated files, shared services, test data, and integration cost. Distinguish semantic dependencies from writer conflicts. Resolve uncertainty by inspection; ask before changing a task boundary.
-3. Prefer separate writers or isolated resources. Worktrees alone do not isolate contracts or services. Encode remaining conflicts, hard order, priorities, and human or verification checkpoints. Disclose conservative serialization; stop if mandatory parallelism is impossible.
-4. Choose `barrier` by default (finish the group first), `ready` (refill free slots), `serial` (one at a time), or `auto` (resolve from available capacity and gates). Distinguish logical concurrency from environment limits.
-5. Follow the [scheduler protocol](references/scheduling.md). Normalize Markdown and YAML into JSON. Use Python first, or JavaScript on request or when Python is unavailable. If neither works, label manual analysis unverified. Never bypass a reported constraint failure by switching engines.
-6. Check coverage, ordering, conflicts, fingerprints, live locks, and blocked branches. Reassess evidence after source changes. Preserve stable IDs, valid results, and user limits. Never remove an edge to force a solution.
-7. Flag verification stalls before dispatch. Preserve compatible same-wave checks; otherwise put providers first. On a live stall, propose a safe reorder, capacity change, or separate integration task for approval. Treat proposed waves as a preview, not live assignments. A later coordinator must recheck state, permissions, and verification at dispatch.
+Perform one operation: `generate` (default), `reschedule` only outstanding work after reconciling progress, `validate` supplied waves as-is or `explain` constraints. The last two are read-only.
+
+Check relevant contracts, migrations, writes, generated files, services, test data and integration cost using permitted evidence. Distinguish start gates, final checks and writer conflicts. Prefer separate owners or isolated resources; worktrees alone do not isolate services or contracts. Ask before changing boundaries.
+
+Encode hard order, conflicts, priorities, capacity and checkpoints. Use `barrier` (default), `ready`, `serial` or `auto`. Disclose conservative serialization. Stop if required parallelism is impossible.
+
+Follow the [scheduler protocol](references/scheduling.md). Reject duplicate keys before normalizing Markdown or YAML to JSON. Use the [Python calculator](scripts/schedule.py) first or [Node.js calculator](scripts/schedule.mjs) on request or when Python is unavailable. Never switch to bypass errors. If neither works, mark manual analysis unverified.
+
+# Verification
+
+Calculators cover declared inputs only. Check coverage, order, conflicts, limits, fingerprints, locks, warnings and blocked branches. Preserve IDs, all constraints and valid results. Never drop an edge to force a solution. Recheck affected evidence on drift. For invalid input or a cycle, stop with the conflict and correction needed, not executable waves.
+
+Ensure final checks can finish: allow compatible same-wave verification; otherwise put providers first. Flag stalls. On a live stall hold new starts and seek approval for reordering, capacity changes or a separate integration task. The execution coordinator must recheck state, permission and verification before dispatch.
 
 ## Outputs
 
-In simple Chinese, give the strategy, groups, next eligible tasks, blockers, capacity, critical path, checkpoints, and relevant uncertainties. Do not invent durations or claim optimality.
+In simple Chinese give the verdict and reason for validation, or the binding trade-offs for explanation. For schedules show ordered groups once, with strategy, next eligible tasks, logical and effective capacity, critical path, checkpoints, blockers and gaps. Explain simple orders in one place. No calculator dump, invented durations or optimality claims.
 
-Return in chat. Only for an authorized save of a valid generated or revised schedule, update `.protean/work/<summary>/waves.md`. Preserve unrelated material and project language. Read back and validate the saved groups against the same inputs. Validation and explanation are read-only.
-
-## Supporting Files
-
-- Use the [Python calculator](scripts/schedule.py) or [Node.js calculator](scripts/schedule.mjs) only for the declared constraints, never as a substitute for inspecting the work.
-- For artifact ownership and handoffs, see [planning conventions](../_shared/references/planning.md) if available.
+Default to chat. Save only valid generated or revised schedules with permission to `.protean/work/<summary>/waves.md`. Read back saved groups and validate against the same inputs. Do not write without time to verify. Preserve unrelated text and project language. For unresolved ownership or handoffs see [planning conventions](../_shared/references/planning.md).

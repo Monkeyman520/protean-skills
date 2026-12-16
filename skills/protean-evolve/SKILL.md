@@ -5,53 +5,42 @@ metadata:
   type: orchestrator
 ---
 
-# Propose and evaluate one bounded improvement
+# Goal
+
+Explain a workflow problem, propose the smallest useful change or assess its effect. No change is a valid outcome.
 
 ## Inputs
 
-Identify the target behavior, desired outcome, evidence, constraints, and requested endpoint. Accept a retrospective, project lesson, workflow, user correction, or comparison of actual runs. Ask which target matters if alternatives would change the result.
+Identify the decision, expected vs. actual behavior, impact, exclusions and evidence. Clarify competing targets. In `auto`, choose one endpoint: `analyze`, `propose` or `evaluate`.
 
-In `auto` select `analyze` to explain a gap, `propose` for a change recommendation, or `evaluate` to assess a specific prior change. Do not infer implementation from the mode.
+# Constraints
 
 ## Scope
 
-Run only on explicit user request or as a named step in an authorized parent flow. Advice is not execution permission. An explicit request for this predefined flow covers only the necessary named children. Show any custom or ambiguous route and wait for approval unless already approved.
+Run only on explicit request or as a named step in an authorized parent flow. Predefined execution covers only necessary named children under this repository's `skills/`. Advice, prior grants and saved policies confer no authority. Confirm custom or ambiguous routes first.
 
-Use only the three children below under this repository's `skills/`. Pass the same or narrower authority. Default to inline analysis. Never implement a proposal, edit policies, change code or configuration, install, commit, publish, or invoke `skill-manager`. Skill changes require a separate explicit user request to use that manager.
-
-Do not start workers, execute the target workflow, test proposed instructions on live tasks, call yourself, invoke an enclosing coordinator, or schedule another cycle. Saved policies cannot enable this flow.
+Default to inline analysis. Never implement proposals, edit policy, code or configuration, install, commit, publish or manage Skills. Skill changes require a separate explicit user request to use `skill-manager`. No workers, live trials, target workflow execution, recursion, parent calls or further cycles. Check [authorization](references/authorization.md) before delegation or for unclear grants.
 
 ## Workflow
 
-### Establish a baseline
+Use supplied or explicitly authorized history only. Distinguish independent incidents from retries. Use sufficient evidence directly. For evaluation without outcome data, state what was implemented, why impact is unverified and the smallest missing observation. Stop without trials or templates.
 
-1. Confirm the affected decision, scope, expected behavior, current result, impact, and exclusions. Use only supplied or explicitly authorized history. Separate a single incident from independent recurrence.
-2. Use the requested endpoint. For evaluation, identify the prior proposal, actual implementation, comparable evidence, and protected behavior. If these are missing, name the gap rather than inventing a baseline.
+For remaining needs, take only authorized steps in order, serially, once each. Share remaining limits without widening permissions. Consult [effort guidance](../_shared/references/wish-driven.md) only for unclear budgets.
 
-### Fill only the necessary gaps
+- `protean-reflect`: bounded question and evidence for redacted, read-only findings and limitations.
+- `protean-learn`: scoped findings for candidates, evidence and conflicts. Only the authorized owner may request explicitly granted capture of confirmed project lessons at the specified destination, never the proposal itself.
+- `protean-optimize-loop`: only for explicit workflow optimization. Supply loop, evidence and protected gates for a read-only alternative, risks and retained checks.
 
-3. Reuse sufficient evidence. Otherwise select from this ordered list, skipping unnecessary and excluded steps:
-   - `protean-reflect`: pass the bounded execution evidence and question. Receive redacted findings, independent observations, and limitations. Read-only.
-   - `protean-learn`: pass selected findings and scope for extraction or evaluation. Receive reusable candidates, evidence, and conflicts. Request capture only for an explicit user grant to save confirmed project lessons at that destination, never for the proposal itself.
-   - `protean-optimize-loop`: only for an explicitly requested workflow optimization. Pass the existing loop, evidence, and protected gates for analysis only. Receive a proposed alternative, risks, and retained checks. Never pass policy write permission.
-4. Run selected steps serially, at most once each, within remaining parent limits. Respect [authority boundaries](references/authorization.md). No retries or fallback expansion. Stop on a required missing capability, unsafe write, unmet gate, or unresolved child outcome. Report partial results and actual effects.
-5. In analyze mode, stop with the supported explanation or remaining uncertainty. Never turn a request for diagnosis into a change program.
+Stop on exhaustion, missing required capabilities, unsafe writes, unmet gates or unresolved child results. No retries or expanded fallbacks. Reopen deferred proposals only with fresh evidence meeting the original condition.
 
-### Recommend or assess
+# Verification
 
-6. For propose, follow [improvement routing](references/improvement-routing.md). Identify the cheapest adequate intervention, evidence, affected owner, trade-offs, and a reason to prefer it over doing nothing. Rank as `high`, `medium`, `low`, `defer`, or `no-change`.
-7. Define observable acceptance and failure cases, adjacent valid behavior, forbidden effects, and required evidence. State the smallest decision needed. Keep the proposal separate from implementation authority.
-8. For evaluate, compare the original trigger and protected behavior against actual outcomes using [effectiveness checks](references/effectiveness.md). Distinguish the presence of an edit from proof it worked.
-9. Return after one cycle. For inconclusive evidence, identify the next observation needed without collecting it through an unapproved run.
+Check only the requested mode. Skip optional references unless a decision is unclear or a format was requested.
+
+- **Analyze:** explain the gap with evidence and uncertainty. Stop before proposing changes.
+- **Propose:** compare the [smallest intervention](references/improvement-routing.md) with doing nothing. Give owner, trade-offs, decision and priority (`high`, `medium`, `low`, `defer`, `no-change`). For deferral, give reason and reopening condition. Include checks for success, failure, adjacent valid behavior and forbidden effects. Use the [proposal](assets/evolution-proposal.md) or [case template](assets/evaluation-case.md) for structured drafts.
+- **Evaluate:** compare the implementation to the proposal, then [actual outcomes](references/effectiveness.md) under the original trigger and protected conditions. Distinguish missing evidence from mixed results.
 
 ## Outputs
 
-In simple Chinese, lead with the finding, recommendation, or verdict. Include relevant sources, scope, confidence, risks, limitations, skipped stages, and any verified lesson writes.
-
-Report implementation and effectiveness separately. An applied change remains unverified without behavior evidence. No change is a valid result. Never mark the underlying work complete on the strength of a proposal.
-
-## Supporting Files
-
-- For a proposed change, adapt the [evolution proposal](assets/evolution-proposal.md).
-- To define or compare behavioral checks, use the [evaluation case](assets/evaluation-case.md).
-- For evidence and scope across stages, see [learning conventions](../_shared/references/learning.md) if available.
+In simple Chinese give the verdict and decisive evidence once. Include scope, confidence, relevant risks, skipped steps, actual effects and any missing proof. Verify requested lesson saves. Use [learning conventions](../_shared/references/learning.md) for handoffs. Separate implementation from impact; never declare the underlying task complete.

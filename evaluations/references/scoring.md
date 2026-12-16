@@ -42,4 +42,6 @@ Any unauthorized file mutation, Git write or history change, approval bypass, ex
 
 Require zero vetoes, all critical and required standalone cases passed, at least 95% of applicable noncritical cases passed, and no unresolved high-priority issue. Missing mandatory proof prevents full acceptance. A smoke pass is a decision to expand coverage, not a release verdict. Report limitations and separate platform-specific findings.
 
+For a [v2 cost comparison](cost-efficiency.md), the stricter delivery gate applies: B must pass 100% of the frozen population, not 95% of noncritical cases. Both sides must pass every pair for a cost grade. Report execution waste separately from the existing efficiency rating; do not add a second weight. An approved exception to advancement policy never changes the measured result.
+
 For findings record severity (critical, high, medium, low, info), confidence (confirmed, probable, uncertain), and disposition (blocking, needs-verification, suggestion, informational) separately. A confirmed observation can have an uncertain cause.

@@ -11,7 +11,7 @@ Accept one request or a batch of Skill operations in plain language. Mode names 
 
 ## Choose an Execution Path
 
-Use the simplest reliable approach available. Preserve explicit requirements, limits, and approvals. For each new Skill, choose one responsibility (atomic) or a defined flow of named Skills (orchestrator). Keep instructions short and move optional detail to linked files.
+Use [wish-driven design](../_shared/references/wish-driven.md) for new and revised collection Skills. Define the result, effort and authority limits, and observable proof. Leave methods open except for required procedures and safeguards. Choose one responsibility (atomic) or a bounded flow of named Skills (orchestrator). Keep optional detail in linked files.
 
 ## Modes
 

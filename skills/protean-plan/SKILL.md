@@ -5,11 +5,15 @@ metadata:
   type: atomic
 ---
 
-# Design an implementation approach
+# Goal
+
+Give the team the simplest credible way to deliver the agreed outcome while protecting existing behavior.
 
 ## Inputs
 
-A goal from conversation, a brief, spec, issue, selected tasks, or an existing plan. Accept non-code work. Ask if the intended result or material constraints are unclear.
+Use the conversation, brief, spec, issue, selected tasks or prior plan. Accept code or non-code goals. Identify success criteria, constraints and exclusions. Ask if the intended outcome is unclear.
+
+# Constraints
 
 ## Scope
 
@@ -18,20 +22,20 @@ Plan only. Do not implement, execute proposed checks, assign workers, or change 
 
 ## Workflow
 
-1. Recover the source intent, exclusions, and acceptance criteria. Compare any prior plan to current sources; keep what still applies.
-2. Inspect relevant code, interfaces, documents, and prior decisions. Cite actual locations when known. Label proposed paths as tentative and say how to resolve unknowns.
-3. Choose a proportionate approach. Prefer reuse. For consequential boundaries, compare alternatives, ownership, compatibility, and cost. Ask before settling a material unresolved choice.
-4. Order coherent changes by real dependencies. Describe the outcome of each and the interfaces it consumes or changes. Avoid a file-by-file checklist or premature worker assignments.
-5. Address credible edge cases and, when relevant, migration, reversibility, and rollback. Pair each material criterion with an owning step and observable check. Flag unavailable evidence and unanswered questions.
-6. For revisions, explain what changed and why. Identify affected tasks and schedules for rechecking; do not silently replace an approved approach.
+Reuse confirmed facts and valid prior work. For missing decisions identify the responsible role, ask and plan only unaffected work. Do not search for policy the user says is undecided.
+
+Inspect only permitted sources needed to choose or check the approach. Cite real paths, label proposed ones and state how to resolve evidence gaps. Stop at sufficient evidence or the effort limit.
+
+Order changes by prerequisite, naming affected interfaces and results. Compare alternatives, ownership, compatibility and cost only for consequential choices. Explain revisions and downstream tasks or schedules to recheck. Never silently replace an approved approach.
+
+Use the [template](assets/plan-template.md) only for complex plans or on request. See [planning conventions](../_shared/references/planning.md) only for unclear ownership or handoffs.
+
+# Verification
+
+Pair each material criterion with a step and observable check or blocker. Consider credible failures, safe intermediate states and relevant migration, reversibility and rollback needs.
 
 ## Outputs
 
-Lead in simple Chinese with the recommended approach, checks, and blockers. For a small change, a few sentences suffice.
+Give the approach directly in simple Chinese. Pair risks and checks with their steps. For a small change, give one brief explanation including any blockers.
 
-Only when authorized, update `plan.md` in the matching `.protean/work/<summary>/`. Use the project language or else the conversation language. Preserve unrelated material and verify the saved plan against its sources.
-
-## Supporting Files
-
-- When a structured plan helps, adapt the [plan template](assets/plan-template.md).
-- For artifact ownership and handoffs, see [planning conventions](../_shared/references/planning.md) if available.
+Save only with permission to the matching `.protean/work/<summary>/plan.md`. Preserve unrelated text. Use the project language or else the conversation language. Read back and check saved content against sources.

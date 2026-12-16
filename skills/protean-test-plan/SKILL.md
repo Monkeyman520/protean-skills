@@ -5,33 +5,39 @@ metadata:
   type: atomic
 ---
 
-# Design a test plan
+# Goal
+
+Give the owner the smallest reliable set of checks for the material risks. Show which expectations still lack proof.
 
 ## Inputs
 
-Start with a goal, defect, diff, task, specification, or existing plan. Accept prose, Markdown, YAML, JSON, and project rules. Identify the target version, constraints, test data, available environments, and required evidence. Default to `auto`.
+Use the request, defect, diff, task, spec or existing plan in prose, Markdown, YAML, JSON or project format. Identify the target version, acceptance sources, constraints, available data and environments. Ask about missing or conflicting expectations that change acceptance; never invent a threshold. Label other assumptions.
+
+# Constraints
 
 ## Scope
 
 Run only on explicit user request or as a named step in an authorized flow. Do not invoke other Skills, manage Skills, or commit.
-Design or audit only. Do not run tests, write test code, change product behavior, or treat configuration as permission. Ask about conflicting requirements or missing expectations that affect the result. Mark other assumptions.
+Design or audit only. Do not run checks, write tests or change the product. Configuration is not permission.
 
 ## Workflow
 
-1. Establish the behavior and source of truth. For a change, identify the comparison point, direct and indirect consumers, state transitions, and plausible regressions. For an audit, retain valid cases and flag obsolete or missing ones.
-2. Inspect existing tests, fixtures, scripts, and relevant prior evidence. Separate intended coverage from checks actually run on this version. Reuse effective cases.
-3. Choose the [scope and depth](references/risk-selection.md): `auto` by risk, `smoke` for viability, `targeted` for one concern, `affected` for its impact, `regression` for preserved behavior, `full` for the authorized suite, or `custom` for an agreed selection.
-4. For each material risk, choose the simplest reliable observation. State the starting conditions, action, independently justified expectation, test level, and required evidence. Include counterexamples and boundary conditions when they affect confidence.
-5. Identify prerequisites, safe data, isolation needs, required versus optional checks, exclusions, entry and exit conditions, and what remains unproven. Do not weaken a requirement to fit available tools.
-6. Return the plan or audit findings. Stop before authoring or execution.
+Use the lightest sufficient effort (`auto`: `quick`, `focused` or `deep`) within the remaining budget. Never drop required checks.
+
+Use confirmed facts. Resolve only gaps affecting selection, safety, authority or proof. Honor `auto` by risk, `smoke`, `targeted`, `affected`, `regression`, `full` or `custom`.
+
+- For a clear behavior, reuse relevant assertions and give the simplest reliable check for each uncovered risk: starting conditions, action, test level, independent expectation and evidence.
+- For an audit, compare requirements with existing assertions. Report gaps and obsolete cases rather than rebuilding the plan.
+- If a decision is missing, draft only the independent part and name the blocker.
+
+For changes, consider affected consumers, state transitions and regressions. Consult fixtures, scripts and prior evidence within scope as needed. Use [risk selection](references/risk-selection.md) only for difficult tradeoffs.
+
+# Verification
+
+Check relevant boundaries, counterexamples and protected behavior. Would a plausible fault be caught? Distinguish required from optional checks and proposed coverage from actual runs on this version. Stop when the requested decision is supported. Never weaken acceptance to fit available tools.
 
 ## Outputs
 
-Lead in simple Chinese with the highest risk, proposed checks, existing coverage, gaps, and decisions needed. Link requirements, task IDs, and stable case IDs only when useful.
+In simple Chinese give the risk, coverage, missing checks and open decisions once. State relevant prerequisites, safe data, isolation, entry and exit conditions and exclusions together. Use stable IDs where helpful. Default to inline; use the [template](assets/test-plan-template.md) only for a reusable plan or matrix.
 
-Default to an inline result. Only with explicit save authority as owner, update the matching `.protean/work/<summary>/test-plan.md`, preserve unrelated content and verify the edit. Use project language or else conversation language. Workers return the draft.
-
-## Supporting Files
-
-- For a reusable plan or coverage matrix, adapt the [plan template](assets/test-plan-template.md).
-- For shared selection and evidence rules, see [testing conventions](../_shared/references/testing.md) if available.
+Workers return drafts. Only an explicitly authorized owner may save the matching `.protean/work/<summary>/test-plan.md`. Preserve unrelated text, use project or conversation language and read back edits. See [testing conventions](../_shared/references/testing.md) for unclear selection or evidence rules.

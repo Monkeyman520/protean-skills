@@ -5,30 +5,35 @@ metadata:
   type: atomic
 ---
 
-# Initialize project knowledge
+# Goal
+
+Make reliable project facts easy to find. Setup is optional and needs no registration.
 
 ## Inputs
 
-Target project and optional registration mode: `none`, `minimal` (recommended), or `custom`. Accept an existing setup; initialization is never required for other work.
+Confirm the root and requested change. Ask about ambiguous roots or file types.
+
+# Constraints
 
 ## Scope
 
 Run only on explicit user request or as a named step in an authorized flow. Do not invoke other Skills, manage Skills, or commit.
-Propose before writing. Do not install tools, change Git settings, or register other agents by default. Removing a pointer never removes project knowledge.
+Preview first. Never replace knowledge, install tools, change Git settings or register other agents. Remove only an explicitly approved pointer, never its host file or project knowledge.
 
 ## Workflow
 
-1. Confirm the project root. Inspect existing rules, README, and relevant knowledge paths. Ask about ambiguous roots or file type conflicts; do not replace existing knowledge.
-2. Reuse existing documentation. Propose `.protean/context.md` only with a factual overview or links to real sources. Use the project's document language, otherwise the conversation language. Omit secrets, empty scaffolds, and speculative content.
-3. For `none`, leave all agent files untouched. For `minimal`, propose only a three-line pointer in root `AGENTS.md`. For `custom`, confirm the exact target and text. Never register a missing destination.
-4. Show files, proposed content, and any registration diff. Wait for explicit approval, including separate consent to create a missing agent file. Allow setup without registration.
-5. Recheck paths and content. Apply only approved changes inside the project; pause on new conflicts. Verify links, registration boundaries, and unchanged surrounding text. A repeat run with identical content makes no changes.
+Apply current rules to known facts. Handle only requested changes. For any pointer proposal or edit, first follow [registration rules](references/registration.md). On ambiguous markers, show the region, ask for boundaries and stop.
+
+- Setup: Without registration or with `none`, leave agent files untouched. Reuse the README and relevant sources. Propose `.protean/context.md` only for verified facts or links. Use the project's document language or else the conversation language. No secrets, guesses or empty scaffolds. See [knowledge conventions](../_shared/references/knowledge.md) only if ownership or location is unclear.
+- Register: Offer only the three-line root `AGENTS.md` block for `minimal` (recommended). Agree on target, placement and text for `custom`. Register only existing destinations.
+- Repair or remove: Check the requested pointer and its boundaries, not the whole knowledge store.
+
+Skip identical edits. Preview paths, content and any pointer diff. Require explicit approval and separate consent to create a missing agent file. Recheck paths and text before writing; stop on drift, project escape or insufficient time to verify.
+
+# Verification
+
+Check facts and links. After edits verify saved content, approved block boundaries and unchanged surrounding bytes. Never widen a failed edit.
 
 ## Outputs
 
-Report in simple Chinese what was created, reused, skipped, or blocked. Distinguish knowledge readiness from registration and unverified host support.
-
-## Supporting Files
-
-- Before proposing or changing a pointer, follow [registration rules](references/registration.md).
-- If available, consult [knowledge conventions](../_shared/references/knowledge.md) for project layout and ownership. This Skill also works without that reference.
+Reply once in simple Chinese. Show the preview or verified outcome without a recap. Distinguish knowledge readiness from registration; note material skips, blockers or unverified host support.

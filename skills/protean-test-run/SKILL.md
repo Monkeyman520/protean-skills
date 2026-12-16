@@ -5,41 +5,43 @@ metadata:
   type: atomic
 ---
 
-# Run checks and preserve evidence
+# Goal
+
+Establish what actually ran, what happened and what remains unverified for the requested version.
 
 ## Inputs
 
-Use a target, suite, case list, test plan, or bounded task. Identify the version, required and excluded checks, environment, effects, stop rules, and limits. Default to existing checks relevant to the requested behavior, not the full suite.
+Use the target, selection, plan or task. Keep required checks, exclusions, order, environment, effect limits and stops. Without a selection, prefer relevant existing checks over the full suite.
+
+# Constraints
 
 ## Scope
 
 Run only on explicit user request or as a named step in an authorized flow. Do not invoke other Skills, manage Skills, or commit.
-Execute only authorized checks. No new tests, test or production fixes, snapshot acceptance, installs, environment changes, or unapproved writes. A plan, script, or tool being available grants no permission. Never reintroduce an excluded check.
+Execute only authorized checks. No new tests, fixes, snapshot acceptance, installs, environment changes or unapproved writes. Plans and available tools grant no permission. Do not broaden a selector or restore exclusions through defaults or hooks.
 
 ## Workflow
 
-### Select and prepare
+Use the lightest sufficient effort (`auto`: `quick`, `focused` or `deep`) within the remaining budget. Never drop required checks.
 
-1. Inspect the project's actual scripts, filters, runner settings, hooks, and prerequisites. Compare project tools with available agent capabilities, including browser or GUI automation, MCP tools, HTTP clients, and installed runtimes. Choose the most reliable fit, not a specific vendor.
-2. Confirm working directory, version including local edits, selected cases, data, isolation, resource limits, and cleanup. Check network, account, artifact, and shared-state effects. Pause before unsafe or unauthorized operations.
-3. Disclose substitutions and what they cannot prove. If a required method is unavailable, return blocked. Instructions for a human are not evidence of execution.
+For a specified method, verify its scope and safety without surveying alternatives. Otherwise choose the smallest reliable existing check and permitted tool for the goal. Disclose substitutions and limits; block if a required method is unavailable.
 
-### Observe and classify
+Reuse confirmed facts for the current version and environment. Verify remaining prerequisites: working directory, local edits, scripts, filters, settings, hooks, data, isolation, resource caps, cleanup and effects on accounts, network, artifacts and shared state. Pause before unsafe or unauthorized operations. Consult [browser](references/browser.md), [API](references/api.md) or [performance](references/performance.md) guidance only for relevant gaps.
 
-4. Reserve budget. Run the selected checks, respecting order, timeouts, and stop policy. Capture matched cases, observed behavior, exit status where applicable, and sanitized diagnostics. On timeout reconcile live processes and side effects before any further action.
-5. Distinguish `passed`, `failed`, `error`, `blocked`, `skipped`, `not_run`, and `flaky` per case. A zero exit code with zero relevant tests, missing required observations, or skips cannot establish a pass for that scope.
-6. Classify suspected product or test defects, baseline failures, environment or dependency issues, instability, or unknowns. Cite evidence and uncertainty. Require comparable pre-change evidence for a baseline claim. Do not diagnose from exit codes alone.
-7. Do not retry deterministic failures. Only for suspected instability with safe, repeatable effects and authorization, rerun unchanged checks at most twice by default. Preserve all attempts and flag inconsistent comparable outcomes as flaky. Never automatically repeat real side effects.
-8. Count reruns separately from repairs but charge the shared budget. Honor stricter stops and explicit limits. Stop at a gate, on exhaustion, after two attempts without progress, or when the requested evidence is collected. Return failures without fixing them.
+Reserve budget and run the selection. Capture matches, assertions, results and applicable exit status. Honor timeouts and stops. Reconcile live processes and effects after timeout before further action.
+
+Never retry deterministic failures or automatically repeat real effects. Only for suspected instability, rerun unchanged safe checks with permission (default two extra attempts maximum). Retain every attempt. Count reruns separately from repairs against the same budget. Stop at a gate, exhaustion or two attempts without progress.
+
+# Verification
+
+Zero matches leave the requested behavior unverified. Report the selector, count and exit status; do not widen the search. Skips, missing proof, human instructions or exit zero alone cannot establish success.
+
+Compare expected and observed behavior per case. Keep `passed`, `failed`, `error`, `blocked`, `skipped` and `not_run` distinct. Mark conflicting comparable outcomes `flaky`. Count cases separately from attempts.
+
+Stop on sufficient evidence. Separate suspected product, test, environment or dependency faults from instability and unknowns; do not expand into debugging. Baseline claims need comparable prior evidence. See [testing conventions](../_shared/references/testing.md) for ambiguous status or handoffs.
 
 ## Outputs
 
-Start in simple Chinese with the outcome, what ran, failed or omitted cases, and next decision. Return version, method, counts, expected versus actual results, attempts, limitations, and redacted evidence to the caller. Missing proof is not success.
+Give one redacted result in simple Chinese. Group matching outcomes; include version, method, counts, attempts, expected vs actual behavior, failures, omissions and any needed decision. Default to inline; use the [template](assets/test-evidence.md) only for structured handoffs.
 
-Return inline by default. Only the authorized standalone owner may update the matching `verification.md`; preserve unrelated material, use project language or else conversation language, and verify the edit.
-
-## Supporting Files
-
-- For structured handoffs, adapt the [evidence template](assets/test-evidence.md).
-- For specialized observations, open only the applicable guide: [browser](references/browser.md), [API](references/api.md), or [performance](references/performance.md).
-- For shared selection and evidence rules, see [testing conventions](../_shared/references/testing.md) if available.
+Only an authorized standalone owner may update the matching `verification.md`. Preserve unrelated text, use project or conversation language and read back edits.
