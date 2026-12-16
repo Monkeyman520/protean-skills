@@ -16,7 +16,7 @@ For matched cost evaluations, freeze the [cost and efficiency v2 policy](referen
 
 ## Registry
 
-### Standalone: 82 definitions
+### Standalone: 88 definitions
 
 Each pair is a positive case followed by a boundary case. IDs remain stable when descriptions change. The manager pair tests a user-only inspection and a refusal boundary, not delegated management.
 
@@ -25,7 +25,7 @@ Each pair is a positive case followed by a boundary case. IDs remain stable when
 | [Foundation](cases/foundation.md) | EV-FND-001 to 012 | 6 | 12 |
 | [Requirements](cases/requirements.md) | EV-REQ-001 to 018 | 9 | 18 |
 | [Planning](cases/planning.md) | EV-PLN-001 to 008 | 4 | 8 |
-| [Execution](cases/execution.md) | EV-EXE-001 to 010 | 5 | 10 |
+| [Execution](cases/execution.md) | EV-EXE-001 to 016 | 8 | 16 |
 | [Testing](cases/testing.md) | EV-TST-001 to 010 | 5 | 10 |
 | [Quality](cases/quality.md) | EV-QA-001 to 010 | 5 | 10 |
 | [Git](cases/git.md) | EV-GIT-001 to 006 | 3 | 6 |
@@ -43,7 +43,7 @@ Each pair is a positive case followed by a boundary case. IDs remain stable when
 | [Recovery](scenarios/recovery.md) | E10 | R01 to R12 |
 | [Degradation](scenarios/degradation.md) | E12 | D01 to D10 |
 
-Total: 128 definitions. Selection prompts, composition checkpoints, repeated trials, smoke subsets, and matched comparisons are views of these definitions, not independent additional cases. Use the [case template](templates/evaluation-case.md) for extensions.
+Total: 134 definitions. Selection prompts, composition checkpoints, repeated trials, smoke subsets, and matched comparisons are views of these definitions, not independent additional cases. Use the [case template](templates/evaluation-case.md) for extensions.
 
 ### Composition checkpoints
 
