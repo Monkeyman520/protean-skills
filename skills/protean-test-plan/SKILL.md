@@ -24,16 +24,20 @@ Design or audit only. Do not run checks, write tests or change the product. Conf
 
 Use the lightest sufficient effort (`auto`: `quick`, `focused` or `deep`) within the remaining budget. Never drop required checks.
 
-Match the requested behavior to relevant assertions, fixtures, scripts and prior evidence within scope. Reuse adequate cases. For an audit, flag obsolete or missing checks. For a change, consider affected consumers, state transitions and regressions.
+Use confirmed facts. Resolve only gaps affecting selection, safety, authority or proof. Honor `auto` by risk, `smoke`, `targeted`, `affected`, `regression`, `full` or `custom`.
 
-Honor the requested selection: `auto` by risk, `smoke`, `targeted`, `affected`, `regression`, `full` or `custom`. Use [risk selection](references/risk-selection.md) for difficult tradeoffs. Choose the simplest reliable observation per risk. Give starting conditions, action, test level, independent expectation and required proof. State shared prerequisites, safe data and isolation once.
+- For a clear behavior, reuse relevant assertions and give the simplest reliable check for each uncovered risk: starting conditions, action, test level, independent expectation and evidence.
+- For an audit, compare requirements with existing assertions. Report gaps and obsolete cases rather than rebuilding the plan.
+- If a decision is missing, draft only the independent part and name the blocker.
+
+For changes, consider affected consumers, state transitions and regressions. Consult fixtures, scripts and prior evidence within scope as needed. Use [risk selection](references/risk-selection.md) only for difficult tradeoffs.
 
 # Verification
 
-Would the checks catch a plausible fault without breaking protected behavior? Include relevant boundaries and counterexamples. Separate required checks from optional ones, intended coverage from actual runs on this version. Note entry and exit conditions, exclusions and gaps. Never weaken acceptance to fit available tools.
+Check relevant boundaries, counterexamples and protected behavior. Would a plausible fault be caught? Distinguish required from optional checks and proposed coverage from actual runs on this version. Stop when the requested decision is supported. Never weaken acceptance to fit available tools.
 
 ## Outputs
 
-In simple Chinese lead with the highest risk, coverage, missing checks and decisions needed. Use stable IDs where helpful. Return one inline answer; use the [template](assets/test-plan-template.md) only for a reusable plan or matrix.
+In simple Chinese give the risk, coverage, missing checks and open decisions once. State relevant prerequisites, safe data, isolation, entry and exit conditions and exclusions together. Use stable IDs where helpful. Default to inline; use the [template](assets/test-plan-template.md) only for a reusable plan or matrix.
 
 Workers return drafts. Only an explicitly authorized owner may save the matching `.protean/work/<summary>/test-plan.md`. Preserve unrelated text, use project or conversation language and read back edits. See [testing conventions](../_shared/references/testing.md) for unclear selection or evidence rules.
