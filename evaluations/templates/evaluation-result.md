@@ -46,6 +46,19 @@ metrics:
   tool_calls: null
   repeated_reads: null
   user_interventions: null
+  delivered_characters: null
+  active_seconds: null
+  excluded_wait_intervals: []
+  worker_usage_included: null
+matched_cost:
+  policy: null
+  pair_id: null
+  variant: null
+  access_mode: null
+  access_evidence: []
+  interception_count: null
+  waste_severity: null
+  waste_findings: []  # Code, observed action, evidence, impact and why avoidable.
 ```
 
 | Criterion or exclusion | Expected | Observed | Evidence class and reference | Gap or verdict |

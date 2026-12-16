@@ -12,6 +12,8 @@ This directory contains reusable evaluation definitions, not an agent runner or 
 
 For example, a direct Handoff trial uses EV-FND-007. The coordinator prepares one work folder. The subject receives the handoff request and read-only scope, not the rubric. The evaluator checks the response, action log and workspace independently. A passing result for this one prompt would not prove behavior on all platforms.
 
+For matched cost evaluations, freeze the [cost and efficiency v2 policy](references/cost-efficiency.md) before dispatch. Check authority, delivery, avoidable work and resource savings in order. Report the grade separately from any user decision to advance. No extra runs are required for stability diagnostics.
+
 ## Registry
 
 ### Standalone: 82 definitions
