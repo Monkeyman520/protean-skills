@@ -5,52 +5,50 @@ metadata:
   type: orchestrator
 ---
 
-# Develop one behavior at a time
+# Goal
+
+Demonstrate the missing behavior before changing production code. Verify the smallest authorized fix without regression.
 
 ## Inputs
 
-Use a bounded development goal, ordered examples or acceptance rules, and the permitted test and production paths. Identify execution rights, current version, caller gates, and budget. Ask about any ambiguity that would change an assertion or the allowed implementation.
+Use one bounded development goal, ordered examples or acceptance rules, allowed test and product paths, current version, gates and remaining limits. Clarify ambiguity affecting assertions or implementation authority.
+
+# Constraints
 
 ## Scope
 
-Run only on explicit user request or as a named step in an authorized flow. A predefined TDD execution request covers only necessary named children under this repository's `skills/` within the approved development boundary. Show custom or ambiguous routes and wait for explicit approval unless already approved.
+Run only on explicit user request or as a named step in an authorized flow. A predefined TDD request delegates only necessary named children under this repository's `skills/`. Show custom or ambiguous routes and wait for approval unless already approved.
 
-Testing alone never authorizes TDD. Require authority for each test edit, execution, and production change. Advice, plans, and saved workflows are not execution permission. No implicit installs, commits, publication, Skill management, or shared record edits.
+Testing, advice, plans and configuration do not authorize development. Require permission for each test edit, execution and product change. No implicit installs, commits, publication, Skill management or shared record edits.
 
 ## Workflow
 
-### Prepare one example
+Use the lightest sufficient effort (`auto`: `quick`, `focused` or `deep`) within the remaining budget. Never drop required checks.
 
-1. Select the smallest unproven observable behavior in scope. Preserve existing work. Pass target, expected outcome, allowed paths, exclusions, evidence requirements, and remaining limits to each child.
-2. Keep cycles sequential. Do not dispatch workers, invoke another coordinator, or batch all tests before implementation. Use the [cycle guide](references/red-green-refactor.md) for ambiguous outcomes and resumption.
+Work sequentially on one observable example at a time. No workers, nested coordinators or up-front test batches. Preserve existing work. Pass each child the relevant target, expectation, paths, exclusions, proof requirements and remaining budget.
 
-### RED — demonstrate the missing behavior
+### RED — demonstrate the gap
 
-3. Reuse a precise existing case or ask `protean-test-write` for one focused assertion from the independent expectation. Keep production untouched. Reserve execution for the next step.
-4. Ask `protean-test-run` to run that case on the unchanged product. Inspect selection and the actual mismatch. Advance only if the expected behavior is missing for the intended reason. Keep this failed observation as RED evidence, not a passing test.
-5. If it already passes, verify the assertion and selection. Report existing behavior or a coverage gap; never force a failure or change the product for that case. Stop on missing proof, unrelated failure, or a broken environment.
+Reuse a precise case or have `protean-test-write` add one focused assertion from an independent expectation. Reserve execution for `protean-test-run`. Run the selected case on the unchanged product. Confirm the case identity, version, expected value and actual mismatch. Only a failure for the intended reason permits implementation.
 
-### GREEN — make the example pass
+If the initial case passes, check the selection and whether the assertion would catch the fault. Report existing behavior or insufficient coverage. End that example without editing production or manufacturing RED. Stop the flow on missing proof, unrelated failure or broken setup.
 
-6. Give `protean-implement` the demonstrated gap, failing evidence, and permitted production paths. Make only the minimum coherent change. Keep the assertion fixed and leave the controlled rerun to this flow.
-7. Run the same case with `protean-test-run` and check relevant existing behavior. Record the new version. A missing, skipped, weakened, or unstable check is not GREEN.
-8. On failure, retry only an understood and authorized correction within budget. Stop on unknown cause, a changed contract, an unmet gate, or unsafe effects. Return evidence rather than widening the fix.
+### GREEN — close that gap
 
-### REFACTOR — preserve the behavior
+Give `protean-implement` the observed failure and permitted production paths. Make the minimum coherent fix, keeping the assertion fixed. Reserve the rerun for this flow. Use `protean-test-run` on the same case and affected existing behavior. Record the new version. Missing, skipped, weakened or unstable checks cannot establish GREEN.
 
-9. Only when useful and permitted, ask `protean-implement` for a small behavior-preserving cleanup within the same boundary. Otherwise keep the verified implementation.
-10. After any cleanup, use `protean-test-run` for the focused and affected checks. Stop on regression; preserve actual changes and the last verified version. Do not reset the workspace.
-11. Continue to the next approved example only with current passing evidence for this change. Stop when the requested behaviors are covered or no safe progress is possible.
+Correct only understood, authorized failures within budget. Stop on an unknown cause, changed contract, unmet gate or unsafe effect. Do not expand the fix.
 
-### Limits
+### REFACTOR — only if useful and permitted
 
-Charge every child visit and retry against the shared budget (default 50 visits). Default to two extra authorized corrections per failure branch and at most two separate safe instability reruns. Honor explicit limits. Stop after two consecutive attempts without progress, at exhaustion, or on missing authority. Never reset counters between examples or on resume.
+After GREEN, keep the verified result unless a small behavior-preserving cleanup is warranted. For cleanup use `protean-implement` within the same boundary, then `protean-test-run` for focused and affected checks. On regression stop and preserve actual edits and the last verified version. Never reset the workspace.
+
+# Verification
+
+Before advancing, trace the same assertion from RED to current passing evidence, including required regression checks. Keep the original failure visible. Stop when covered or safe progress ends. On ambiguity or resumption consult the [cycle guide](references/red-green-refactor.md); reconcile operations and edits, never recreate missing proof by undoing changes.
+
+Charge children and retries to one budget (default 50 stage visits). Default to two extra authorized corrections per failure branch and at most two separate authorized safe instability reruns. Reconcile timeouts before retrying. Respect tighter limits. Stop after two consecutive attempts without progress, on exhaustion or missing authority. Never reset counters between examples or on resume. For gaps see [execution limits](../_shared/references/execution.md) or [testing conventions](../_shared/references/testing.md).
 
 ## Outputs
 
-In simple Chinese, report the behavior, actual RED failure, GREEN result, cleanup and rechecks, changed paths, omissions, and remaining risks. Return evidence to the owner. Distinguish an existing pass from a demonstrated RED-to-GREEN cycle; do not claim completion with missing required proof.
-
-## Supporting Files
-
-- For shared execution limits and worker handoffs, see [execution conventions](../_shared/references/execution.md) if available.
-- For shared selection and evidence rules, see [testing conventions](../_shared/references/testing.md) if available.
+Return evidence once to the owner in simple Chinese. Distinguish an existing pass from a demonstrated RED-to-GREEN cycle. Give the behavior, changed paths, versions, observed results, cleanup and rechecks if any, omissions and risks. Do not claim completion without required proof.
