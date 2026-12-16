@@ -5,12 +5,16 @@ metadata:
   type: orchestrator
 ---
 
-# Wish: rethink the problem before optimizing the solution
+# Goal
+
+Find a better way to achieve the wish, or explain what limits it. Judge the idea independently before comparing it with precedent.
 
 ## Inputs
 
 Accept an ambitious wish, a specific target, or a request to find high-impact opportunities in a bounded system.
 Separate the desired outcome from suggested methods, hard constraints and acceptable trade-offs.
+
+# Constraints
 
 ## Scope
 
@@ -21,33 +25,20 @@ Never infer history access, Git writes, publication, or Skill management. Respec
 
 ## Workflow
 
-### Choose the endpoint
+Match the endpoint to intent: feasibility needs a limit and decisive check, design needs a recommendation and validation plan, a benchmark needs a bounded trial without retained edits, and authorized implementation with optimization needs verified changes.
 
-| User intent | Stop at |
-| --- | --- |
-| Ask whether a target is possible | Feasibility, limiting factor and decisive check |
-| Seek a new design or leave execution unclear | Recommendation and validation plan |
-| Ask to try or benchmark an idea | A bounded trial without retained edits |
-| Ask to implement and optimize | Verified changes within the granted scope and budget |
+Start from [first principles](references/first-principles.md). Establish what must remain true, the comparison and the relevant boundary. Use permitted current code, data shapes, tests, active contracts and observations. Resolve facts locally; ask only about consequential ambiguity.
 
-### Think independently
+Do not seek prior rationale, Git history, decision records or lessons yet. Bracket visible recommendations, never binding instructions or current obligations. Derive the minimum necessary work. Consider eliminating work or replacing the design rather than merely tuning it. Capture the independent shortlist, predictions and disproof tests in context without forcing a quota.
 
-1. Establish what must remain true, how to compare results and which boundary matters. Resolve facts locally; ask only about ambiguity that changes the outcome.
-2. Use [first principles](references/first-principles.md). Inspect permitted current code, data shapes, tests, active contracts and existing observations. Keep facts separate from guesses.
-3. Do not seek past rationale, Git history, decision records or lesson stores yet. Bracket any already visible rationale. Never set aside binding instructions or current obligations.
-4. Derive the minimum work needed for the outcome. Challenge assumptions and explore distinct mechanisms, including eliminating work or replacing the design.
-5. Capture the independent shortlist, predictions and disproof tests in context before checking precedent. Do not force a quota of alternatives.
+Only then check relevant precedent and counterexamples where authorized. Identify still-valid premises and explain changed rankings. Disclose unavailable history. Compare with doing nothing. Reject hidden costs and broken constraints. Stop here for advice.
 
-### Challenge the result
+For authorized execution, resolve any write uncertainty first. Give `protean-alchemy` the selected hypothesis, baseline evidence, constraints, scope, retention policy and remaining limits once. Stop on cancellation, exhausted budget, missing authority or capability, inadequate evidence or unresolved decisions. Never retry automatically or restart a cycle to bypass limits.
 
-6. Only now, where permitted, check relevant prior decisions and counterexamples. Identify which premises still hold. Explain any changed ranking. If history is unavailable, state that limit.
-7. Compare candidates with doing nothing. Reject hidden costs or broken constraints. Explain any known ceiling and the cheapest test that could overturn the recommendation.
-8. Stop for advice. Clarify any uncertainty about permitted writes before execution. For an authorized trial or implementation, hand the selected hypothesis, baseline evidence, constraints, scope, retention policy and remaining limits to `protean-alchemy` once.
-9. Return its actual result, including a miss. Never start a new experiment cycle to bypass a limit. If the child, required evidence or authority is missing, report the blocker.
+# Verification
 
-Stop at the chosen endpoint, cancellation, exhausted budget or an unresolved decision. Do not retry automatically.
+Check the recommendation against the user's boundary and protected properties. Identify any known ceiling and the cheapest test that could change the conclusion. For execution reconcile the actual child result, including a miss, with the target and authorized retained state.
 
 ## Outputs
 
-In simple Chinese, state what looks possible, why, and what to try first. Show the key fact, trade-off and how to prove the idea wrong.
-Distinguish predicted gains from measurements and retained changes. Never promise a numerical gain from reasoning alone.
+In simple Chinese give the conclusion, key fact, trade-off, what to try first and what could disprove it. Separate predictions from measurements and retained changes. Never promise a numerical gain from reasoning alone.
