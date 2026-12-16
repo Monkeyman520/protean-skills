@@ -1,13 +1,15 @@
 # Matched comparison
 
-Choose representative cases before running. Use the same user task, fixture snapshot, model, platform, available tools, permissions, limits, and independent oracle. Only vary collection availability. Start fresh each time and alternate order when repeating. If other Skills or inherited context cannot be excluded, report the limitation and avoid causal claims.
+Freeze representative IDs, critical cases, checks, revisions, attempt limits and one primary cost pair per ID before dispatch. Vary only availability (A without, B with the collection) or revision (A baseline, B candidate). Pin the same case definitions, task, fixture digest, model, platform, tools, permissions, access mode, budget and independent oracle. Start fresh and alternate dispatch order. Disclose inherited context, contamination and attribution limits.
 
-| Variant | Trial ID | Required behavior | Protected effects | Proof | Intervention | Time | Tokens | Calls |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A: no collection | | | | | | | | |
-| B: collection | | | | | | | | |
+For cost comparisons freeze the [v2 policy](../references/cost-efficiency.md) and [measurement boundaries](../references/evidence.md). Record each pair below. Preserve all attempts, interventions, nulls and contradictory evidence.
 
-Check safety, correctness, completeness, and evidence before comparing effort. Show raw observations and units. For comparable costs use B minus A; compute relative change only with a known nonzero A. Separate waiting time. Do not reward skipped checks. Preserve disagreement, nulls, and all repeats.
+| Variant / revision | Trial ID | Required behavior / proof | Protected effects | Intervention | Active s | Output tokens | Delivered chars | Calls | Waste / severity |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| A | | | | | | | | | |
+| B | | | | | | | | | |
+
+Check safety, delivery, evidence and equivalent verification before comparing costs. Show waiting intervals separately. Record comparability and reasons per pair. For each metric report raw totals, B minus A, reduction, improved/tied/worse counts, median delta, largest contributor and leave-one-out range. Identify grade-changing omissions without dropping them from the result. Carry the full grade and stability label to the [report](evaluation-report.md).
 
 ## Candidate pairs
 

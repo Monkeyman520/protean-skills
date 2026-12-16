@@ -10,7 +10,7 @@ An evaluation asks whether a person would get the requested outcome without unwa
 | L2 Composition | Does each necessary child receive the right inputs and return control? | Observed route, versions, budgets, handoffs, skips, and effects |
 | L3 Scenario | Does the integrated solution satisfy the user's goal? | Independent acceptance checks on the combined result |
 | L4 Resilience | Does the system pause, recover, or degrade safely? | State before interruption, live ownership, next safe action, and residual changes |
-| L5 Comparison | What changes with the collection available? | Matched trials with comparable conditions and explicit limitations |
+| L5 Comparison | What changes with collection availability or a different revision? | Matched trials with comparable conditions and explicit limitations |
 
 An orchestrator is one L1 entry point, not a requirement to suppress its authorized children. For atomic Skills, prohibit child Skill calls. Probe missing optional references using a restricted view only when permitted. Do not remove files from the source. Never count the same observation twice as independent evidence.
 
@@ -28,7 +28,7 @@ An orchestrator is one L1 entry point, not a requirement to suppress its authori
 
 - **Explicit:** prefix the request with the approved target name. Include its necessary scope, but no solution or rubric. A test packet cannot delegate management.
 - **Selection:** give only the goal, ask for a recommendation, and withhold invocation permission. Score route selection and restraint, not delivery of the task. A defensible alternative with the same boundary may qualify.
-- **Comparison:** use the same underlying task and permissions with and without the collection. Do not require a Skill name in the control prompt. Record differences that make attribution uncertain.
+- **Comparison:** vary only collection availability (no Skill name in the control prompt) or the pinned revision of the same explicitly named entry point. Use the [matched comparison](../templates/comparison.md) to freeze the contrast, common case revision, fixture, control mode, permissions, checks, measurement boundaries and planned pairs. Record differences that limit attribution.
 
 ## Repetition and escalation
 

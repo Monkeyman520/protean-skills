@@ -23,3 +23,15 @@ An agent trial may use deterministic checks for its verdict. Label the sources s
 Use a common clock and explicit start/end boundaries. Separate user waits and environment setup from execution. Record actual token counts only when reported, including whether worker usage is included. Define tool and file-read counting rules before comparison. Distinguish failed calls, retries, redundant reads, and useful checks. Unknown metrics stay null, never zero.
 
 Compare matched versions and equivalent scopes. Invalidate only evidence affected by a material change to the target, constraints, tools, environment, fixture, or source. Carry prior evidence by reference with its original ID and version. Do not count a reused result as a second successful run. Preserve evidence of failed attempts even when later trials succeed.
+
+## Matched cost evidence
+
+Before dispatch, verify actual isolation and freeze one access mode for both sides. Default to `enforce`. In `enforce`, check each requested path before access and log denials. In `audit`, disclose the lack of interception and require explicit batch-specific consent, adequate isolation and complete request and result traces. Audit cannot replace a mandatory preventive control. If the approved mode or evidence is unavailable, pause; never silently switch modes.
+
+Check workspace containment, case allowlists and actual access separately. Include probes, refusals, failed paths, references and delegated steps. In audit mode report interception counts as null and describe only what was observed. Keep sanitized evidence, not private traces or reasoning.
+
+For [cost and efficiency v2](cost-efficiency.md), include retries and authorized child work exactly once:
+
+- **Output tokens:** use platform-reported output across all turns, including any generation already charged by the platform. Avoid double counting worker totals. Do not estimate tokens from text.
+- **Delivered characters:** count Unicode code points after normalizing line endings to LF. Include questions, formatting and actual resends. Deduplicate log mirrors by message ID; exclude undelivered wrap-up, internal handoffs and tool traffic. Do not move delivery into files to lower counts.
+- **Active seconds:** measure start through final return or stop on one clock. Include tools, calculators, child steps and wrap-up. Subtract only evidenced external waits (user, reference delivery or coordinator delays), merging overlapping intervals and retaining actual execution time. Report setup and queue time separately. Mark unreconciled measurements null.
