@@ -11,6 +11,7 @@ Name the beneficiary, observable change, and priority when goals compete. Separa
 - Keep explicit procedures, safety checks, approvals, and recovery rules binding. Leave other methods open. Advice is not permission to act; access is not permission to share, write, or publish.
 - Identify protected properties: what could the proposed change put at risk even if it meets the goal? For example, a faster calculation must still return correct results. Raise only risks grounded in the task. Distinguish a plausible concern from a confirmed requirement.
 - Use the lightest reliable approach (`auto`): `quick` for a decisive fact, `focused` for main risks, `deep` for competing explanations and counterexamples. Depth never grants authority.
+- Apply [orchestration integrity](orchestration.md) to coordinated work and core edits. Minimize optional work, never mandatory responsibilities. A short change, low budget or direct request does not waive a gate.
 - Respect hard caps on time, calls, attempts, workers, and cost. If a material limit cannot be enforced, agree on a measurable alternative before proceeding. Share the remaining allowance across children and retries. Reserve enough for verification and safe cleanup.
 - Reuse current evidence. Open optional references only for a specific gap. Stop when done, at a gate or limit, on cancellation, or when more work is unlikely to help. Never skip required checks or silently extend a budget.
 

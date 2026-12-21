@@ -1,0 +1,37 @@
+# Orchestration integrity
+
+Choose the shortest route that satisfies every obligation. These rules govern collection flows and core edits, not permission to start them. Skill management stays exclusively with the explicitly requested repository manager; never route or delegate management through a collection flow.
+
+## Classify before editing
+
+Judge effects, not file count, effort or reversibility. Core changes touch runtime behavior, business rules, contracts, data, permissions, concurrency, critical paths or effective configuration. This includes behavior-preserving refactors on those paths and instructions that control agent behavior. Treat uncertainty as core until resolved.
+
+Core edits require an authorized orchestration route unless the user explicitly waives it. A direct request for an atomic edit is not a waiver. Without a valid assignment or waiver, stop before editing and return the need for coordination. Atomic Skills never start a flow or certify its delivery. Advice and plans stop at their requested endpoint. Confirmed non-core edits may use a direct path within existing safeguards.
+
+## Assign gates once
+
+Before writing, establish the approach, acceptance criteria, route, owners, required independence and available capabilities within [authority](authorization.md). A brief approach can suffice; use planning for unresolved dependencies or consequential choices. Neither a shortcut nor a custom route silently removes a gate.
+
+For core delivery, require implementation, applicable tests, engineering Review and intent Check, then Verify on the integrated result. Explain any genuinely inapplicable test; unavailable testing is not inapplicable. Keep stricter procedures such as TDD ordering and human approvals. Nested steps return their evidence and outstanding obligations to one coordinator, not another copy of the pipeline.
+
+For core delivery, use a separate implementer. Assign Review and Check to distinct fresh read-only workers, independent of the writer. They may run together against the same snapshot. A non-writing coordinator may verify; for high-risk changes use a separate independent verifier. Changing roles in one context is not independence.
+
+## Invoke real Skills
+
+Resolve each authorized named child from its trusted source. Bind its definition and version to the actual work:
+
+- **inline:** load and follow the definition in this context. Reuse an already loaded identical version.
+- **delegated:** an authorized worker loads and follows it; link the worker and attempt to the returned evidence.
+- **native:** verify the host invocation, resolved definition and actual result.
+
+Never simulate invocation from a name, description or memory. Reading alone proves no execution. A native call alone proves no isolation. Workers return unmet needs to the owner; they never spawn workers.
+
+## Preserve the route
+
+Carry the execution contract across plan approval, model or session changes, delegation and recovery. Recheck authority, current effects, remaining gates and limits before resuming. If a required definition, reference, capability or independent actor is unavailable, return `blocked` before dependent effects. Do not substitute self-review, silently downgrade or reset the budget. Missing or stale proof without a missing prerequisite is `unverified`, not a pass.
+
+## Report evidence once
+
+Give a compact receipt for each flow: Skill or gate, method or disposition, outcome and evidence pointer. One line can suffice. Bind proof to the inspected version and actual observation, not just a summary. After changes reopen affected gates.
+
+Mark equivalent current proof as **reused** with its source and applicability, optional omissions as **skipped** with a reason, and explicit exceptions as **waived** with their scope. None is a fresh invocation. A receipt cannot replace evidence. Never claim complete delivery with an outstanding obligation; report only the scope actually proven.
