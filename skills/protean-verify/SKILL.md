@@ -24,7 +24,7 @@ Use only permitted direct observations needed to settle the claim, such as readi
 
 ## Workflow
 
-Separate mandatory checks and human decisions from optional improvements. Trace each obligation to actual outputs and assertions, not labels, plans, exit codes or worker summaries.
+Derive mandatory checks and decisions from the request, [orchestration integrity](../_shared/references/orchestration.md) and applicable project rules, not just the supplied checklist. For core delivery require a non-writing verdict owner, separate and independent for high risk. Match risk and intent findings to distinct independent actors and the integrated snapshot. Trace actual results and assertions, not receipts, plans, exit codes or worker summaries.
 
 Reuse unaffected proof. After changes compare relevant content, criteria, dependencies, data, environment and integration state. Recheck affected claims. If impact is unclear, widen the evidence review, not execution rights. Apply [evidence validity](references/evidence-validity.md): `current`, `stale`, `missing`, `conflicting`, `inapplicable` or `waived`.
 

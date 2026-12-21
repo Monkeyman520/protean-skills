@@ -19,7 +19,7 @@ Resolve timing, grouping, approval, verification, and staged-content policy inde
 
 ## Scope
 
-Run only on explicit request or as a named step in an authorized parent flow. Planning is read-only. An explicit request to execute this predefined local batch authorizes only the necessary `protean-stage` and `protean-commit` steps under this repository's `skills/` within the stated scope. Present custom or ambiguous routes and obtain approval unless already approved.
+Run only on explicit request or as a named step in an authorized parent flow. Planning is read-only. Apply [orchestration integrity](../_shared/references/orchestration.md): an explicit batch authorizes only necessary `protean-stage` and `protean-commit` steps within scope. Follow actual definitions or verify native execution. Present custom or ambiguous routes and obtain approval unless already approved.
 
 Never infer writes from code ownership, a saved plan, task completion, or verification. No implicit branch operations, remotes, push, PR, history changes, hook bypass, installs, config edits, Skill management, or product fixes.
 
@@ -50,6 +50,6 @@ Compare each receipt with actual ID, parents, branch, tree, message, index and r
 
 ## Outputs
 
-In simple Chinese summarize planned, committed, blocked and remaining groups once. Include short IDs, messages, exclusions, actual checks and unresolved effects. Return full IDs and evidence to the owner per [Git conventions](../_shared/references/git.md). Keep receipts inline unless the owner has recording authority. Never automatically commit records.
+In simple Chinese summarize planned, committed, blocked and remaining groups once. Include short IDs, messages, exclusions, actual checks and unresolved effects. Link each step and method to the selection, snapshot and actual result. Return full IDs and evidence per [Git conventions](../_shared/references/git.md). Keep receipts inline unless the owner has recording authority. Never automatically commit records.
 
 For larger batches adapt the [plan](assets/commit-plan.md) and [result](assets/commit-result.md). Separate helper regression tests use disposable repositories and [Python](tests/test_git_snapshot.py) or [Node](tests/test_git_snapshot.mjs) with [shared fixtures](tests/cases.json).

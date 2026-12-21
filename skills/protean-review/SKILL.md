@@ -23,7 +23,7 @@ Run only on explicit request or as a named step in an authorized flow. Read-only
 
 Scope by risk: `quick` for direct risks, `focused` for affected callers, `deep` for high-impact interactions or `custom` as agreed. Consult [review lenses](references/review-lenses.md) only for coverage gaps and [effort guidance](../_shared/references/wish-driven.md) only for unclear limits. Stop at scope, a gate, exhaustion or two attempts without progress.
 
-Use self-review unless risk or required assurance warrants [independent, parallel or cross-model review](references/independent-review.md). Only an authorized owner may delegate read-only observations. Workers never delegate. Disclose serial fallback; stop if required independence, model diversity or concurrency is unavailable.
+For a core delivery gate follow [orchestration integrity](../_shared/references/orchestration.md): require a fresh read-only reviewer distinct from writer and intent checker. Bind observations to the reviewer and snapshot. Otherwise self-review is allowed unless risk or assurance calls for [independent, parallel or cross-model review](references/independent-review.md). Only an authorized owner may delegate observations. Workers never delegate. Disclose serial fallback; block if required independence, model diversity or concurrency is unavailable.
 
 # Verification
 

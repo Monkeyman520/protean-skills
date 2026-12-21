@@ -19,7 +19,7 @@ Use the goal or current spec, plan, tasks or schedule. Honor the requested endpo
 
 Run only on explicit user request or as a named step in an authorized parent flow. Advice is not authorization to run a workflow. A clear request to run this predefined flow delegates only relevant steps below. For an ambiguous or custom flow, show steps and wait for approval.
 
-Use only the named Skills under this repository's `skills/`. No implementation, execution workers, registration, Skill management, commits, or publication. Approval of a plan is not execution authority.
+Apply [orchestration integrity](../_shared/references/orchestration.md) to named steps only. No implementation, execution workers, registration, Skill management, commits, or publication. Approval of a plan is not execution authority.
 Children and retries share the remaining budget. Stop at the requested result, a permission gate or the effort limit.
 
 ## Workflow
@@ -38,9 +38,11 @@ Pass only needed sources, outcomes, constraints, checks, open choices, permitted
 
 For broad investigation choose one dispatch owner: this coordinator or research. As owner use authorized read-only subagents on distinct questions, then equivalent independent workers if needed. No shared writes or further delegation. Disclose sequential fallback; stop if required parallelism is unavailable. One coordinator reconciles evidence.
 
-Disclose missing children. Substitute only reliable permitted methods. Stop if required evidence or capability is missing. Retry a failed step at most once after a material change.
+Follow actual definitions or verify authorized native or delegated execution. Substitute only for optional methods; block on missing required children, evidence or capability. Retry a failed step at most once after a material change.
 
 # Verification
+
+For execution handoffs preserve the route, owners, exclusions, independence, gates, evidence, limits and stops without starting them. Give a brief receipt distinguishing real steps, methods and observations from reuse or proposed work.
 
 Verify the result against the request without repeating the work. Trace each in-scope criterion to an approach, owner and proposed check or blocker. Preserve IDs and user limits. Never mark cycles, stale schedules or unresolved conflicts ready. If the problem changes, stop that branch and return to requirements discussion.
 

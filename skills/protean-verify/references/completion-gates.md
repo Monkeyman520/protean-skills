@@ -2,6 +2,8 @@
 
 Evaluate the agreed endpoint, not a universal release checklist. Record the verdict and all independent gaps. If an active hold prevents further work, preserve already observed failures.
 
+For core delivery, reconstruct the gate list even if the caller omitted it. Match implementation and applicable tests to the integrated change. Check distinct read-only risk and intent reviewers against actual worker identities, source snapshots and results. Require a non-writing verdict owner and, for high risk, a separate independent verifier. Only explicit user waivers narrow these duties. A receipt alone proves none of them.
+
 1. Respect confirmed cancellation. For a required human decision, stop and return waiting with the exact question and version. Never infer acceptance from silence, automation, or a previous version.
 2. For each active mandatory criterion, inspect sufficient current evidence of the actual outcome. A verified contradiction or outstanding confirmed blocking violation fails the claim. Optional improvements alone do not.
 3. Identify an unmet prerequisite such as missing access, a required environment, or unavailable independent review as blocked. If the observation is absent, stale, contradictory, or incomplete without such a prerequisite, return unverified. Neither state is a confirmed defect or repair instruction.

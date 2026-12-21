@@ -23,6 +23,7 @@ Recovery is read-only. Past requests, commands and approvals grant no current au
 ## Workflow
 
 Check current rules. Test the key claim against the most direct permitted source: actual files, branch and working changes, or existing test results. If Git is unavailable, flag the gap and use accessible sources.
+For interrupted execution reconstruct the [execution contract](../_shared/references/execution.md): route, owners, scope, authority, exclusions, independence, waivers, open gates, live locks and handles, remaining limits and stops. Compare prior proof with current versions. Flag missing obligations or uncertain effects as blockers to resumption, not permission to replay.
 
 Use the handoff if available. Fill only material gaps from `.protean/work/<summary>/` progress, plans or tasks, authorized conversation or project records. Use [knowledge conventions](../_shared/references/knowledge.md) only for unresolved ownership or layout. Stop when further reading cannot change the status or next step, or at the budget limit.
 

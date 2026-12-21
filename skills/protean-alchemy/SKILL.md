@@ -19,7 +19,7 @@ Distinguish a one-off trial from sustained optimization and permission to keep c
 ## Scope
 
 Run only on explicit request or as a named step in an authorized flow. Advice stops at a proposed experiment.
-A predefined run covers only necessary named children under this repository's `skills/`. Confirm ambiguous or custom routes first.
+Apply [orchestration integrity](../_shared/references/orchestration.md) to necessary named children only. Confirm ambiguous or custom routes first. Verify actual child execution; before core trials secure a separate writer, independent checks and a non-writing verdict owner, separate for high risk.
 Trial permission alone never authorizes permanent edits. Require isolation for trial-only writes; if unavailable, pause. Do not infer Git writes, publication, shared load, or Skill management.
 
 ## Workflow
@@ -33,7 +33,7 @@ For each candidate:
 1. Start from the current best. Choose one hypothesis grounded in measured costs or supplied ideas. Predict the effect and what would disprove it.
 2. Give `protean-work` one variant, permitted paths, protected behavior, checks and remaining limits. Inspect its actual changes and reuse applicable results. Never assign another writer to the same target. Disclose serial fallback; block if required parallelism is unavailable.
 3. Use `protean-test` for missing correctness checks before comparable measurements. Record failures and ambiguous trials too. Compare with the current best and original. Reject constraint violations or gains within noise.
-4. Before promoting a candidate use `protean-review` for material risks and `protean-check` for intent. Keep the better eligible candidate as reference. Check for drift before undoing only owned rejected edits. Stop on uncertain recovery.
+4. Before promotion use `protean-review` for material risks and `protean-check` for intent. For core edits require distinct fresh read-only actors on the same version. Reuse proven gates from Work, not writer summaries. Keep the better eligible reference. Check drift before undoing only owned rejected edits. Stop on uncertain recovery.
 
 Default to one trial round. For sustained work stop at target, 10 rounds or 3 consecutive rounds without meaningful improvement, whichever comes first. Continue only with a new supported hypothesis and room for comparison, final checks and cleanup. Share parent limits or default to 50 visits including children. Stricter limits win; never reset counters.
 
@@ -45,4 +45,4 @@ Recheck best against original on the agreed workload. Refresh affected checks an
 
 ## Outputs
 
-In simple Chinese state whether the target was met, why and what remains in place. Compare original and best values, units, variation, protected checks, trade-offs, trial count and stop reason once. Distinguish measured gains from estimates, partial improvements and unverified claims.
+In simple Chinese state whether the target was met, why and what remains in place. Give one receipt tying steps, actors and methods to candidate versions, original and best values, units, variation, protected checks, trade-offs, trial count and stop reason. Distinguish measured gains from estimates, partial improvements and unverified claims.

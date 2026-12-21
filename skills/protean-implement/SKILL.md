@@ -18,6 +18,7 @@ Use the request, plan step or packet: target, workspace, allowed changes, exclus
 ## Scope
 
 Run only on explicit request or as a named step in an authorized flow. Advice and plans grant no edits. Never delegate, invoke or manage Skills, edit coordinator records or commit.
+Before editing, apply [orchestration integrity](../_shared/references/orchestration.md). For business rules, runtime effects, critical paths or uncertain impact, require a bounded assignment from an authorized coordinator or the user's explicit scoped waiver. Otherwise stop before writing and return the need for coordination. A direct request alone is not a waiver. Return proof and outstanding gates, not a delivery verdict.
 
 ## Workflow
 

@@ -20,7 +20,7 @@ Separate the desired outcome from suggested methods, hard constraints and accept
 
 Run only on explicit request or as a named step in an authorized flow. Infer the endpoint from meaning, not keywords.
 Default to a proposal. An ambitious number is not permission to edit code or run a benchmark.
-Delegate only to the named child under this repository's `skills/`, within the requested endpoint. Confirm ambiguous or custom execution routes first.
+Apply [orchestration integrity](../_shared/references/orchestration.md) within the requested endpoint. Use only the named child, following its actual definition or verifying authorized native or delegated execution. Confirm ambiguous or custom execution routes first.
 Never infer history access, Git writes, publication, or Skill management. Respect [authorization boundaries](../_shared/references/authorization.md).
 
 ## Workflow
@@ -33,7 +33,7 @@ Do not seek prior rationale, Git history, decision records or lessons yet. Brack
 
 Only then check relevant precedent and counterexamples where authorized. Identify still-valid premises and explain changed rankings. Disclose unavailable history. Compare with doing nothing. Reject hidden costs and broken constraints. Stop here for advice.
 
-For authorized execution, resolve any write uncertainty first. Give `protean-alchemy` the selected hypothesis, baseline evidence, constraints, scope, retention policy and remaining limits once. Stop on cancellation, exhausted budget, missing authority or capability, inadequate evidence or unresolved decisions. Never retry automatically or restart a cycle to bypass limits.
+For authorized execution, resolve any write uncertainty first. Give `protean-alchemy` the selected hypothesis, baseline evidence, constraints, scope, delivery gates, independence, retention policy and remaining limits once. Return a brief receipt linking the actual method and attempt to measurements and retained effects. Stop on cancellation, exhausted budget, missing authority or capability, inadequate evidence or unresolved decisions. Never retry automatically or restart a cycle to bypass limits.
 
 # Verification
 

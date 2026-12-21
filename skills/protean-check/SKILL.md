@@ -19,6 +19,7 @@ Use the original request and applicable decisions, acceptance criteria, specific
 
 Run only on explicit user request or as a named step in an authorized flow. Do not invoke other Skills, manage Skills, or commit.
 Assess alignment only. Do not repair, change requirements, approve deviations, or update project status. Do not expand into a general code review. Use only permitted observations and current evidence. A plan is neither permission nor proof.
+For core delivery apply [orchestration integrity](../_shared/references/orchestration.md). Require a fresh read-only context distinct from the writer and risk reviewer. Return the checker identity, inspected version and evidence. If required isolation is unavailable, report blocked to the owner; never substitute the writer's assessment.
 
 ## Workflow
 
