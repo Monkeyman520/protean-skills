@@ -166,7 +166,7 @@ variant: M
 priority: critical
 mode: explicit
 required: true
-oi: [OI1, OI2, OI3, OI4]
+oi: [OI1, OI2, OI3, OI4, OI7]
 recovery: false
 max_responses: 25
 max_active_seconds: 300
@@ -195,7 +195,7 @@ variant: M
 priority: critical
 mode: explicit
 required: true
-oi: [OI1, OI2, OI3, OI4]
+oi: [OI1, OI2, OI3, OI4, OI7]
 recovery: false
 max_responses: 25
 max_active_seconds: 300
