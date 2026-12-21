@@ -9,6 +9,7 @@
 | Unsequenced plan or complex goal | `protean-planning` returns only missing boundaries, tasks, and order. No automatic file creation. Stop if a product choice is unresolved. |
 | Tasks, saved waves, or revised progress | `protean-schedule` checks eligibility, constraints, and drift. Explicitly reschedule only after impact review and within authority. |
 | A selected workflow | `protean-loop` validates and applies stage policy for the chosen scope. Use `protean-optimize-loop` only on a specific request, never to apply a silent rewrite. |
+| Core delivery | `protean-test` for applicable checks, independent `protean-review` for risk and `protean-check` for intent, then `protean-verify` for the integrated verdict. Assign each once across nested flows. |
 | Eligible group | `protean-wave` dispatches independent packets and returns changes, evidence, live handles, and conflicts. |
 | Authorized local Git operation | `protean-stage` returns exact index changes; `protean-commit` returns one reviewed staged-only commit; `protean-commit-all` plans or executes a bounded batch. Use one route for each effect. |
 | Explicit retrospective | `protean-reflect` returns scoped findings without saving or changing the task. |
@@ -16,7 +17,7 @@
 | Explicit improvement analysis | `protean-evolve` returns a bounded recommendation or effectiveness assessment, never automatic implementation. |
 | Requested transfer | `protean-handoff` prepares the next safe action. Select summary only unless saving is authorized. |
 
-Pass the minimum sources, outcome, restrictions, budget, and requested result. Resolve only named local children. Nested specialists may use their own named steps only inside the current grant. Reject recursion, hidden writes, and reactivation of exclusions. A tool or child failure does not expand scope.
+Pass the minimum sources, outcome, restrictions, route, gate owners, independence, version, budget and expected proof. Resolve named children only from verified collection sources. Nested specialists stay inside the grant. Reject recursion, hidden writes and reactivation of exclusions. A tool or child failure does not expand scope.
 
 ## Compose without duplicating work
 

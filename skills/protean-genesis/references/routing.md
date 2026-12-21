@@ -1,6 +1,6 @@
 # Route by the missing result
 
-Genesis owns the overall outcome, approvals, budget and integration. Children return evidence and control. Each handoff carries the task, current version, allowed effects, exclusions, expected result, required checks and remaining limits.
+Genesis owns the outcome, approvals, budget and integration. Keep one dispatch owner. Each handoff carries the task, version, allowed effects, exclusions, route, required checks and owners, independence, waivers, evidence and remaining limits. Children return results and open obligations, never a new grant.
 
 | Missing result | Route | Return |
 | --- | --- | --- |
@@ -16,7 +16,8 @@ Genesis owns the overall outcome, approvals, budget and integration. Children re
 
 ## Avoid duplicate work
 
-- A simple change can go straight from a short plan to Work. An optimization with a known method need not run an experiment search. Alchemy owns its own implementation trials; do not reapply its winner.
+- A brief plan may lead straight to Work, not past delivery gates. Before core edits confirm a separate writer, two fresh read-only reviewers (risk and intent) and a non-writing verdict owner. High risk needs a separate verifier. Resolve mandatory prerequisites before starting dependent work.
+- Alchemy owns its implementation trials. Use Work for known methods; never reapply a winner.
 - For a novel optimization, request advice from Wish, then pass the agreed hypothesis to Alchemy once. Keep trial-only results distinct from delivered changes.
 - Assign one owner for each check. Reuse evidence only for unchanged inputs, environment and relevant code. Reopen affected checks after integration. A passing test does not replace intent or risk assessment.
 - Let Work coordinate authorized parallel units after checking dependencies, affected paths, fixtures and shared resources. Workers do not delegate. Disclose a sequential fallback; stop if required parallelism is unavailable.

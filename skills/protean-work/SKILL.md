@@ -17,7 +17,7 @@ Accept a goal, plan, tasks, waves or custom policy. No setup required. Establish
 
 ## Scope
 
-Run only on explicit request or as an authorized parent step. A predefined execution request covers only relevant named children under this repository's `skills/`. Advice, artifacts and prior grants are not authority. Present custom or unclear routes and material plan changes for approval first.
+Run only on explicit request or as an authorized parent step. Predefined execution covers only necessary named children from verified collection sources. Advice, artifacts and prior grants are not authority. Present custom or unclear routes and material plan changes for approval first.
 
 One coordinator owns identity, authority, dispatch, budget, evidence and progress. Never infer commits, publication, Skill management, worktrees or shared configuration changes. Stop before irreversible or out-of-scope effects.
 
@@ -27,9 +27,9 @@ If an interrupted writer may be live, retain its handle and locks. Check permitt
 
 Inspect relevant files including untracked work and the environment. Before writing, capture Git worktree, branch, HEAD, index and local changes where permitted. Protect existing selections; paths do not prove ownership.
 
-For one clear change, use `protean-implement` directly unless a task loop was requested. Skip unrequested planning and scheduling. Verify the result and stop at the agreed endpoint.
+Apply [orchestration integrity](../_shared/references/orchestration.md) before dispatch. For even one core change or uncertain impact, confirm the route, separate writer, independent checks and verdict owner before edits. A brief approach suffices for clear work. Assign one bounded unit to `protean-implement` unless covered by a selected workflow or wave. Direct execution is only for confirmed non-core edits or explicit scoped waivers; retain unwaived gates.
 
-Pass each child the goal, sources, limits, allowed effects and proof needed. Reuse valid results. For missing capabilities disclose a reliable authorized fallback or report blocked. Use [routing](references/routing.md) only for combined flows or unclear ownership.
+Pass each child the goal, version, sources, allowed effects, exclusions, gates and remaining limits. Load and follow its definition or verify actual native or delegated execution. Block on missing required capabilities; disclose any permitted optional substitution. Use [routing](references/routing.md) for combined flows or unclear ownership.
 
 | Need | Allowed response |
 | --- | --- |
@@ -51,10 +51,12 @@ Keep progress in context. Only the coordinator updates shared records. When auth
 
 Inspect actual changes and evidence, not claims. Recheck affected integration after edits. Release dependents only after verified in-scope results and required gates pass. Run requested final checks on the integrated version.
 
+For core delivery, require applicable `protean-test` evidence, then `protean-review` for risks and `protean-check` for intent by two distinct fresh read-only workers. Use `protean-verify` as a non-writing owner or assign a separate verifier for high risk. Reuse equivalent current evidence once; return parent-owned obligations without claiming whole delivery.
+
 For approval or verification gates follow [checkpoint rules](references/checkpoints.md). Reconcile writers and proof before learning or serial Git operations. Hold unsafe boundaries. Reuse Loop stages; never duplicate effects. Only the coordinator saves explicitly authorized lessons. If explicitly included in a group, save before checks and recheck scope. Later saves never trigger commits.
 
 At final Git checkpoints process only outstanding approved groups. Verify commit IDs and residual work separately from scheduler status. Never automatically commit progress records or publish.
 
 ## Outputs
 
-Lead in simple Chinese with completed, failed, blocked, unverified, waiting or cancelled. Report verified changes and checks once. Flag attempts without proof, live workers and the next safe action. A pause is not completion.
+Lead in simple Chinese with completed, failed, blocked, unverified, waiting or cancelled. Give one receipt linking verified changes, gate outcomes, methods and actors to snapshot evidence. Flag waivers, attempts without proof, live workers and the next safe action. A pause is not completion.

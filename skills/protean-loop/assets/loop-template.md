@@ -14,7 +14,7 @@ steps:
     on_success: test
   - id: test
     action: test
-    on_success: accept
+    on_success: review
     on_failure: diagnose
   - id: diagnose
     action: debug
@@ -23,6 +23,12 @@ steps:
     action: repair
     max_attempts: 2
     on_success: test
+  - id: review
+    action: review
+    on_success: check
+  - id: check
+    action: check
+    on_success: accept
   - id: accept
     action: human
     params:
@@ -33,4 +39,4 @@ steps:
     requires_approval: [accept]
 ```
 
-After a successful test, wait for the user before final verification. A failed test may lead to at most two authorized repairs. A missing prerequisite or unknown side effect stops the branch instead. Final verification must evaluate the approved version.
+Assign a separate writer and distinct fresh read-only risk and intent reviewers. After both checks pass on the tested version, wait for the user before non-writing verification. Use a separate verifier for high risk. A failed test may lead to at most two authorized repairs. A missing prerequisite or unknown side effect stops the branch.

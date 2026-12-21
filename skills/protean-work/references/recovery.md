@@ -17,7 +17,7 @@ With a failed barrier, let unaffected peers finish safely and pause before anoth
 
 ## Resume without replay
 
-1. Recover the run, scope, current user instructions, unmet gates, attempts, and remaining time or stage budget. Old permission is not a new grant.
+1. Recover the run, scope, route, current user instructions, independence, gate owners, scoped waivers, attempts and remaining budget. Reconcile completed and pending gates against actual evidence. Recover a lost contract or pause; neither a saved plan nor old permission grants execution.
 2. Compare task definitions, source fingerprint, workspace, dependencies, actual outputs, environment, and prior evidence. Identify changed consumers. Reuse only results that still apply.
 3. Reconcile every running attempt. Distinguish not started, partially applied, fully applied but unchecked, and verified. Query an authoritative receipt for external effects. If the result is unknowable, pause rather than repeat a non-idempotent operation.
 4. Keep completed items with current evidence. Preserve failed, unverified, cancelled, and paused outcomes separately from scheduler state. Reset a task to pending only after an authorized retry or reassessment and confirmed release of its prior writer.

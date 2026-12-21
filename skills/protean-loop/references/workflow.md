@@ -33,7 +33,7 @@
 | `evolve` | `protean-evolve` returns one bounded analysis, proposal, or assessment. Require evidence for any claimed improvement. Never apply the proposal or invoke Skill management. |
 | `human` | Wait for the current user's decision on the identified artifact. Never delegate or automate it. |
 
-Use named specialists only when installed locally and authorized. For unbound capabilities, disclose an equivalent approved basic method or return blocked. Do not assume a future specialist exists. If a particular Skill or independent reviewer is mandatory, a self-check cannot replace it.
+Resolve authorized named specialists from the trusted collection and execute their actual definitions. Only for an unbound capability may an equivalent approved method substitute; disclose it. A missing mandatory Skill or independent reviewer blocks the route.
 
 For other actions, require an explicit mapping to a permitted procedure, exact command and working directory, allowed tool and inputs, or a user-named local Skill. Check actual effects including hooks, network access, writes, and resource use. Do not launch an interpreter from workflow text. Do not permit recursive delegation or use this route for Skill management. A required action with no approved binding blocks the affected flow.
 
@@ -62,6 +62,8 @@ Use one Git writer. A worker returns the pending boundary to its parent without 
 Serialize index and target ref changes. Preserve unrelated selections. A hook failure, timeout, drift, or unexpected commit requires reconciliation before any transition or retry. A generic repair edge cannot authorize Git recovery, history edits, branch operations, hook bypass, or publication. See [Git conventions](../../_shared/references/git.md) for handoffs.
 
 ## Quality gates
+
+- Check every path to a core delivery claim, including repair exits. Require applicable tests, independent Review and Check, then integrated Verify. A scoped stage can return pending gates to their confirmed parent owner. Without coverage, request a revised route or an explicit scoped waiver before writing. Graph validity alone proves neither authority nor coverage.
 
 - Pass the agreed outcome, version, exclusions, evidence, independence requirements, and remaining limits. Keep implementation quality, intent, and proof separate even when they share observations. Independent checks may run concurrently only under the owner's approved dispatch policy on a common snapshot. Never create nested workers or claim self-review as independent.
 - A finished report is not a passed gate. Follow success only for the specified stage outcome and failure only for an observed failure on an approved branch. Stop on `unverified`, `blocked`, `waiting`, or `cancelled`; missing proof is not a failure edge. Keep human decisions with the user.
