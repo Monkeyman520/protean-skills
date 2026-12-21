@@ -1,4 +1,4 @@
-"""Exercise the validator on temporary repositories, optionally comparing Node output."""
+"""Exercise temporary repositories and packages, optionally comparing Node output."""
 
 import json
 import subprocess
@@ -12,7 +12,9 @@ from validate import validate
 
 
 def check(case, root):
-    skills = root / "skills"
+    packages = case.get("packages", False)
+    skills = root / ("packages" if packages else "skills")
+    skills.mkdir()
     for name, content in case["files"].items():
         path = skills / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -22,26 +24,34 @@ def check(case, root):
         (skills / "protean-alpha/SKILL.md").write_bytes(bytes([255]))
     if case.get("link"):
         try:
-            (skills / "linked").symlink_to(root, target_is_directory=True)
+            (skills / case["link"]).symlink_to(root, target_is_directory=True)
         except OSError as exc:
             print("skipped directory link:", exc)
             return False
-    report = validate(root)
+    args = ["--packages", skills] if packages else [root]
+    if packages:
+        report = run([sys.executable, "-B", HERE.parent / "validate.py", *args])
+    else:
+        report = validate(root)
     codes = {item["code"] for item in report["findings"]}
     assert codes == set(case["codes"]), (case["name"], report)
     assert report["valid"] == (
         not codes or codes <= {"unused-file", "length", "empty-directory"}
     ), case["name"]
+    if "details" in case:
+        assert sorted(f["detail"] for f in report["findings"]) == sorted(case["details"]), case["name"]
     if "--parity" in sys.argv:
-        proc = subprocess.run(
-            ["node", HERE.parent / "validate.mjs", root],
-            capture_output=True,
-            check=False,
-            timeout=15,
-        )
-        assert proc.returncode == (0 if report["valid"] else 1)
-        assert json.loads(proc.stdout) == report, (case["name"], proc.stdout, report)
+        other = run(["node", HERE.parent / "validate.mjs", *args])
+        assert other == report, (case["name"], other, report)
     return True
+
+
+def run(command):
+    proc = subprocess.run(command, capture_output=True, check=False, timeout=15)
+    assert proc.stdout, (command, proc.stderr)
+    report = json.loads(proc.stdout)
+    assert proc.returncode == (0 if report["valid"] else 1), command
+    return report
 
 
 if __name__ == "__main__":
@@ -49,4 +59,4 @@ if __name__ == "__main__":
     for case in json.loads((HERE / "cases.json").read_text(encoding="utf-8")):
         with TemporaryDirectory() as folder:
             count += check(case, Path(folder).resolve())
-    print(count, "repository checks passed")
+    print(count, "fixture checks passed")
