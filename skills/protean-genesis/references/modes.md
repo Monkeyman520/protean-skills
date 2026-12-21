@@ -12,7 +12,7 @@ Read natural language, not just labels. Explicit limits and checkpoints always w
 | L3 `autonomous` | Choose and explain reasonable in-scope defaults for unsettled implementation choices. Progress without routine questions. Pause for unclear intent, a required gate, new authority or an unsafe action. |
 
 A missing plan is not a missing user decision. Build it from project facts. Never ask twice for a decision already made on the same scope and version.
-No level grants new permissions. On a material change to an approved plan, explain the impact and wait for renewed approval.
+No level grants permission or waives gates. Even in autonomous mode, leave planning with the agreed route, owners, independence, evidence, open gates and remaining limits intact. Recheck authority before execution. On a material change to an approved plan, explain the impact and wait for renewed approval.
 
 ## Delivery mode: how to advance
 

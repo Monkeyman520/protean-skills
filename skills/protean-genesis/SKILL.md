@@ -18,7 +18,7 @@ Accept existing work, exclusions, an endpoint, decision level, delivery mode and
 
 ## Scope
 
-Run only on explicit request or as a named step in an authorized flow. A clear request to execute this predefined flow covers only necessary named children under this repository's `skills/`.
+Run only on explicit request or as a named step in an authorized flow. Predefined execution covers only necessary named children from verified collection sources.
 Advice and planning stop before execution. For ambiguous or custom routes, show steps and effects and wait for approval.
 Never infer Git writes, publication, irreversible operations, new environments, or Skill management. Preserve user work and all explicit gates.
 
@@ -28,7 +28,9 @@ Choose [decision level and delivery mode](references/modes.md) independently. De
 
 Use permitted facts about behavior, contracts, local edits and available checks. Define observable success, exclusions, protected properties, paths, effects, checkpoints and budget. Ask only about material gaps the project cannot settle. Recommend a default without inventing a product decision. Keep progress in context unless saving is authorized.
 
-Follow [routing](references/routing.md) by missing result, not a fixed pipeline. Give each child the bounded goal, current version, permissions, exclusions, required checks and remaining limits. Reconcile its actual result before continuing.
+Apply [orchestration integrity](../_shared/references/orchestration.md) and [routing](references/routing.md). Before core edits, including uncertain impact, secure the route, separate implementer and independent gate owners. Only an explicit user waiver removes its specified obligation. Block if required capabilities are missing.
+
+Carry the goal, snapshot, permissions, exclusions, route, gate owners, independence, evidence and remaining limits across planning, model changes and handoffs. Revalidate before resuming. Load and follow each selected definition or verify real native or delegated execution; never simulate a child.
 
 - Unsettled requirements: use `protean-refine` only for consequential gaps.
 - Breakthrough design: ask `protean-wish` for a proposal before choosing the method. Do not preload past recommendations when independent reasoning matters.
@@ -41,8 +43,10 @@ Share [execution limits](../_shared/references/execution.md) across children and
 
 # Verification
 
-For delivery reuse current equivalent proof, not summaries. Use `protean-test` for missing coverage and checks, `protean-review` for engineering risks and `protean-check` for intent and exclusions. Diagnose failures before any justified, authorized repair. Refresh affected evidence after each change. Use `protean-verify` on the integrated version and required evidence before claiming completion. Return gaps rather than repeating a failed route.
+For delivery, require applicable `protean-test` evidence, `protean-review` for engineering risk and `protean-check` for intent and exclusions. For core changes assign the latter two to distinct fresh read-only workers on the same snapshot. Reuse equivalent current proof, not summaries. Diagnose before authorized repair and refresh affected checks.
+
+Use `protean-verify` on the integrated version before claiming completion. For core delivery the verdict owner must not have written the change; use a separate independent verifier for high risk. Return gaps rather than repeating a failed route.
 
 ## Outputs
 
-In simple Chinese state once what works, why and how it was checked. Distinguish delivered changes from plans, attempts and unverified claims. Identify material files, risks, stop reason and any next action or decision.
+In simple Chinese state once what works and why. Include a compact receipt linking steps, methods, actors and results to versioned evidence. Distinguish reuse, skips, waivers, attempts and unverified claims from delivered changes. Identify material files, risks, stop reason and any next decision.

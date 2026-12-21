@@ -28,7 +28,7 @@ tasks:
 
 ## Outstanding work
 
-Record actual held resources, remaining gates, failed checks, and the next safe action. Preserve stage visit counts, repair counters, live handles, and last known effects across interruption. Do not store credentials or transcripts.
+Keep the route, gate owners and independence, scoped waivers, evidence pointers by snapshot and attempt, remaining checks, failures and next safe action with the run. Preserve held resources, stage visits, repair counters, live handles and last known effects across interruption. Do not store credentials or transcripts.
 
 ## Scheduler projection
 

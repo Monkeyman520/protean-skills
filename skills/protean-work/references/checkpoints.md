@@ -1,6 +1,6 @@
 # Checkpoints
 
-Use required human decisions and verification gates from the approved task, schedule, or loop. Distinguish a gate before a side effect from one after a result. If placement is unclear, ask before the earlier action.
+Combine the approved task, schedule or loop with applicable delivery gates. A missing checklist item is not a waiver. Before any core edit confirm the writer, independent risk and intent checks, verification owner and permission to obtain the required evidence. Distinguish gates before an effect from checks after a result. If unclear, ask before the earlier action.
 
 ## Human approval
 
