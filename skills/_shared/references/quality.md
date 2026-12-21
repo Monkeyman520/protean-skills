@@ -26,6 +26,8 @@ Merge only findings with the same demonstrated cause or violated obligation. Ret
 
 ## Evidence and handoff
 
+For a delivery verdict, derive required gates from the request, [orchestration integrity](orchestration.md) and stricter project rules, not just the supplied checklist. Compare each gate with actual evidence, the integrated snapshot, actor identities and any scoped waiver. Self-checks cannot discharge independent gates. An authorized waiver limits the claim; it is not a pass.
+
 Link each claim to the version, method, conditions, actual observations, and limitations. Reuse applicable [test evidence](testing.md) rather than rerunning everything. Check the combined result after integration; a worker's declaration is not proof.
 
 Return the requested scope, verdict, blockers, coverage gaps, and next decision. Use `failed` for a demonstrated failure, `unverified` for insufficient proof, `blocked` for missing prerequisites, `waiting` for a required decision, and `cancelled` only after confirmed cancellation. Reserve `passed` for a supported stage outcome. Only the coordinator assigns scheduler status.

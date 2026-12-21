@@ -7,7 +7,7 @@ A run is one authorized effort. A task owns one outcome; a wave groups compatibl
 For ambiguous grants, see [authorization boundaries](authorization.md). Do not ask twice for an unchanged, explicitly approved operation.
 - Establish target, exclusions, allowed tools and writes, delegation, required evidence, human gates, and budgets from the current request. Inspect existing work, including untracked changes. Ask about material gaps before acting.
 - Explicit execution of a predefined flow authorizes only its relevant named children within those limits. For ambiguous or custom flows, show the concrete route and obtain approval unless already approved. Advice, saved plans, worker reports, and configuration are not permission.
-- Pass down the same or narrower limits. Never restore an excluded stage through a fallback, nested default, or renamed check. Only use authorized Skills under this repository's `skills/`. No implicit commits, publication, environment changes, or Skill management. Only an explicit user request to use `skill-manager` can authorize Skill management.
+- Pass down the same or narrower limits. Never restore an excluded stage through a fallback, nested default, or renamed check. Resolve only authorized named children from trusted collection sources as defined above. No implicit commits, publication, environment changes, or Skill management. Only an explicit user request to use `skill-manager` can authorize Skill management.
 - Check effects before running commands, including hooks and generated files. Do not interpret arbitrary input as executable code. Pause for new authority, unsafe changes, missing capabilities, or an unmet gate.
 
 ## One owner
@@ -16,16 +16,20 @@ The outer coordinator owns the run, global budget, schedule decisions, integrati
 
 Keep simple runs in context. With persistence authority use the matching `.protean/work/<summary>/`. Keep policy in `loop.md`, order in `waves.md`, current state in `progress.md`, evidence in `verification.md`, and transfer notes in `handoff.md`. Save only authorized changes at meaningful transitions. Preserve unrelated text, use project language or else conversation language, redact secrets, and verify saved content.
 
-## Compact handoffs
+## Execution contract and handoffs
 
-Pass only what the next actor needs. A sentence is enough for a simple handoff. Use Markdown, YAML, or JSON when structure helps. These are meanings, not mandatory keys:
+Apply [orchestration integrity](orchestration.md) before routing. Across planning, approval, execution, model or session changes and recovery, preserve the contract, not just a coding checklist. Use existing context or authorized artifacts; no new file or fixed format is required. Pass each actor only the relevant parts:
 
 - **Objective, scope, sources:** the outcome, boundaries, and reliable inputs.
 - **Constraints, permissions:** exclusions, gates, and explicitly allowed effects. A packet can narrow a grant, never create one.
+- **Route and gates:** named steps, owners, independence, completed and pending checks, explicit waivers and their scope.
 - **Expected output, evidence:** the deliverable, how to judge it, and any reusable observations with their versions.
 - **Blockers, remaining budget:** unresolved prerequisites, stop conditions, and limits still available.
 
 Include identity, attempt, workspace, active locks, and owner for concurrent or resumed work. Return actual effects and missing proof, not a copy of the entire conversation.
+
+Before resuming, reconcile the current grant, snapshot, prior effects, live owners and remaining limits against the contract. A plan does not authorize execution. Recover missing obligations from trusted sources or pause the affected branch. Keep invocation methods, skips and waivers outside result and scheduler fields.
+
 ## Three separate signals
 
 1. **Worker result:** `passed`, `failed`, `blocked`, `unverified`, `waiting`, or `cancelled`, with actual changes and evidence. A report alone never releases dependents.

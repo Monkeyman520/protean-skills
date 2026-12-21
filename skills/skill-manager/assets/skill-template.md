@@ -6,6 +6,7 @@ Keep the three main headings and four validation subheadings. They guide the wor
 
 - `atomic`: one independently verifiable result. Do not invoke other Skills.
 - `orchestrator`: name eligible children, their inputs, results, required order, failure handling and finite retry limits. Explicit execution of a predefined flow covers only its relevant named steps. Show custom or ambiguous routes and wait for approval.
+- For orchestration or possible core edits, apply [orchestration integrity](../../_shared/references/orchestration.md). Put the applicable gate and stop rule in the entry itself. An atomic writer needs an authorized assignment or explicit waiver for core edits; return missing coordination rather than invoking a parent.
 - For parallel work, check dependencies and conflicting writes. Prefer authorized subagents, then equivalent independent workers. Disclose sequential fallback; stop if required parallelism is unavailable.
 
 ```markdown
@@ -28,12 +29,12 @@ metadata:
 
 ## Scope
 
-Run only on explicit user request or as a named step in an authorized parent flow. Use only Skills under this repository's `skills/`. Advice is not execution. Ask before expanding scope. Never infer commit permission. Skill management requires a separate explicit user request to use `skill-manager`.
+Run only on explicit user request or as a named step in an authorized parent flow. Use only authorized named children from verified collection sources within the grant. Advice is not execution. Ask before expanding scope. Never infer commit permission. Skill management requires a separate explicit user request to use `skill-manager`.
 {{Applicable type rules, allowed effects, exclusions, approval gates, and relevant properties the change must preserve.}}
 
 ## Workflow
 
-{{Keep methods open. Specify limits, mandatory steps, stops and when each optional reference is needed.}}
+{{Keep methods open. Specify limits, mandatory steps, stops and when references apply. For flows, name trusted children, how to invoke them, gate owners, independence and handoff obligations.}}
 
 # Verification
 
@@ -41,7 +42,7 @@ Run only on explicit user request or as a named step in an authorized parent flo
 
 ## Outputs
 
-{{Deliverable, destination if authorized, evidence, and any remaining gap.}}
+{{Deliverable, destination if authorized, evidence, and any remaining gap. For flows, include a compact receipt tied to actual execution or valid reuse; distinguish skips and explicit waivers from passes.}}
 Lead in simple Chinese with the result, decisive evidence and gaps. Avoid repetition.
 ```
 
