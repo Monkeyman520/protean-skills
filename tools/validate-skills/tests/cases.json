@@ -1,5 +1,16 @@
 [
   {
+    "name": "comments cannot supply the only child",
+    "packages": true,
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n<!-- `protean-beta` -->\n[Guide](references/shared/orchestration.md)\n## Outputs",
+      "protean-alpha/references/shared/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once"
+    },
+    "codes": [
+      "no-children"
+    ]
+  },
+  {
     "name": "atomic",
     "files": {
       "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
@@ -10,9 +21,10 @@
   {
     "name": "orchestrator",
     "files": {
-      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-beta`.\n## Outputs",
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-beta`.\n## Outputs\n[Route](../_shared/references/orchestration.md)",
       "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
-      "protean-beta/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs"
+      "protean-beta/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "_shared/references/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once"
     },
     "codes": []
   },
@@ -111,8 +123,9 @@
   {
     "name": "unknown child",
     "files": {
-      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-missing`.\n## Outputs",
-      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-missing`.\n## Outputs\n[Route](../_shared/references/orchestration.md)",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
+      "_shared/references/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once"
     },
     "codes": [
       "missing-child"
@@ -132,8 +145,9 @@
   {
     "name": "missing children",
     "files": {
-      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
-      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs\n[Route](../_shared/references/orchestration.md)",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
+      "_shared/references/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once"
     },
     "codes": [
       "no-children"
@@ -142,9 +156,10 @@
   {
     "name": "cycle",
     "files": {
-      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-beta`.\n## Outputs",
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-beta`.\n## Outputs\n[Route](../_shared/references/orchestration.md)",
       "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
-      "protean-beta/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-alpha`.\n## Outputs"
+      "protean-beta/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-alpha`.\n## Outputs\n[Route](../_shared/references/orchestration.md)",
+      "_shared/references/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once"
     },
     "codes": [
       "cycle"
@@ -153,8 +168,9 @@
   {
     "name": "self cycle",
     "files": {
-      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-alpha`.\n## Outputs",
-      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-alpha`.\n## Outputs\n[Route](../_shared/references/orchestration.md)",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
+      "_shared/references/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once"
     },
     "codes": [
       "cycle"
@@ -262,10 +278,15 @@
   {
     "name": "loop mapping",
     "files": {
-      "protean-loop/SKILL.md": "---\nname: protean-loop\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-beta`. [Actions](references/workflow.md)\n## Outputs",
       "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
-      "protean-beta/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
-      "protean-loop/references/workflow.md": "| `alpha` | `protean-beta` |"
+      "_shared/references/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once",
+      "protean-loop/SKILL.md": "---\nname: protean-loop\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n`protean-implement`, `protean-test`, `protean-review`, `protean-check`, `protean-verify`\n[Route](../_shared/references/orchestration.md)\n## Outputs\n[Actions](references/workflow.md)",
+      "protean-loop/references/workflow.md": "| `repair` | `protean-implement` |\n| `other` | `protean-test` |\n| `review` | `protean-review` |\n| `check` | `protean-check` |\n| `verify` | `protean-verify` |\n| `human` | - |",
+      "protean-implement/SKILL.md": "---\nname: protean-implement\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "protean-test/SKILL.md": "---\nname: protean-test\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "protean-review/SKILL.md": "---\nname: protean-review\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "protean-check/SKILL.md": "---\nname: protean-check\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "protean-verify/SKILL.md": "---\nname: protean-verify\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs"
     },
     "codes": [
       "action-mismatch"
@@ -274,10 +295,18 @@
   {
     "name": "good loop mapping",
     "files": {
-      "protean-loop/SKILL.md": "---\nname: protean-loop\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-beta`. [Actions](references/workflow.md)\n## Outputs",
       "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
-      "protean-beta/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
-      "protean-loop/references/workflow.md": "| `beta` | `protean-beta` |"
+      "_shared/references/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once",
+      "protean-loop/SKILL.md": "---\nname: protean-loop\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n`protean-implement`, `protean-test`, `protean-review`, `protean-check`, `protean-verify`\n[Route](../_shared/references/orchestration.md)\n## Outputs\n[Actions](references/workflow.md)",
+      "protean-loop/references/workflow.md": "| `repair` | `protean-implement` |\n| `test` | `protean-test` |\n| `review` | `protean-review` |\n| `check` | `protean-check` |\n| `verify` | `protean-verify` |\n| `human` | - |",
+      "protean-implement/SKILL.md": "---\nname: protean-implement\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "protean-test/SKILL.md": "---\nname: protean-test\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "protean-review/SKILL.md": "---\nname: protean-review\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "protean-check/SKILL.md": "---\nname: protean-check\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "protean-verify/SKILL.md": "---\nname: protean-verify\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "protean-genesis/SKILL.md": "---\nname: protean-genesis\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n`protean-work`, `protean-test`, `protean-review`, `protean-check`, `protean-verify`, `protean-extra`\n[Route](../_shared/references/orchestration.md)\n## Outputs",
+      "protean-work/SKILL.md": "---\nname: protean-work\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n`protean-implement`, `protean-loop`, `protean-test`, `protean-review`, `protean-check`, `protean-verify`\n[Route](../_shared/references/orchestration.md)\n## Outputs",
+      "protean-extra/SKILL.md": "---\nname: protean-extra\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs"
     },
     "codes": []
   },
@@ -299,7 +328,7 @@
     "codes": [
       "unsafe-path"
     ],
-    "link": true
+    "link": "linked"
   },
   {
     "name": "quoted metadata",
@@ -365,5 +394,442 @@
       "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
     },
     "codes": []
+  },
+  {
+    "name": "shared headings, arbitrary labels and anchor",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-beta`.\n## Outputs\n[Read](../_shared/references/orchestration.md#x) [More](../_shared/references/execution.md)",
+      "protean-beta/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
+      "_shared/references/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once",
+      "_shared/references/execution.md": "## Execution contract and handoffs"
+    },
+    "codes": []
+  },
+  {
+    "name": "no inline contract reference",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-beta`.\n## Outputs\n../_shared/references/orchestration.md",
+      "protean-beta/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "missing-orchestration-link"
+    ]
+  },
+  {
+    "name": "orchestration reference must resolve",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-beta`.\n## Outputs\n[Route](../_shared/references/orchestration.md)",
+      "protean-beta/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": [
+      "broken-link"
+    ]
+  },
+  {
+    "name": "not a body link",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: \"[Route](../_shared/references/orchestration.md)\"\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-beta`.\n## Outputs\n`[Route](../_shared/references/orchestration.md)`\n~~~\n[Route](../_shared/references/orchestration.md)\n~~~\n<!-- [Route](../_shared/references/orchestration.md) -->\n![Route](../_shared/references/orchestration.md)\n\\[Route](../_shared/references/orchestration.md)\n](../_shared/references/orchestration.md)",
+      "protean-beta/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs\n[Route](../_shared/references/orchestration.md)",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
+      "_shared/references/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once"
+    },
+    "codes": [
+      "missing-orchestration-link"
+    ]
+  },
+  {
+    "name": "exact execution heading",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs\n[Details](../_shared/references/execution.md)",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
+      "_shared/references/execution.md": "### Execution contract and handoffs"
+    },
+    "codes": [
+      "missing-section"
+    ],
+    "details": [
+      "Execution contract and handoffs"
+    ]
+  },
+  {
+    "name": "fenced orchestration headings do not count",
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-beta`.\n## Outputs\n[Route](../_shared/references/orchestration.md)",
+      "protean-beta/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
+      "_shared/references/orchestration.md": "```\n## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once\n```"
+    },
+    "codes": [
+      "missing-section"
+    ],
+    "details": [
+      "Classify before editing",
+      "Assign gates once",
+      "Invoke real Skills",
+      "Preserve the route",
+      "Report evidence once"
+    ]
+  },
+  {
+    "name": "genesis cannot become atomic",
+    "files": {
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
+      "protean-genesis/SKILL.md": "---\nname: protean-genesis\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs"
+    },
+    "codes": [
+      "invalid-type"
+    ]
+  },
+  {
+    "name": "work cannot become atomic",
+    "files": {
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
+      "protean-work/SKILL.md": "---\nname: protean-work\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs"
+    },
+    "codes": [
+      "invalid-type"
+    ]
+  },
+  {
+    "name": "loop cannot become atomic",
+    "files": {
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
+      "protean-loop/SKILL.md": "---\nname: protean-loop\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs"
+    },
+    "codes": [
+      "invalid-type"
+    ]
+  },
+  {
+    "name": "loop mapping alone cannot waive a required child",
+    "files": {
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n",
+      "_shared/references/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once",
+      "protean-loop/SKILL.md": "---\nname: protean-loop\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n`protean-test`, `protean-review`, `protean-check`, `protean-verify`\n[Route](../_shared/references/orchestration.md)\n## Outputs\n[Actions](references/workflow.md)",
+      "protean-loop/references/workflow.md": "| `test` | `protean-test` |\n| `review` | `protean-review` |\n| `check` | `protean-check` |\n| `verify` | `protean-verify` |\n| `human` | - |",
+      "protean-implement/SKILL.md": "---\nname: protean-implement\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "protean-test/SKILL.md": "---\nname: protean-test\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "protean-review/SKILL.md": "---\nname: protean-review\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "protean-check/SKILL.md": "---\nname: protean-check\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "protean-verify/SKILL.md": "---\nname: protean-verify\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs"
+    },
+    "codes": [
+      "missing-core-child"
+    ],
+    "details": [
+      "protean-implement"
+    ]
+  },
+  {
+    "name": "single orchestrator without sibling packages",
+    "packages": true,
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n`protean-beta`\n[Guide](references/shared/orchestration.md)\n## Outputs",
+      "protean-alpha/references/shared/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once"
+    },
+    "codes": []
+  },
+  {
+    "name": "flat manager and work, copied contract",
+    "packages": true,
+    "files": {
+      "_protean__skills__skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n[Notes](references/about.md)\n",
+      "_protean__skills__skill-manager/references/about.md": "See `skill-manager`.\nTODO",
+      "_protean__skills__protean-work/SKILL.md": "---\nname: protean-work\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n`protean-implement`, `protean-loop`, `protean-test`, `protean-review`, `protean-check`, `protean-verify`\n[Guide](references/shared/orchestration.md)\n## Outputs",
+      "_protean__skills__protean-work/references/shared/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once\n[More](execution.md)",
+      "_protean__skills__protean-work/references/shared/execution.md": "## Execution contract and handoffs"
+    },
+    "codes": []
+  },
+  {
+    "name": "work required body declarations",
+    "packages": true,
+    "files": {
+      "protean-work/SKILL.md": "---\nname: protean-work\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n`protean-extra`\n[Guide](references/shared/orchestration.md)\n## Outputs",
+      "protean-work/references/shared/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once"
+    },
+    "codes": [
+      "missing-core-child"
+    ],
+    "details": [
+      "protean-implement",
+      "protean-loop",
+      "protean-test",
+      "protean-review",
+      "protean-check",
+      "protean-verify"
+    ]
+  },
+  {
+    "name": "genesis required body declarations",
+    "packages": true,
+    "files": {
+      "protean-genesis/SKILL.md": "---\nname: protean-genesis\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n`protean-extra`\n[Guide](references/shared/orchestration.md)\n## Outputs",
+      "protean-genesis/references/shared/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once"
+    },
+    "codes": [
+      "missing-core-child"
+    ],
+    "details": [
+      "protean-work",
+      "protean-test",
+      "protean-review",
+      "protean-check",
+      "protean-verify"
+    ]
+  },
+  {
+    "name": "loop required body declarations",
+    "packages": true,
+    "files": {
+      "protean-loop/SKILL.md": "---\nname: protean-loop\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n`protean-extra`\n[Guide](references/shared/orchestration.md)\n## Outputs\n[Actions](references/workflow.md)",
+      "protean-loop/references/shared/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once",
+      "protean-loop/references/workflow.md": "| `extra` | `protean-extra` |\n| `human` | - |"
+    },
+    "codes": [
+      "missing-core-child"
+    ],
+    "details": [
+      "protean-implement",
+      "protean-test",
+      "protean-review",
+      "protean-check",
+      "protean-verify"
+    ]
+  },
+  {
+    "name": "empty packages",
+    "packages": true,
+    "files": {},
+    "codes": [
+      "missing-packages"
+    ]
+  },
+  {
+    "name": "shared tree is not a package",
+    "packages": true,
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "_shared/references/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once"
+    },
+    "codes": [
+      "unexpected-shared"
+    ]
+  },
+  {
+    "name": "missing package entry",
+    "packages": true,
+    "files": {
+      "protean-alpha/SKILL.md": null
+    },
+    "codes": [
+      "missing-skill"
+    ]
+  },
+  {
+    "name": "invalid flat name",
+    "packages": true,
+    "files": {
+      "_protean__skills__other/SKILL.md": "---\nname: other\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs"
+    },
+    "codes": [
+      "invalid-name"
+    ]
+  },
+  {
+    "name": "flat name mismatch",
+    "packages": true,
+    "files": {
+      "_protean__skills__protean-alpha/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs"
+    },
+    "codes": [
+      "name-mismatch"
+    ]
+  },
+  {
+    "name": "duplicate logical packages",
+    "packages": true,
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "_protean__skills__protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs"
+    },
+    "codes": [
+      "name-collision"
+    ]
+  },
+  {
+    "name": "copied reference missing",
+    "packages": true,
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n`protean-beta`\n[Guide](references/shared/orchestration.md)\n## Outputs"
+    },
+    "codes": [
+      "broken-link"
+    ]
+  },
+  {
+    "name": "copied contract heading missing",
+    "packages": true,
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n`protean-beta`\n[Guide](references/shared/orchestration.md)\n## Outputs",
+      "protean-alpha/references/shared/orchestration.md": "## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once"
+    },
+    "codes": [
+      "missing-section"
+    ],
+    "details": [
+      "Classify before editing"
+    ]
+  },
+  {
+    "name": "manager escape to existing sibling",
+    "packages": true,
+    "files": {
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n[Other](../protean-alpha/SKILL.md)",
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs"
+    },
+    "codes": [
+      "outside-package"
+    ]
+  },
+  {
+    "name": "nested escape in copied contract",
+    "packages": true,
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n`protean-beta`\n[Guide](references/shared/orchestration.md)\n## Outputs",
+      "protean-alpha/references/shared/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once\n[External](../../../protean-beta/SKILL.md)",
+      "protean-beta/SKILL.md": "---\nname: protean-beta\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs"
+    },
+    "codes": [
+      "outside-package"
+    ]
+  },
+  {
+    "name": "cannot leave and reenter a package",
+    "packages": true,
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs\n[Back](../protean-alpha/SKILL.md)"
+    },
+    "codes": [
+      "outside-package"
+    ]
+  },
+  {
+    "name": "package source-relative link",
+    "packages": true,
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nUse `protean-beta`.\n## Outputs\n[Route](../_shared/references/orchestration.md)"
+    },
+    "codes": [
+      "outside-package",
+      "missing-orchestration-link"
+    ]
+  },
+  {
+    "name": "package junction",
+    "packages": true,
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs"
+    },
+    "codes": [
+      "unsafe-path"
+    ],
+    "link": "protean-alpha/linked"
+  },
+  {
+    "name": "nested entrypoint",
+    "packages": true,
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs",
+      "protean-alpha/references/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: atomic\n---\n# Test\n## Inputs\n## Scope\n## Workflow\nTest.\n## Outputs"
+    },
+    "codes": [
+      "unexpected-entrypoint"
+    ]
+  },
+  {
+    "name": "flat loop mapping and internal parent traversal",
+    "packages": true,
+    "files": {
+      "_protean__skills__protean-loop/SKILL.md": "---\nname: protean-loop\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n`protean-implement`, `protean-test`, `protean-review`, `protean-check`, `protean-verify`\n[Route](references/shared/orchestration.md)\n## Outputs\n[Actions](references/workflow.md)",
+      "_protean__skills__protean-loop/references/workflow.md": "| `repair` | `protean-implement` |\n| `test` | `protean-test` |\n| `review` | `protean-review` |\n| `check` | `protean-check` |\n| `verify` | `protean-verify` |\n| `human` | - |",
+      "_protean__skills__protean-loop/references/shared/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once\n[Actions](../workflow.md#table)"
+    },
+    "codes": []
+  },
+  {
+    "name": "flat cycle",
+    "packages": true,
+    "files": {
+      "_protean__skills__protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n`protean-alpha`\n[Guide](references/shared/orchestration.md)\n## Outputs",
+      "_protean__skills__protean-alpha/references/shared/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once"
+    },
+    "codes": [
+      "cycle"
+    ],
+    "details": [
+      "protean-alpha"
+    ]
+  },
+  {
+    "name": "only copied reference has a broken link",
+    "packages": true,
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n`protean-beta`\n[Guide](references/shared/orchestration.md)\n## Outputs",
+      "protean-alpha/references/shared/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once\n[Details](execution.md)"
+    },
+    "codes": [
+      "broken-link"
+    ],
+    "details": [
+      "execution.md"
+    ]
+  },
+  {
+    "name": "copied execution heading missing",
+    "packages": true,
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n`protean-beta`\n[Guide](references/shared/orchestration.md)\n## Outputs",
+      "protean-alpha/references/shared/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once\n[Details](execution.md)",
+      "protean-alpha/references/shared/execution.md": "# Execution contract and handoffs"
+    },
+    "codes": [
+      "missing-section"
+    ],
+    "details": [
+      "Execution contract and handoffs"
+    ]
+  },
+  {
+    "name": "inline code is not a link",
+    "packages": true,
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n`protean-beta`\n``[Guide](references/shared/orchestration.md)``\n## Outputs",
+      "protean-alpha/references/shared/orchestration.md": "## Classify before editing\n## Assign gates once\n## Invoke real Skills\n## Preserve the route\n## Report evidence once"
+    },
+    "codes": [
+      "missing-orchestration-link"
+    ]
+  },
+  {
+    "name": "package manager alone",
+    "packages": true,
+    "files": {
+      "skill-manager/SKILL.md": "---\nname: skill-manager\ndescription: Explicit requests only\n---\n# Skill Manager\n"
+    },
+    "codes": []
+  },
+  {
+    "name": "a code example cannot mask a missing reference",
+    "packages": true,
+    "files": {
+      "protean-alpha/SKILL.md": "---\nname: protean-alpha\ndescription: Short description\nmetadata:\n  type: orchestrator\n---\n# Test\n## Inputs\n## Scope\n## Workflow\n`protean-beta`\n`](https://` [Guide](references/shared/orchestration.md)\n## Outputs"
+    },
+    "codes": [
+      "broken-link"
+    ]
   }
 ]

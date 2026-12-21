@@ -10,6 +10,47 @@ from pathlib import Path
 MANAGER = "skill-manager"
 CHILD = re.compile(r"\x60(protean-[a-z0-9-]+)\x60")
 SECTIONS = ("Inputs", "Scope", "Workflow", "Outputs")
+GATES = ("test", "review", "check", "verify")
+CORE = {
+    "protean-genesis": ("work", *GATES),
+    "protean-work": ("implement", "loop", *GATES),
+    "protean-loop": ("implement", *GATES),
+}
+CONTRACTS = {
+    "execution.md": ("Execution contract and handoffs",),
+    "orchestration.md": (
+        "Classify before editing",
+        "Assign gates once",
+        "Invoke real Skills",
+        "Preserve the route",
+        "Report evidence once",
+    ),
+}
+PREFIX = "_protean__skills__"
+
+
+def structure(lines):
+    """Exclude HTML comments and fenced examples from contract declarations."""
+    text = re.sub(r"<!--.*?(?:-->|\Z)", " ", "\n".join(lines), flags=re.S)
+    fence = ""
+    for line in text.split("\n"):
+        marker = re.match(r"^ {0,3}(\x60{3,}|~{3,})", line)
+        if fence:
+            if marker and marker[1].startswith(fence) and not line[marker.end():].strip():
+                fence = ""
+        elif marker:
+            fence = marker[1]
+        elif not line.startswith(("    ", "\t")):
+            yield line
+
+
+def has_link(lines, expected):
+    for line in lines:
+        prose = re.sub(r"\x60+[^\x60]*\x60+", " ", line)
+        for link in re.findall(r"(?<![!\\])\[[^\[\]]+\]\(([^)]+)\)", prose):
+            if link.partition("#")[0] == expected:
+                return True
+    return False
 
 
 def header(lines, report):
@@ -53,7 +94,7 @@ def header(lines, report):
     return fields
 
 
-def cycles(graph, add):
+def cycles(graph, locations, add):
     # Iterative DFS: report a back edge without following missing dependencies.
     visited, active = set(), set()
     for start in sorted(graph):
@@ -63,7 +104,7 @@ def cycles(graph, add):
             if leaving:
                 active.remove(k)
             elif k in active:
-                add(k + "/SKILL.md", "cycle", k)
+                add(locations[k] + "/SKILL.md", "cycle", k)
             elif k not in visited:
                 visited.add(k)
                 active.add(k)
@@ -71,8 +112,13 @@ def cycles(graph, add):
                 stack.extend((dep, False) for dep in sorted(graph.get(k, ())))
 
 
-def validate(root):
-    base = Path(os.path.abspath(root)) / "skills"
+def validate(root, packages=False):
+    base = Path(os.path.abspath(root))
+    if not packages:
+        base /= "skills"
+    shared = "references/shared/" if packages else "_shared/references/"
+    contracts = {shared + file: sections for file, sections in CONTRACTS.items()}
+    orchestration = ("" if packages else "../") + shared + "orchestration.md"
     findings = []
     summary = {
         "skills": 0,
@@ -94,10 +140,13 @@ def validate(root):
 
     files, folders, docs, referenced = set(), set(), {}, set()
 
+    def logical_name(folder):
+        return folder.removeprefix(PREFIX) if packages else folder
+
     def walk(folder):
         rel = folder.relative_to(base).as_posix()
         try:
-            entries = sorted(folder.iterdir())
+            entries = sorted(folder.iterdir(), key=lambda entry: entry.name)
         except OSError:
             add(rel, "unreadable")
             return
@@ -113,10 +162,15 @@ def validate(root):
                 if entry.is_symlink() or entry.is_junction():
                     add(key, "unsafe-path")
                 elif entry.is_dir():
+                    if packages and key == "_shared":
+                        add(key, "unexpected-shared")
+                        continue
                     if folder == base and entry.name != "_shared":
                         folders.add(entry.name)
                     walk(entry)
                 elif entry.is_file():
+                    if packages and entry.name == "SKILL.md" and key.count("/") != 1:
+                        add(key, "unexpected-entrypoint")
                     files.add(key)
                     if key.endswith(".md"):
                         docs[key] = entry.read_text(encoding="utf-8").splitlines()
@@ -130,14 +184,17 @@ def validate(root):
     if any(p.is_symlink() or p.is_junction() for p in [*reversed(base.parents), base]):
         add(".", "unsafe-path")
     elif not base.is_dir():
-        add(".", "missing-skills")
+        add(".", "missing-packages" if packages else "missing-skills")
     else:
         walk(base)
-        if MANAGER not in folders:
+        if packages and not folders:
+            add(".", "missing-packages")
+        if not packages and MANAGER not in folders:
             add(MANAGER, "missing-manager")
-    graph, names = {}, set()
-    for name in sorted(folders):
-        path = name + "/SKILL.md"
+    graph, locations, names = {}, {}, set()
+    for folder in sorted(folders):
+        name = logical_name(folder)
+        path = folder + "/SKILL.md"
         manager = name == MANAGER
         if not manager and (
             len(name) > 64
@@ -172,26 +229,46 @@ def validate(root):
         if kind not in ("atomic", "orchestrator"):
             add(path, "invalid-type")
             continue
+        if name in CORE and kind != "orchestrator":
+            add(path, "invalid-type", "expected orchestrator")
         summary["atomic" if kind == "atomic" else "orchestrators"] += 1
         if len(lines) > (60 if kind == "atomic" else 100):
             add(path, "length", level="warning")
         for section in SECTIONS:
             if "## " + section not in lines:
                 add(path, "missing-section", section)
-        body = "\n".join(lines[lines.index("---", 1) + 1 :])
-        children = set(CHILD.findall(body))
+        body = lines[lines.index("---", 1) + 1 :]
+        children = set(CHILD.findall("\n".join(body)))
+        locations[name] = folder
         graph[name] = children
         if kind == "atomic" and children:
             add(path, "atomic-child")
-        if kind == "orchestrator" and not children:
-            add(path, "no-children")
+        if kind == "orchestrator":
+            visible = list(structure(body))
+            if not has_link(visible, orchestration):
+                add(path, "missing-orchestration-link", orchestration)
+            declared_children = set(CHILD.findall("\n".join(visible)))
+            if not declared_children:
+                add(path, "no-children")
+            for child in CORE.get(name, ()):
+                if "protean-" + child not in declared_children:
+                    add(path, "missing-core-child", "protean-" + child)
         for dep in children:
-            if dep + "/SKILL.md" not in files:
+            if not packages and dep + "/SKILL.md" not in files:
                 add(path, "missing-child", dep)
-    cycles(graph, add)
+    cycles(graph, locations, add)
     for path, lines in docs.items():
+        folder, _, local = path.partition("/")
+        source = local if packages else path
+        scope = folder + "/" if packages else ""
+        manager = logical_name(folder) == MANAGER
+        if source in contracts:
+            headings = set(structure(lines))
+            for section in contracts[source]:
+                if "## " + section not in headings:
+                    add(path, "missing-section", section)
         for line in lines:
-            if not path.startswith(MANAGER + "/") and "/assets/" not in path:
+            if not manager and "/assets/" not in path:
                 if re.search(r"\{\{[^}]+\}\}|\b(?:TODO|FIXME|TBD)\b", line):
                     add(path, "placeholder")
                 if re.search(
@@ -200,12 +277,16 @@ def validate(root):
                     re.IGNORECASE,
                 ):
                     add(path, "manager-call")
-            for link in re.findall(r"\]\(([^)]+)\)", line):
-                link = link.split("#")[0]
+            # A partial example earlier on the line must not swallow the next link.
+            for tail in line.split("](")[1:]:
+                destination, close, _ = tail.partition(")")
+                if not close:
+                    continue
+                link = destination.partition("#")[0]
                 if not link or re.match(r"^(?:https?://|mailto:)", link):
                     continue
                 target = posixpath.normpath(
-                    posixpath.join(posixpath.dirname(path), link)
+                    posixpath.join(posixpath.dirname(source), link)
                 )
                 if (
                     "\\" in link
@@ -213,16 +294,16 @@ def validate(root):
                     or target.startswith(("/", "../"))
                     or target == ".."
                 ):
-                    add(path, "outside-skills", link)
-                elif target not in files:
+                    add(path, "outside-package" if packages else "outside-skills", link)
+                elif scope + target not in files:
                     add(path, "broken-link", link)
                 else:
-                    referenced.add(target)
+                    referenced.add(scope + target)
     for path in files - referenced:
         if "/" in path and not path.endswith("/SKILL.md"):
             add(path, "unused-file", level="warning")
     if "protean-loop" in graph:
-        path = "protean-loop/references/workflow.md"
+        path = locations["protean-loop"] + "/references/workflow.md"
         mapped = set()
         actions = set()
         for line in docs.get(path, []):
@@ -258,10 +339,12 @@ def validate(root):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 2:
-        sys.exit("usage: validate.py [repository]")
-    result = validate(
-        sys.argv[1] if len(sys.argv) == 2 else Path(__file__).absolute().parents[2]
-    )
+    args = sys.argv[1:]
+    if len(args) == 2 and args[0] == "--packages" and args[1]:
+        result = validate(args[1], packages=True)
+    elif not args or (len(args) == 1 and not args[0].startswith("--")):
+        result = validate(args[0] if args else Path(__file__).absolute().parents[2])
+    else:
+        sys.exit("usage: validate.py [repository | --packages DIR]")
     print(json.dumps(result))
     sys.exit(0 if result["valid"] else 1)
