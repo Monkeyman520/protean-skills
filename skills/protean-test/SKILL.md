@@ -17,7 +17,7 @@ Use the target, version, acceptance sources, available capabilities and requeste
 
 ## Scope
 
-Run only on explicit user request or as a named step in an authorized flow. A predefined execution request covers only necessary named children under this repository's `skills/`. Show custom or ambiguous routes and wait for approval unless already approved. Advice and configuration do not authorize action.
+Run only on explicit user request or as a named step in an authorized flow. Apply [orchestration integrity](../_shared/references/orchestration.md) to necessary named children only. Follow actual definitions or verify authorized native or delegated execution. Show custom or ambiguous routes and wait for approval unless already approved. Advice and configuration do not authorize action.
 
 "Test this" means assess coverage and run relevant existing checks, not write tests or start development. Never infer repairs, installations, record updates, commits, publication or Skill management. Never edit production code.
 
@@ -41,6 +41,6 @@ Match required claims to current evidence. Zero matches or missing proof cannot 
 
 ## Outputs
 
-Return one redacted result in simple Chinese to the caller. Reuse sufficient child evidence directly. Distinguish planned, authored, executed and unverified work with relevant version, counts, gaps, exclusions and next decision.
+Return one redacted receipt in simple Chinese. Link each selected step and method to current attempts or equivalent reused evidence. Distinguish planned, authored, executed and unverified work with relevant version, counts, gaps, exclusions and next decision. No test result alone certifies delivery.
 
 Only an authorized owner may save intent in `test-plan.md` or observations in `verification.md` for the matching work item. Preserve unrelated text, use project or conversation language and read back saves.

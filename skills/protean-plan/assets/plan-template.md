@@ -22,6 +22,8 @@ Describe credible failures, compatibility requirements, migration stages, checkp
 
 Map each material acceptance criterion to a step and proposed check. State what cannot yet be verified and which decisions block planning. Do not report a proposed test as passed.
 
+For a plan that may lead to execution, preserve the route, scope, exclusions, approval boundaries, required gates and independence, reusable evidence by version, remaining limits and stop conditions. Identify proposed owners separately from confirmed assignments. A plan grants no permission.
+
 ## Revision notes
 
 For a material change, record the previous approach, new evidence, changed choice, and downstream work to recheck.

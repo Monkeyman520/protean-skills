@@ -17,7 +17,7 @@ Use one bounded development goal, ordered examples or acceptance rules, allowed 
 
 ## Scope
 
-Run only on explicit user request or as a named step in an authorized flow. A predefined TDD request delegates only necessary named children under this repository's `skills/`. Show custom or ambiguous routes and wait for approval unless already approved.
+Run only on explicit user request or as a named step in an authorized flow. Apply [orchestration integrity](../_shared/references/orchestration.md) to necessary named children only. Show custom or ambiguous routes and wait for approval unless already approved.
 
 Testing, advice, plans and configuration do not authorize development. Require permission for each test edit, execution and product change. No implicit installs, commits, publication, Skill management or shared record edits.
 
@@ -25,7 +25,7 @@ Testing, advice, plans and configuration do not authorize development. Require p
 
 Use the lightest sufficient effort (`auto`: `quick`, `focused` or `deep`) within the remaining budget. Never drop required checks.
 
-Work sequentially on one observable example at a time. No workers, nested coordinators or up-front test batches. Preserve existing work. Pass each child the relevant target, expectation, paths, exclusions, proof requirements and remaining budget.
+Work sequentially on one observable example. No worker launches, nested coordinators or up-front batches. For a core change confirm this cycle is a bounded writer assignment with independent delivery gates owned outside the cycle, or obtain an explicit scoped waiver. Otherwise pause before edits. Preserve existing work. Follow each actual child definition within the relevant target, expectation, paths, exclusions, proof requirements and shared budget.
 
 ### RED — demonstrate the gap
 
@@ -51,4 +51,4 @@ Charge children and retries to one budget (default 50 stage visits). Default to 
 
 ## Outputs
 
-Return evidence once to the owner in simple Chinese. Distinguish an existing pass from a demonstrated RED-to-GREEN cycle. Give the behavior, changed paths, versions, observed results, cleanup and rechecks if any, omissions and risks. Do not claim completion without required proof.
+Return one receipt to the owner in simple Chinese. Distinguish an existing pass from a demonstrated RED-to-GREEN cycle. Link steps and methods to behavior, paths, versions, observed results, cleanup, rechecks, omissions and risks. GREEN does not close outstanding review, intent or delivery gates.

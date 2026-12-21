@@ -17,7 +17,7 @@ Identify the decision, expected vs. actual behavior, impact, exclusions and evid
 
 ## Scope
 
-Run only on explicit request or as a named step in an authorized parent flow. Predefined execution covers only necessary named children under this repository's `skills/`. Advice, prior grants and saved policies confer no authority. Confirm custom or ambiguous routes first.
+Run only on explicit request or as a named step in an authorized parent flow. Apply [orchestration integrity](../_shared/references/orchestration.md) to necessary named children only. Advice, prior grants and saved policies confer no authority. Confirm custom or ambiguous routes first.
 
 Default to inline analysis. Never implement proposals, edit policy, code or configuration, install, commit, publish or manage Skills. Skill changes require a separate explicit user request to use `skill-manager`. No workers, live trials, target workflow execution, recursion, parent calls or further cycles. Check [authorization](references/authorization.md) before delegation or for unclear grants.
 
@@ -25,7 +25,7 @@ Default to inline analysis. Never implement proposals, edit policy, code or conf
 
 Use supplied or explicitly authorized history only. Distinguish independent incidents from retries. Use sufficient evidence directly. For evaluation without outcome data, state what was implemented, why impact is unverified and the smallest missing observation. Stop without trials or templates.
 
-For remaining needs, take only authorized steps in order, serially, once each. Share remaining limits without widening permissions. Consult [effort guidance](../_shared/references/wish-driven.md) only for unclear budgets.
+For remaining needs, follow actual authorized child definitions serially, once each. Bind each method and result to observed evidence in a brief receipt; distinguish reuse and proposals from execution. Share remaining limits without widening permissions. Consult [effort guidance](../_shared/references/wish-driven.md) only for unclear budgets.
 
 - `protean-reflect`: bounded question and evidence for redacted, read-only findings and limitations.
 - `protean-learn`: scoped findings for candidates, evidence and conflicts. Only the authorized owner may request explicitly granted capture of confirmed project lessons at the specified destination, never the proposal itself.

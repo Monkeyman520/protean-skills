@@ -21,6 +21,7 @@ Run only on explicit user request or as a named step in an authorized flow. Do n
 Use `auto` by default: choose `audit` for advice, inspection, or proposals, and `apply` only for an explicit request to make changes within a known write boundary. Resolve material ambiguity before editing. A request to simplify a pasted snippet does not grant repository access.
 
 Do not fix bugs, change public contracts, redesign ownership, introduce dependencies, migrate data, or weaken tests to make a change look safe. Report these needs separately. No implicit execution or shared record writes.
+Before applying a change, follow [orchestration integrity](../_shared/references/orchestration.md). Preserving behavior does not make a critical path non-core. For core or uncertain edits require an authorized coordinated assignment or explicit scoped user waiver; otherwise stop before edits. Return outstanding gates to the owner.
 
 ## Workflow
 

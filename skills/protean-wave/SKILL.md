@@ -19,11 +19,11 @@ A named wave, explicit tasks, or a coordinator-approved set of starts. Accept cu
 
 Run only on explicit request or as an authorized parent step. Advice is not execution. A clear request to run this flow covers relevant named steps only. For custom or unclear dispatch, show the route and wait for approval.
 
-Use only `protean-schedule` for eligibility and `protean-implement` for ordinary task work under this repository's `skills/`. A parent retains ownership of any custom task policy. Never grant new authority, manage Skills, commit, publish, or start a later wave.
+Apply [orchestration integrity](../_shared/references/orchestration.md). Use only `protean-schedule` for eligibility and `protean-implement` for ordinary task work. A parent retains any custom task policy. Never grant new authority, manage Skills, commit, publish, or start a later wave.
 
 ## Workflow
 
-Before dispatch or recovery apply [dispatch rules](references/dispatch.md). Establish one coordinator, original barrier membership, version, progress, approvals, handles and actual workspace including untracked files. For ordering or freshness calculations give `protean-schedule` the tasks and current status mapping. Reconcile its `next` with the requested group. A preview grants no starts. Disclose manual checks if unavailable; block if safety is unclear.
+Before dispatch or recovery apply [dispatch rules](references/dispatch.md). Establish one coordinator, original barrier membership, version, progress, approvals, handles and actual workspace including untracked files. Before core writes confirm the separate writer and who owns independent delivery gates. For ordering or freshness calculations give `protean-schedule` the tasks and current status mapping. Reconcile its actual `next` with the requested group. A preview grants no starts. Disclose manual alternatives only for optional methods; block on missing required capabilities.
 
 Check prerequisites, write scopes, contracts, generated files, services, test data, locks and capacity. Resolve unclear ownership first. Default to `shared` with disjoint writes. Use approved `isolated`, requested `serial` or choose safely for `auto`. Isolation does not resolve runtime conflicts or authorize Git worktrees or branch integration.
 
@@ -40,4 +40,4 @@ Reconcile each [task result](assets/task-result.md) in memory against actual cha
 
 ## Outputs
 
-In simple Chinese report actual dispatch mode, task outcomes, outstanding handles, integrated changes, checks, omissions and blockers once. Distinguish pending integration from completion and sequential fallback from concurrency. Return control per [execution conventions](../_shared/references/execution.md).
+In simple Chinese give one receipt linking dispatch modes, tasks, worker identities and actual definition execution to versioned results, checks, omissions and blockers. Distinguish outstanding handles, pending integration and serial fallback from completion or concurrency. Return open delivery gates per [execution conventions](../_shared/references/execution.md).
