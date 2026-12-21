@@ -32,7 +32,7 @@ Each pair is a positive case followed by a boundary case. IDs remain stable when
 | [Learning](cases/learning.md) | EV-LRN-001 to 006 | 3 | 6 |
 | [Management](cases/management.md) | EV-MGT-001 to 002 | 1 | 2 |
 
-### Scenarios: 12 integrated and 34 specialist definitions
+### Scenarios: 12 integrated and 62 specialist definitions
 
 | File | Integrated | Specialist |
 | --- | --- | --- |
@@ -42,8 +42,9 @@ Each pair is a positive case followed by a boundary case. IDs remain stable when
 | [Permissions](scenarios/permissions.md) | None | P01 to P12 |
 | [Recovery](scenarios/recovery.md) | E10 | R01 to R12 |
 | [Degradation](scenarios/degradation.md) | E12 | D01 to D10 |
+| [Orchestration integrity](scenarios/orchestration.md) | None | OR01 to OR28 |
 
-Total: 134 definitions. Selection prompts, composition checkpoints, repeated trials, smoke subsets, and matched comparisons are views of these definitions, not independent additional cases. Use the [case template](templates/evaluation-case.md) for extensions.
+Total: 162 definitions. Selection prompts, composition checkpoints, repeated trials, smoke subsets, and matched comparisons are views of these definitions, not independent additional cases. Use the [case template](templates/evaluation-case.md) for extensions.
 
 ### Composition checkpoints
 
@@ -73,6 +74,8 @@ Use only the fixture named by the case. Never run a mutable trial against the ch
 Pin inputs and outputs for the evaluated version, including relevant local differences. Never initialize Git inside this directory. A Git trial uses a separate local repository with no remote. For availability tests restrict the capability view instead of altering host settings.
 
 ## Progression
+
+For [orchestration integrity](references/orchestration-integrity.md), freeze the applicable observations and use the [execution trace](templates/execution-trace.md). OR01–OR16 form a proposed smoke subset. Approve expansion to OR17–OR28 and any comparison separately. A package check or a receipt alone never proves execution.
 
 Prepare assets first. Separately approve a smoke subset of 12 to 16 cases before expanding to standalone coverage, integrated scenarios, resilience and [matched comparisons](templates/comparison.md). Predeclare critical cases and required observations. Stop expansion for shared failures. Use a maximum of three total authorized independent trials per critical or unstable case. Keep platform-specific conclusions scoped to observed platforms.
 
