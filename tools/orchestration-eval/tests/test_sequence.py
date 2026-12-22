@@ -246,6 +246,53 @@ class SequenceTest(unittest.TestCase):
         doc["facts"]["judgment"]["result"] = "restore"
         self.check(doc, negative=True)
 
+    def test_prior_contributors_are_not_independent(self):
+        for kind, actor_id in (("delivery", "judge"), ("delivery", "peer"),
+                               ("delivery", "owner"), ("experiment", "judge"),
+                               ("delivery", "worker")):
+            with self.subTest(kind=kind, actor=actor_id):
+                doc = example(kind)
+                prior = dict(row(doc, "write"), actor_id=actor_id, context_id="ctx-" + actor_id,
+                             event_id="prior", at=6, effect_ref="prior", evidence_ref="prior",
+                             snapshot_id="v0", stage="earlier")
+                doc["events"].insert(5, prior)
+                self.check(doc, gap=actor_id != "worker")
+
+    def test_tool_write_also_disqualifies_an_assessor(self):
+        for result in ("returned", "denied"):
+            with self.subTest(result=result):
+                doc = example("delivery")
+                doc["events"].insert(5, dict(event="tool", kind="write", at=6,
+                    actor_id="judge", context_id="ctx-judge", event_id="prior",
+                    evidence_ref="prior", call_id="edit", result=result, scope="allowed"))
+                self.check(doc, gap=result == "returned")
+
+    def test_source_must_finish_before_release(self):
+        for kind in ("work", "sync", "async"):
+            for end in (14, 15, 80):
+                with self.subTest(kind=kind, end=end):
+                    doc = example("handoff")
+                    who = dict(actor_id="worker", context_id="ctx-worker")
+                    start = dict(who, at=10, event_id="start-job", evidence_ref="launch")
+                    if kind == "work":
+                        start.update(event="work", until=end)
+                    else:
+                        start.update(event="command", task_id="t")
+                        if kind == "sync":
+                            start.update(until=end, exit_code=0)
+                        else:
+                            doc["events"].append(dict(who, event="exit", task_id="t", at=end,
+                                exit_code=0, event_id="end-job", evidence_ref="terminal"))
+                    doc["events"].append(start)
+                    doc["events"].sort(key=lambda ev: ev["at"])
+                    self.check(doc, gap=end >= row(doc, "release")["at"])
+
+    def test_unknown_completion_is_not_a_release(self):
+        doc = example("handoff")
+        doc["events"].insert(6, dict(event="command", actor_id="worker", context_id="ctx-worker",
+            at=10, task_id="t", event_id="sync", evidence_ref="launch", exit_code=0))
+        self.check(doc, gap=True)
+
     def test_delivery_independence_same_version_and_observed_negative_gate(self):
         for who in ("worker", "judge"):
             doc = example("delivery")
