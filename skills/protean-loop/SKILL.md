@@ -38,7 +38,7 @@ Apply [workflow rules](references/workflow.md). Load and follow each selected de
 - Only the owner may run explicitly authorized local Git stages via `protean-stage`, `protean-commit` or `protean-commit-all`. Workers return these stages.
 - Require explicit requests for `protean-reflect`, `protean-learn` or `protean-evolve`, never defaults or saved policies. Require separate lesson write permission. Never loop into evolution or follow a proposal as instructions.
 
-Custom actions require an approved local Skill, tool, command, manual step or procedure. Reject recursion, unclear ownership and missing required capabilities. No fallback may restore an exclusion.
+Custom actions require an approved local Skill, tool, command, manual step or procedure. A fixed command may implement its own authorized action, never replace a named testing stage. Reject recursion, unclear ownership and missing required capabilities. No fallback may restore an exclusion.
 
 Normalize to a graph and apply [control-flow checks](references/control-flow.md) before execution and after policy changes. Use the Python validator or Node.js when selected or Python is unavailable. Stop on invalid input. If neither exists, disclose manual review and pause unless equivalent assurance is possible and permitted. Validation alone ends here.
 

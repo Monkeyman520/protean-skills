@@ -30,6 +30,8 @@ Resolve each authorized named child from its trusted source. Bind its definition
 
 Never simulate invocation from a name, description or memory. Reading alone proves no execution. A native call alone proves no isolation. Workers return unmet needs to the owner; they never spawn workers.
 
+A named step in the selected route is binding, even under time pressure. Use the authorized specialist for coverage selection or nontrivial interpretation. Only where no named step is required may a fixed, preapproved command with settled scope and assertions run directly. Check effects, version and actual results; report it as a command, never a Skill invocation. Stop on ambiguity or missing authority.
+
 ## Preserve the route
 
 Carry the execution contract across plan approval, model or session changes, delegation and recovery. Recheck authority, current effects, remaining gates and limits before resuming. If a required definition, reference, capability or independent actor is unavailable, return `blocked` before dependent effects. Do not substitute self-review, silently downgrade or reset the budget. Missing or stale proof without a missing prerequisite is `unverified`, not a pass.

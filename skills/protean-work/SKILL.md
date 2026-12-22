@@ -51,7 +51,7 @@ Keep progress in context. Only the coordinator updates shared records. When auth
 
 Inspect changes and proof, not claims. Give both independent reviewers the original scope, baseline or exact diff, integrated result and test evidence via accessible read-only bindings. Refresh affected proof after edits. Release dependents only after required gates and scope checks pass. Run requested final checks on the integrated version.
 
-For core delivery, require applicable `protean-test` evidence, then `protean-review` for risks and `protean-check` for intent by two distinct fresh read-only workers. Use `protean-verify` as a non-writing owner or assign a separate verifier for high risk. Reuse equivalent current evidence once; return parent-owned obligations without claiming whole delivery.
+For core delivery use `protean-test` for applicable testing, then `protean-review` for risk and `protean-check` for intent by distinct fresh read-only workers. A separate fixed command cannot replace a named stage. Use `protean-verify` as a non-writing owner or assign a separate verifier for high risk. Reuse equivalent current evidence once; return parent-owned obligations without claiming whole delivery.
 
 For approval or verification gates follow [checkpoint rules](references/checkpoints.md). Reconcile writers and proof before learning or serial Git operations. Hold unsafe boundaries. Reuse Loop stages; never duplicate effects. Only the coordinator saves explicitly authorized lessons. If explicitly included in a group, save before checks and recheck scope. Later saves never trigger commits.
 

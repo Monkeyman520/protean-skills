@@ -27,7 +27,7 @@ Use the lightest sufficient effort (`auto`: `quick`, `focused` or `deep`) within
 
 - **Plan** with `protean-test-plan` for coverage questions or unclear selection. Map risks to assertions and gaps. Reuse an adequate selection without drafting a plan. For an audit, stop before writing or running.
 - **Write** with `protean-test-write` only for requested gaps. Pass expectations and allowed paths. Collect assets, assertions and permitted self-check evidence. Without edit authority, report gaps or return requested drafts inline. Writing alone never permits a run.
-- **Run** with `protean-test-run` for authorized execution. Pass the version and selection; obtain actual attempts, results and omissions. Reuse equivalent current evidence unless a fresh run is required. After changes recheck affected claims and all mandatory checks.
+- **Run** with `protean-test-run` for authorized execution, including fixed commands inside this named stage. Bind version and selection to actual attempts, outcomes and omissions. Reuse equivalent evidence unless freshness requires execution. Recheck affected and mandatory claims after changes.
 
 Pass each child the task identity, same or narrower permissions, exclusions and remaining budget. No fallback, hook or self-check may restore a forbidden action. Use [routing](references/routing.md) for complex selections. Block a step missing a required child or prerequisite. Return failures without repair; continue independent checks only under the approved stop policy.
 
