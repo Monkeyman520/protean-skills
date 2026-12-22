@@ -34,10 +34,12 @@ For changes, consider affected consumers, state transitions and regressions. Con
 
 # Verification
 
-Check relevant boundaries, counterexamples and protected behavior. Would a plausible fault be caught? Distinguish required from optional checks and proposed coverage from actual runs on this version. Stop when the requested decision is supported. Never weaken acceptance to fit available tools.
+Check boundaries, counterexamples and protected behavior against plausible faults. For a material threshold with known discrete precision, cover the threshold and its nearest valid neighbors on both sides. Never guess the unit. Combine cases only if each fault stays detectable.
+
+Distinguish required from optional checks and proposed coverage from actual runs on this version. Stop when the requested decision is supported. Never weaken acceptance to fit available tools.
 
 ## Outputs
 
-In simple Chinese give the risk, coverage, missing checks and open decisions once. State relevant prerequisites, safe data, isolation, entry and exit conditions and exclusions together. Use stable IDs where helpful. Default to inline; use the [template](assets/test-plan-template.md) only for a reusable plan or matrix.
+Reply once in simple Chinese, inline by default. For simple plans give scenarios, inputs and expected observations directly. Load the [template](assets/test-plan-template.md) only for a reusable plan or matrix. Show risks, coverage, gaps and open decisions once. Group relevant prerequisites, safe data, isolation, entry and exit conditions and exclusions. Use stable IDs where helpful.
 
 Workers return drafts. Only an explicitly authorized owner may save the matching `.protean/work/<summary>/test-plan.md`. Preserve unrelated text, use project or conversation language and read back edits. See [testing conventions](../_shared/references/testing.md) for unclear selection or evidence rules.

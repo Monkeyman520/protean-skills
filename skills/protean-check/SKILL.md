@@ -32,7 +32,9 @@ Reuse current evidence within budget. Stop at the requested boundary; do not inv
 
 # Verification
 
-Classify each criterion once: `satisfied` with proof, `partial` for a demonstrated subset, `missing` for confirmed absence, `deviation` for contrary behavior, `unverified` for inadequate proof, `conflict` for incompatible sources or `not_applicable` with justification. Link duplicate evidence without merging distinct obligations.
+Classify each criterion once. Use `satisfied` only when evidence supports the full required scope. Use `partial` for a proven subset with a confirmed shortfall, `unverified` when proof is insufficient. State what a sample proves without extending it to unseen cases.
+
+Use `missing` for confirmed absence, `deviation` for contrary behavior, `conflict` for incompatible sources or `not_applicable` with justification. Link duplicate evidence without merging distinct obligations.
 
 Pass only when every applicable mandatory criterion is satisfied with no proven scope violation or unresolved required decision. Local success cannot prove an integrated result. This judgment is not user acceptance.
 
