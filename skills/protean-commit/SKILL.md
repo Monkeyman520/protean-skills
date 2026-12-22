@@ -7,7 +7,7 @@ metadata:
 
 # Goal
 
-Assess the reviewed index, draft its message or create exactly one authorized local commit from it.
+Give the owner a local commit that contains exactly the reviewed index, or a clear reason none was created. Exactness beats speed.
 
 ## Inputs
 

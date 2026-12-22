@@ -7,7 +7,7 @@ metadata:
 
 # Goal
 
-Find out whether a change meaningfully improves the target under fair conditions. Keep only a verified winner when retention is authorized.
+Tell the owner whether a candidate measurably beats the baseline under fair conditions, keeping a verified winner only when retention is authorized. Protected behavior beats gains.
 
 ## Inputs
 
@@ -18,8 +18,8 @@ Distinguish a one-off trial from sustained optimization and permission to keep c
 
 ## Scope
 
-Run only on explicit request or as a named step in an authorized flow. Advice stops at a proposed experiment.
-Apply [orchestration integrity](../_shared/references/orchestration.md) to necessary named children only. Confirm ambiguous or custom routes first. Verify actual child execution; before core trials secure a separate writer, independent checks and a non-writing verdict owner, separate for high risk.
+Run only on explicit user request or as a named step in an authorized parent flow. Advice stops at a proposed experiment.
+Apply [orchestration integrity](../_shared/references/orchestration.md) to necessary named children only. Confirm ambiguous or custom routes first. Verify actual child execution; before core trials secure a separate writer, independent checks and a non-writing verdict owner. For high risk, that verdict owner must be a separate independent actor.
 Trial permission alone never authorizes permanent edits. Require isolation for trial-only writes; if unavailable, pause. Do not infer Git writes, publication, shared load, or Skill management.
 
 ## Workflow
@@ -35,7 +35,7 @@ For each candidate:
 3. Use `protean-test` for missing correctness checks before comparable measurements. Record failures and ambiguous trials too. Compare with the current best and original. Reject constraint violations or gains within noise.
 4. Before promotion use `protean-review` for material risks and `protean-check` for intent. For core edits require distinct fresh read-only actors on the same version. Reuse proven gates from Work, not writer summaries. Keep the better eligible reference. Check drift before undoing only owned rejected edits. Stop on uncertain recovery.
 
-Default to one trial round. For sustained work stop at target, 10 rounds or 3 consecutive rounds without meaningful improvement, whichever comes first. Continue only with a new supported hypothesis and room for comparison, final checks and cleanup. Share parent limits or default to 50 visits including children. Stricter limits win; never reset counters.
+Default to one trial round. For sustained work stop at target, 10 rounds or 3 consecutive rounds without meaningful improvement, whichever comes first. Continue only with a new supported hypothesis and room for comparison, final checks and cleanup. Share parent limits or default to 50 stage visits including children. Stricter limits win; never reset counters.
 
 Stop on unreliable measurement, blocked gates or exhaustion. On failure, timeout or cancellation halt new starts, reconcile active work and safely clean up within authority. Apply [execution limits](../_shared/references/execution.md) to failures and retries. A comparable negative result is not a command failure.
 

@@ -7,7 +7,7 @@ metadata:
 
 # Goal
 
-Resolve only uncertainty that could change the requested outcome. Stop when no blocking ambiguity remains.
+Let the user and implementers act without guessing: resolve only uncertainty that could change the outcome, and stop once no blocking ambiguity remains.
 
 ## Inputs
 

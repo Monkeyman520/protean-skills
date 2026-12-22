@@ -18,7 +18,7 @@ Separate the desired outcome from suggested methods, hard constraints and accept
 
 ## Scope
 
-Run only on explicit request or as a named step in an authorized flow. Infer the endpoint from meaning, not keywords.
+Run only on explicit user request or as a named step in an authorized parent flow. Infer the endpoint from meaning, not keywords.
 Default to a proposal. An ambitious number is not permission to edit code or run a benchmark.
 Apply [orchestration integrity](../_shared/references/orchestration.md) within the requested endpoint. Use only the named child, following its actual definition or verifying authorized native or delegated execution. Confirm ambiguous or custom execution routes first.
 Never infer history access, Git writes, publication, or Skill management. Respect [authorization boundaries](../_shared/references/authorization.md).
@@ -29,7 +29,7 @@ Match the endpoint to intent: feasibility needs a limit and decisive check, desi
 
 Start from [first principles](references/first-principles.md). Establish what must remain true, the comparison and the relevant boundary. Use permitted current code, data shapes, tests, active contracts and observations. Resolve facts locally; ask only about consequential ambiguity.
 
-Do not seek prior rationale, Git history, decision records or lessons yet. Bracket visible recommendations, never binding instructions or current obligations. Derive the minimum necessary work. Consider eliminating work or replacing the design rather than merely tuning it. Capture the independent shortlist, predictions and disproof tests in context without forcing a quota.
+Do not seek prior rationale, Git history, decision records or lessons yet. Set aside any prior recommendations you happen to see until your independent shortlist exists. Binding instructions and current obligations still apply. Derive the minimum necessary work. Consider eliminating work or replacing the design rather than merely tuning it. Capture the independent shortlist, predictions and disproof tests in context without forcing a quota.
 
 Only then check relevant precedent and counterexamples where authorized. Identify still-valid premises and explain changed rankings. Disclose unavailable history. Compare with doing nothing. Reject hidden costs and broken constraints. Stop here for advice.
 

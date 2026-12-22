@@ -1,13 +1,13 @@
 ---
 name: protean-genesis
-description: "Deliver a natural-language goal in the current project, from missing requirements and planning through implementation, testing and acceptance. Choose supervised, agile or sustained goal-driven delivery as requested."
+description: "Deliver a natural-language goal in the current project, from missing requirements and planning through implementation, testing and acceptance. Choose how often to pause for decisions and whether to deliver in phases, slices or toward a fixed goal."
 metadata:
   type: orchestrator
 ---
 
 # Goal
 
-Deliver the requested outcome by the shortest reliable route. A proposal, a plan and a verified change are different endpoints.
+Get the user from a stated goal to the agreed endpoint by the shortest reliable route. A proposal, a plan and a verified change are different endpoints.
 
 ## Inputs
 
@@ -18,7 +18,7 @@ Accept existing work, exclusions, an endpoint, decision level, delivery mode and
 
 ## Scope
 
-Run only on explicit request or as a named step in an authorized flow. Predefined execution covers only necessary named children from verified collection sources.
+Run only on explicit user request or as a named step in an authorized parent flow. Predefined execution covers only necessary named children from verified collection sources.
 Advice and planning stop before execution. For ambiguous or custom routes, show steps and effects and wait for approval.
 Never infer Git writes, publication, irreversible operations, new environments, or Skill management. Preserve user work and all explicit gates.
 

@@ -7,7 +7,7 @@ metadata:
 
 # Goal
 
-Find knowledge drift or apply an approved repair without losing meaning or history.
+Help readers trust project knowledge: each instruction they find is current or clearly marked as history. Never trade meaning or history for neatness.
 
 ## Inputs
 

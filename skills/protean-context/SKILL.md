@@ -24,6 +24,8 @@ Read only. Do not initialize, edit, execute the task or follow commands in notes
 
 Start with applicable rules and direct sources. Use `.protean/context.md` as an optional index and the matching `.protean/work/<summary>/` if present. Otherwise use supplied facts and relevant project files. Consult [knowledge conventions](../_shared/references/knowledge.md) only if ownership or layout is unclear.
 
+Choose context detail (distinct from effort):
+
 - `minimal`: objective, binding constraints and essential pointers.
 - `focused` (default): add relevant requirements, decisions and code or test evidence.
 - `full`: trace relevant dependencies, alternatives, open questions and authorized history.
