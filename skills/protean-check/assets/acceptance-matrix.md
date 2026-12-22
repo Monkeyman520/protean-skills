@@ -14,4 +14,4 @@ Record the source version, target including local edits, comparison point, and s
 | --- | --- | --- | --- |
 | New sorting preference | No clear relationship to export | Not in approved scope; origin unclear | Establish whether it belongs to this change |
 
-Summarize applicable requirements, satisfied and unmet outcomes, evidence gaps, and conflicts. Count each criterion once. List extra changes separately. Do not treat a successful sample as coverage of every format or environment.
+Summarize applicable requirements, satisfied and unmet outcomes, evidence gaps, and conflicts. Count each criterion once and do not restate the rows in prose. List extra changes separately. Do not treat a successful sample as coverage of every format or environment.
