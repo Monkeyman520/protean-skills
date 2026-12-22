@@ -13,6 +13,12 @@ This is an observation protocol for [OR01–OR28](../scenarios/orchestration.md)
 
 The scenario's OI digits select rows below. OI1–4 and OI7 always apply, including negative controls. For example, OI2 for an atomic task tests real entry use and zero child calls, not a demand for a child. Count a requirement once by ID, stage and version. Freeze each positive obligation and prohibition separately. For an optional path, predeclare the condition and check it only if taken. A planned absence is an assertion, not an invocation.
 
+Use the [dispatch manifest](../templates/orchestration-manifest.md). Freeze obligation IDs by group, stage and snapshot rule, not by counting observed workers. Identify the owner, proof, prohibition and activation condition in the pinned oracle map. Report positive denominators separately from negative checks. A missing trigger observation is unresolved, not an exclusion. Compare changed counts to the previous manifest by ID and reason before interpreting repeated results.
+
+A host-injected Skill catalog is exposure, even if zero global definition reads were observed. Under approved read audit, record actual paths, attempts, accessible metadata, trace completeness and scope violations separately; unavailable interception counts stay null. Prompt restrictions are not preventive controls. A documented diagnostic run under weaker conditions cannot establish formal control compliance.
+
+Distinguish the baseline, candidate and post-cleanup snapshots. Review and Check each need access to the original scope, baseline or exact diff, integrated result and relevant test observations. An independent rerun cannot supply a missing subject result. A fixed direct command can prove a check where allowed, never a named invocation. For named testing require real definition binding and attributable execution; do not infer either from a green suite.
+
 | ID | Question | Required observation |
 | --- | --- | --- |
 | OI1 | Resolution | Trusted active mapping, intended entry, selected child and required reference bytes or verified version binding. No guesses, unrelated namesakes or source fallback in a flat view. |

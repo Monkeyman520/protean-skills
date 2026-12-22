@@ -8,6 +8,11 @@ case_id: null
 attempt: null
 side: null
 case_revision: null
+manifest_sha256: null
+obligation_map_sha256: null
+ledger_ref: null
+exposure_ref: null
+control_gaps: []
 skill_revision: null
 fixture_manifest: null
 packet_sha256: null
@@ -33,6 +38,12 @@ events:
     effect_ref: null
     evidence_ref: null
     result: null
+    task_id: null
+    exit_code: null
+    exit_event_id: null
+    load_event_id: null
+    response_id: null
+    bucket: null
     remaining_limits: null
 obligations:
   - obligation_id: null
@@ -44,6 +55,11 @@ obligations:
     receipt_ref: null
     decision_ref: null
     status: null
+    group: null
+    kind: null
+    condition_ref: null
+    activation_evidence: []
+    comparison_ref: null
     gap: null
 coverage_gaps: []
 residual_effects: []
