@@ -132,6 +132,19 @@ class GeminiTest(unittest.TestCase):
         self.assertEqual((metrics["turns"], metrics["output_tokens"], metrics["delivered_chars"],
                           metrics["tool_calls"], metrics["active_seconds"]), (1, 5, 7, 1, 7))
 
+    def test_duration_gap_keeps_unambiguous_process_evidence(self):
+        rows = stream(dict(event="wait", reason="user", until=7000),
+                      event("launch", at=2000, task_id="x", process_exit_code=1, shell_exit_code=0))
+        wire, trace = self.convert(rows, status=1)
+        self.assertEqual(len(wire), len(rows))
+        self.assertEqual((wire[3]["exit_code"], wire[3]["shell_exit_code"]), (1, 0))
+        self.assertIsNone(trace["metrics"]["active_seconds"])
+        self.assertEqual(trace["coverage_gaps"], [{"code": "unknown_command_duration"}])
+        self.reject(encode(stream(*rows[2:3], rows[3], event("launch", at=3000, task_id="y"))))
+
+    def test_wall_clock_does_not_hide_out_of_bounds_intervals(self):
+        self.reject(encode(stream(event("work", until=9001), clock="wall_seconds")))
+
     def test_coverage_and_clock_are_not_inferred(self):
         wire, trace = self.convert(stream(event("usage", response_id="t", output_tokens=2)),
                                    status=1)

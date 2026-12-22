@@ -34,7 +34,8 @@ PASSTHROUGH = {"start", "stop", "actor", "tool", "response", "message",
                "work", "wait", "load", "action", "claim"}
 # These concern the observations, not the validity of their mapping.
 EVIDENCE_GAPS = {"incomplete_usage", "incomplete_messages", "incomplete_buckets",
-                 "non_monotonic_clock", "missing_work", "outside_attempt", "not_observed"}
+                 "non_monotonic_clock", "unknown_command_duration", "missing_work",
+                 "outside_attempt", "not_observed"}
 
 
 def map_process(row, calls):

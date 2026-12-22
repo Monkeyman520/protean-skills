@@ -139,6 +139,42 @@ class TraceTest(unittest.TestCase):
         conflict = dict(msg, message_id="m", text="another")
         self.assertIsNone(run(stream(msg, conflict), 1)["metrics"]["delivered_chars"])
 
+    def test_duration_only_matters_for_possible_wait_deductions(self):
+        wait = dict(event="wait", reason="user", at=2000, until=8000)
+        sync = event("command", task_id="sync", at=4000, exit_code=1, shell_exit_code=0)
+        start = event("command", task_id="async", at=1000)
+        end = event("exit", task_id="async", at=9000, exit_code=0)
+        covered = run(stream(start, wait, sync, end))
+        self.assertEqual(covered["metrics"]["active_seconds"], 100)
+        self.assertEqual(covered["events"][4]["exit_code"], 1)
+        after = run(stream(wait, dict(sync, at=8000)))
+        self.assertEqual(after["metrics"]["active_seconds"], 94)
+        partial = run(stream(start, wait, sync, dict(end, at=5000)), 1)
+        self.assertIsNone(partial["metrics"]["active_seconds"])
+        self.assertIn({"code": "unknown_command_duration"}, partial["coverage_gaps"])
+
+    def test_unknown_duration_preserves_wave_overlap(self):
+        trace = run(stream(actor("b"), dict(event="wait", reason="user", until=20000),
+                           event("command", task_id="sync", at=1000, exit_code=0),
+                           event("work", at=30000, until=40000, wave_id="w"),
+                           event("work", "b", at=35000, until=45000, wave_id="w"),
+                           waves={"w": ["a", "b"]}), 1)
+        self.assertEqual(trace["metrics"]["overlap_seconds"], {"w": 5})
+        self.assertIsNone(trace["metrics"]["active_seconds"])
+
+    def test_bucket_gap_survives_absent_usage(self):
+        trace = run(stream(buckets_complete=False), 1)
+        self.assertEqual(trace["coverage"]["usage"], "unknown")
+        self.assertEqual(trace["coverage"]["buckets"], "incomplete")
+        self.assertIsNone(trace["metrics"]["cost_buckets"])
+        self.assertEqual(run(stream())["coverage"]["buckets"], "unknown")
+
+    def test_same_tick_callback_bounds_the_command(self):
+        rows = stream(dict(event="wait", reason="user", until=8000),
+                      event("command", task_id="x", at=4000),
+                      event("exit", task_id="x", at=4000, exit_code=0))
+        self.assertEqual(run(rows)["metrics"]["active_seconds"], 92)
+
     def test_only_evidenced_external_wait_minus_union_of_active_work(self):
         wait = dict(event="wait", reason="user", until=10000)
         rows = stream(wait, dict(wait, at=5000, until=20000, reason="reference"),

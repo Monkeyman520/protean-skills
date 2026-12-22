@@ -246,7 +246,9 @@ def commands(rows, gaps):
             continue
         result, cmd["exit_code"] = results[i][0]
         cmd["exit_event_id"] = result["event_id"]
-        spans.append((cmd["at"], cmd.get("until", result["at"])))
+        # A separate callback bounds a span even on the same clock tick.
+        end = cmd.get("until") if result is cmd else result["at"]
+        spans.append((cmd["at"], end))
     return spans
 
 
@@ -330,9 +332,9 @@ def duration(intervals, required=1):
 
 def timing(events, spans, gaps):
     start, stop = events[0]["at"], events[-1]["at"]
-    work = [(a, b, "work") for a, b in spans if b > a]
-    if any(row["event"] == "wait" for row in events):
-        require(all(b > a for a, b in spans), "unknown_command_duration")
+    work = [(a, b, "work") for a, b in spans if b is not None and b > a]
+    # An unbounded command can affect only uncovered waits after its launch.
+    earliest_unknown = min((a for a, b in spans if b is None), default=stop)
     waits = []
     waves = events[0].get("waves", {})
     productive = defaultdict(list)
@@ -348,8 +350,17 @@ def timing(events, spans, gaps):
             wave = row.get("wave_id")
             if wave in waves and row["actor_id"] in waves[wave]:
                 productive[wave].append((a, b, row["actor_id"]))
+    # Clock quality cannot excuse a malformed interval.
+    require(events[0].get("clock") != "wall_seconds", "non_monotonic_clock")
     # |wait minus work| = |wait union work| - |work|.
     excluded = duration(waits + work) - duration(work)
+    active = stop - start - excluded
+    if excluded and earliest_unknown < stop:
+        # Compare the two bounds: no additional work vs. busy through stop.
+        longest = work + [(earliest_unknown, stop, "work")]
+        if duration(waits + longest) - duration(longest) != excluded:
+            gaps.append({"code": "unknown_command_duration"})
+            active = None
     overlap = {}
     for wave, main in waves.items():
         intervals = productive[wave]
@@ -358,7 +369,7 @@ def timing(events, spans, gaps):
             overlap[wave] = None
         else:
             overlap[wave] = duration(intervals, len(main)) / 1000
-    return dict(active_seconds=(stop - start - excluded) / 1000, overlap_seconds=overlap)
+    return dict(active_seconds=None if active is None else active / 1000, overlap_seconds=overlap)
 
 
 def reconcile(obligations, rows, actors, gaps):
@@ -414,7 +425,7 @@ def reconcile_coverage(start, rows, metrics, coverage, gaps):
             gaps.append({"code": "incomplete_" + name})
         elif complete or observed or (name == "buckets" and start.get("usage_complete")):
             coverage[name] = "complete"
-    if coverage["usage"] != "complete":
+    if coverage["usage"] != "complete" and coverage["buckets"] != "incomplete":
         coverage["buckets"] = coverage["usage"]
 
     def mask(target, actor=None):
@@ -462,7 +473,6 @@ def reduce_trace(lines):
         coverage.update(usage=state, buckets=state, messages=state)
         gaps.append({"code": str(error)})
     try:
-        require(events[0].get("clock") != "wall_seconds", "non_monotonic_clock")
         times = timing(events, spans, gaps)
         if any(g["code"] in ("unmatched_exit", "unresolved_command") for g in gaps):
             times["active_seconds"] = None
