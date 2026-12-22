@@ -43,6 +43,63 @@ def run(rows, expected=0):
 
 
 class TraceTest(unittest.TestCase):
+    def test_unknown_is_not_measured_zero(self):
+        unknown = run(stream())["metrics"]
+        for field in ("turns", "output_tokens", "cost_buckets", "delivered_chars"):
+            self.assertIsNone(unknown[field])
+        zero = run(stream(usage_complete=True, messages_complete=True, buckets_complete=True))["metrics"]
+        self.assertEqual(zero["turns"], 0)
+        self.assertEqual(zero["delivered_chars"], 0)
+        self.assertEqual(zero["cost_buckets"]["testing"], 0)
+        self.assertEqual(zero["by_actor"]["a"]["output_tokens"], 0)
+
+    def test_incomplete_and_conflicting_metrics(self):
+        token = event("response", response_id="r", output_tokens=7, bucket="testing")
+        partial = run(stream(token, usage_complete=False), 1)
+        self.assertIsNone(partial["metrics"]["output_tokens"])
+        self.assertIsNone(partial["metrics"]["by_actor"]["a"]["turns"])
+        self.assertEqual(partial["coverage"]["usage"], "incomplete")
+        conflict = run(stream(token, dict(token, output_tokens=3)), 1)
+        self.assertEqual(conflict["coverage"]["usage"], "conflict")
+        reported = run(stream(token, messages_complete=False, buckets_complete=False), 1)
+        self.assertIsNone(reported["metrics"]["cost_buckets"])
+        self.assertEqual(reported["metrics"]["output_tokens"], 7)
+        token.pop("bucket")
+        unassigned = run(stream(token), 1)
+        self.assertIsNone(unassigned["metrics"]["cost_buckets"])
+        self.assertEqual(unassigned["metrics"]["output_tokens"], 7)
+        run(stream(usage_complete=1), 1)
+
+    def test_missing_worker_usage_does_not_look_like_complete_accounting(self):
+        token = event("response", response_id="r", output_tokens=7, bucket="testing")
+        partial = run(stream(actor("b"), token), 1)
+        self.assertEqual(partial["coverage"]["usage"], "incomplete")
+        self.assertIsNone(partial["metrics"]["output_tokens"])
+        self.assertIsNone(partial["metrics"]["by_actor"]["b"]["output_tokens"])
+        complete = run(stream(actor("b"), token, usage_complete=True))
+        self.assertEqual(complete["metrics"]["output_tokens"], 7)
+        self.assertEqual(complete["metrics"]["by_actor"]["b"]["output_tokens"], 0)
+
+    def test_actor_absence_and_length_only_messages(self):
+        delivery = event("message", message_id="m", delivered=True, chars=18)
+        trace = run(stream(actor("b"), delivery, delivery.copy()))
+        self.assertEqual(trace["metrics"]["delivered_chars"], 18)
+        self.assertIsNone(trace["metrics"]["by_actor"]["b"]["delivered_chars"])
+        run(stream(dict(delivery, text="secret")), 1)
+        run(stream(dict(delivery, chars=-1)), 1)
+
+    def test_process_exit_not_shell_and_wall_time_not_monotonic(self):
+        cmd = event("command", task_id="j", shell_exit_code=0, exit_code=1)
+        result = run(stream(cmd, clock="monotonic_ms"))
+        self.assertEqual(result["events"][2]["exit_code"], 1)
+        self.assertEqual(result["events"][2]["shell_exit_code"], 0)
+        run(stream(dict(cmd, exit_code=None)), 1)
+        wall = run(stream(cmd, clock="wall_seconds"), 1)
+        self.assertIsNone(wall["metrics"]["active_seconds"])
+        self.assertIsNone(wall["metrics"]["overlap_seconds"])
+        self.assertEqual(wall["coverage"]["timing"], "incomplete")
+        run(stream(clock="other"), 1)
+
     def test_turns_deltas_mirrors_and_worker_charges(self):
         a = event("response", response_id="t", output_tokens=7, bucket="implementation")
         d = event("response", "b", response_id="t", delta_id="1", output_tokens=2,

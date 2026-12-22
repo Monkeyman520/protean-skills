@@ -17,16 +17,17 @@ BUCKETS = ("definition_loading", "implementation", "testing",
 COMMON = {"event", "event_id", "at", "evidence_ref"}
 GLOBAL = {"start", "stop", "wait"}
 FIELDS = {
-    "start": "schema_version run_id waves obligations tools_complete",
+    "start": ("schema_version run_id waves obligations tools_complete clock "
+              "usage_complete messages_complete buckets_complete"),
     "tool": "call_id kind scope result",
     "stop": "complete",
     "wait": "until reason",
     "actor": "role snapshot_id parent_id handle model",
     "response": "response_id output_tokens bucket delta_id final duplicate_work",
-    "message": "message_id delivered text",
+    "message": "message_id delivered text chars",
     "work": "until wave_id",
-    "command": "task_id handle exit_code skill stage snapshot_id until",
-    "exit": "task_id handle exit_code",
+    "command": "task_id handle exit_code shell_exit_code skill stage snapshot_id until",
+    "exit": "task_id handle exit_code shell_exit_code",
     "load": "skill definition_sha256 stage",
     "action": "kind skill definition_sha256 stage snapshot_id effect_ref",
     "claim": "kind skill definition_sha256 stage snapshot_id effect_ref role",
@@ -59,11 +60,14 @@ def validate_fields(row):
     for key, value in row.items():
         if key in ("obligations", "waves", "text"):
             continue
-        if key in ("at", "until", "schema_version", "output_tokens"):
+        if key in ("at", "until", "schema_version", "output_tokens", "chars"):
             require(integer(value) and value >= 0)
         elif key == "exit_code":
             require(value is None or integer(value))
-        elif key in ("complete", "delivered", "duplicate_work", "final", "tools_complete"):
+        elif key == "shell_exit_code":
+            require(integer(value))
+        elif key in ("complete", "delivered", "duplicate_work", "final", "tools_complete",
+                     "usage_complete", "messages_complete", "buckets_complete"):
             require(type(value) is bool)
         elif key == "definition_sha256":
             require(isinstance(value, str) and re.fullmatch("[a-f0-9]{64}", value))
@@ -73,6 +77,7 @@ def validate_fields(row):
 
 def validate_start(row):
     require(row.get("schema_version") == 1 and "run_id" in row)
+    require(row.get("clock", "monotonic_ms") in ("monotonic_ms", "wall_seconds"))
     waves = row.get("waves", {})
     require(isinstance(waves, dict))
     for wave, actors in waves.items():
@@ -112,11 +117,13 @@ def validate(row):
         if name == "wait":
             require(row.get("reason") in ("user", "reference", "coordinator"))
     elif name == "response":
-        require("response_id" in row and "output_tokens" in row and row.get("bucket") in BUCKETS)
+        require("response_id" in row and "output_tokens" in row)
+        require("bucket" not in row or row["bucket"] in BUCKETS)
         require(("delta_id" in row) == ("final" in row))
     elif name == "message":
         require({"message_id", "delivered"} <= row.keys())
-        require(isinstance(row.get("text", ""), str) and (not row["delivered"] or "text" in row))
+        require(isinstance(row.get("text", ""), str) and not ("text" in row and "chars" in row))
+        require(not row["delivered"] or "text" in row or "chars" in row)
     elif name in ("command", "exit"):
         require("task_id" in row or "handle" in row)
         if "until" in row:
@@ -152,7 +159,7 @@ def parse(lines, trace):
             if row["event"] == "message":
                 body = row.get("text", "").replace("\r\n", "\n").replace("\r", "\n")
                 body.encode("utf-8")  # Reject unpaired surrogates.
-                messages[key] = body
+                messages[key] = row.get("chars", body)
                 row = {k: v for k, v in row.items() if k != "text"}
             events.append(row)
         except (ValueError, RecursionError):
@@ -266,7 +273,7 @@ def usage(rows, actors, messages):
         else:
             turn = (actor, row["response_id"])
             key = (name, turn, row.get("delta_id"))
-            facts = (row["output_tokens"], row["bucket"], row.get("duplicate_work", False),
+            facts = (row["output_tokens"], row.get("bucket"), row.get("duplicate_work", False),
                      row.get("final", True))
         if key in seen:
             original, previous = seen[key]
@@ -279,7 +286,8 @@ def usage(rows, actors, messages):
             continue
         seen[key] = (eid, facts)
         if name == "message":
-            count = len(messages[eid]) if row["delivered"] else 0
+            body = messages[eid]
+            count = (len(body) if isinstance(body, str) else body) if row["delivered"] else 0
             row["delivered_chars_delta"] = count
             for metric in (total, by_actor[actor]):
                 metric["delivered_chars"] += count
@@ -291,7 +299,8 @@ def usage(rows, actors, messages):
         for metric in (total, by_actor[actor]):
             metric["turns"] += row["turns_delta"]
             metric["output_tokens"] += tokens
-            metric["cost_buckets"][bucket] += tokens
+            if bucket is not None:
+                metric["cost_buckets"][bucket] += tokens
             if duplicate:
                 metric["duplicate_output_tokens"] += tokens
         responses.add(turn)
@@ -390,14 +399,49 @@ def tool_usage(rows, complete, gaps):
                 counts["global_skill_reads"] += int(row["scope"] == "global_skill")
     return counts if complete else dict.fromkeys(counts)
 
+def reconcile_coverage(start, rows, metrics, coverage, gaps):
+    """Do not turn an absent stream into a measured zero, even for one actor."""
+    senders = {r["actor_id"] for r in rows if r["event"] == "message"}
+    speakers = {r["actor_id"] for r in rows if r["event"] == "response"}
+    missing_bucket = any(r["event"] == "response" and "bucket" not in r for r in rows)
+    groups = {"usage": speakers, "messages": senders, "buckets": speakers}
+    for name, observed in groups.items():
+        complete = start.get(name + "_complete")
+        missing_actor = (name == "usage" and complete is None and speakers
+                         and speakers != metrics["by_actor"].keys())
+        if complete is False or missing_actor or (name == "buckets" and missing_bucket):
+            coverage[name] = "incomplete"
+            gaps.append({"code": "incomplete_" + name})
+        elif complete or observed or (name == "buckets" and start.get("usage_complete")):
+            coverage[name] = "complete"
+    if coverage["usage"] != "complete":
+        coverage["buckets"] = coverage["usage"]
+
+    def mask(target, actor=None):
+        if coverage["usage"] != "complete" or (
+                actor and actor not in speakers and not start.get("usage_complete")):
+            for key in ("turns", "output_tokens", "duplicate_output_tokens"):
+                target[key] = None
+        if coverage["buckets"] != "complete" or target["turns"] is None:
+            target["cost_buckets"] = None
+        if coverage["messages"] != "complete" or (
+                actor and actor not in senders and not start.get("messages_complete")):
+            target["delivered_chars"] = None
+
+    mask(metrics)
+    for actor, counts in metrics["by_actor"].items():
+        mask(counts, actor)
+
+
 
 def reduce_trace(lines):
     metrics = dict.fromkeys(totals())
     metrics.update(by_actor=None, active_seconds=None, overlap_seconds=None)
     metrics.update(tool_usage([], False, []))
     gaps = []
+    coverage = dict.fromkeys(("usage", "messages", "buckets", "timing"), "unknown")
     trace = dict(schema_version=1, run_id=None, clock="ms", events=[], obligations=[],
-                 coverage_gaps=gaps, metrics=metrics, verdict=None)
+                 coverage_gaps=gaps, coverage=coverage, metrics=metrics, verdict=None)
     messages = parse(lines, trace)
     if messages is None:
         return trace
@@ -409,17 +453,24 @@ def reduce_trace(lines):
     metrics.update(tool_usage(rows, events[0].get("tools_complete"), gaps))
     try:
         metrics.update(usage(rows, actors, messages))
+        reconcile_coverage(events[0], rows, metrics, coverage, gaps)
     except ValueError as error:
         for row in rows:
             for key in ("turns_delta", "output_tokens_delta", "delivered_chars_delta", "mirror_of"):
                 row.pop(key, None)
+        state = "incomplete" if str(error) == "unfinished_response" else "conflict"
+        coverage.update(usage=state, buckets=state, messages=state)
         gaps.append({"code": str(error)})
     try:
+        require(events[0].get("clock") != "wall_seconds", "non_monotonic_clock")
         times = timing(events, spans, gaps)
         if any(g["code"] in ("unmatched_exit", "unresolved_command") for g in gaps):
             times["active_seconds"] = None
         metrics.update(times)
+        complete = times["active_seconds"] is not None and None not in times["overlap_seconds"].values()
+        coverage["timing"] = "complete" if complete else "incomplete"
     except ValueError as error:
+        coverage["timing"] = "incomplete"
         gaps.append({"code": str(error)})
     reconcile(trace["obligations"], rows, actors, gaps)
     return trace
