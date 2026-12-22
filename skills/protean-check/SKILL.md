@@ -28,7 +28,7 @@ Use confirmed requirements, not incidental design choices or drafts. Resolve dis
 - From request to result: trace each material obligation to observable behavior, including collaborators and integration where needed. Passing checks prove only their assertions.
 - From result to request: map each material change to an approved outcome or necessary in-scope support. Mark unexplained additions as `extra`, outside the criteria count. Distinguish unclear authority from a proven violation.
 
-Reuse current evidence within budget. Stop at the requested boundary; do not invent or relax criteria.
+Reuse current evidence within budget. Stop at the requested boundary; do not invent or relax criteria. For a short check of undisputed facts, skip optional reading; open a reference only when its condition applies.
 
 # Verification
 
@@ -40,4 +40,4 @@ Pass only when every applicable mandatory criterion is satisfied with no proven 
 
 ## Outputs
 
-In simple Chinese give the verdict once. Connect each source and expectation to the actual result, evidence and finding. Separate extras, exclusions, unknowns and the smallest next check or decision. Use the [matrix](assets/acceptance-matrix.md) when it clarifies multiple obligations or versions. Follow [quality conventions](../_shared/references/quality.md) for handoffs.
+In simple Chinese give the verdict once. Connect each source and expectation to the actual result, evidence and finding. Separate extras, exclusions, unknowns and the smallest next check or decision. Use the [matrix](assets/acceptance-matrix.md) when it clarifies multiple obligations or versions; then state each criterion only there and add prose only for what the rows lack. Follow [quality conventions](../_shared/references/quality.md) only for handoffs or tracked findings.

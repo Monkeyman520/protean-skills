@@ -34,7 +34,7 @@ For changes, consider affected consumers, state transitions and regressions. Con
 
 # Verification
 
-Check boundaries, counterexamples and protected behavior against plausible faults. For a material threshold with known discrete precision, cover the threshold and its nearest valid neighbors on both sides. Never guess the unit. Combine cases only if each fault stays detectable.
+Check boundaries, counterexamples and protected behavior against plausible faults. For a material threshold with known discrete precision, cover the threshold and its nearest valid neighbors on both sides. An explicit comparison such as "more than" or "at most" already fixes the threshold's own outcome; test it even when the precision is unknown, and ask only for the granularity of its neighbors. Never guess the unit. Combine cases only if each fault stays detectable.
 
 Distinguish required from optional checks and proposed coverage from actual runs on this version. Stop when the requested decision is supported. Never weaken acceptance to fit available tools.
 
