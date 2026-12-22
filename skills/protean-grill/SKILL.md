@@ -22,7 +22,7 @@ Challenge the proposal, not the person. Keep fixed choices intact. Revisit accep
 
 ## Workflow
 
-Check facts before challenging assumptions. In `light` mode test the most consequential premise. In `standard` (default), cover main assumptions, failure paths, boundaries, alternatives and success measures. In `deep`, follow consequential branches including incentives, reversibility and indirect effects. Stay within scope and budget.
+Check facts before challenging assumptions. Choose challenge coverage (distinct from effort): in `light` mode test the most consequential premise. In `standard` (default), cover main assumptions, failure paths, boundaries, alternatives and success measures. In `deep`, follow consequential branches including incentives, reversibility and indirect effects. Stay within scope and budget.
 
 Ask numbered questions only when prerequisites are settled. Default `adaptive` groups independent challenges but isolates pivotal ones. Use `single` for one or `batch` for all currently answerable challenges. For each challenge, give a concrete counterexample, its consequence and a test or response when justified. Wait for answers.
 

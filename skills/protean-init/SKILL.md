@@ -7,7 +7,7 @@ metadata:
 
 # Goal
 
-Make reliable project facts easy to find. Setup is optional and needs no registration.
+Help people and agents new to the project find its verified facts quickly. Accuracy beats coverage; setup and registration stay optional.
 
 ## Inputs
 

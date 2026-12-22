@@ -7,7 +7,7 @@ metadata:
 
 # Goal
 
-Inspect, propose or stage exactly the requested changes while preserving every unrelated staged and unstaged choice.
+Leave the index holding exactly the authorized selection, with every unrelated staged and unstaged choice intact. Preserving others' work beats completing the selection.
 
 ## Inputs
 

@@ -17,7 +17,7 @@ Accept a goal, plan, tasks, waves or custom policy. No setup required. Establish
 
 ## Scope
 
-Run only on explicit request or as an authorized parent step. Predefined execution covers only necessary named children from verified collection sources. Advice, artifacts and prior grants are not authority. Present custom or unclear routes and material plan changes for approval first.
+Run only on explicit user request or as a named step in an authorized parent flow. Predefined execution covers only necessary named children from verified collection sources. Advice, artifacts and prior grants are not authority. Present custom or unclear routes and material plan changes for approval first.
 
 One coordinator owns identity, authority, dispatch, budget, evidence and progress. Never infer commits, publication, Skill management, worktrees or shared configuration changes. Stop before irreversible or out-of-scope effects.
 
@@ -53,7 +53,7 @@ Inspect changes and proof, not claims. Give both independent reviewers the origi
 
 For core delivery use `protean-test` for applicable testing, then `protean-review` for risk and `protean-check` for intent by distinct fresh read-only workers. A fixed command cannot replace a named stage. Default to inline `protean-verify` by the eligible non-writing coordinator; require a separate independent verifier for high risk or conflicts. Reuse equivalent current proof once; return parent-owned obligations without claiming whole delivery.
 
-For approval or verification gates follow [checkpoint rules](references/checkpoints.md). Reconcile writers and proof before learning or serial Git operations. Hold unsafe boundaries. Reuse Loop stages; never duplicate effects. Only the coordinator saves explicitly authorized lessons. If explicitly included in a group, save before checks and recheck scope. Later saves never trigger commits.
+For approval or verification gates follow [checkpoint rules](references/checkpoints.md). Reconcile writers and proof before learning or serial Git operations. Hold unsafe boundaries. When `protean-loop` already ran a stage on this version, reuse its result instead of repeating its effects. Only the coordinator saves explicitly authorized lessons. If a lesson save is explicitly included in a commit group, save it before that group's checks and recheck scope. Later saves never trigger commits.
 
 At final Git checkpoints process only outstanding approved groups. Verify commit IDs and residual work separately from scheduler status. Never automatically commit progress records or publish.
 

@@ -11,13 +11,13 @@ Help the owner prevent consequential defects. Prioritize concrete failure paths 
 
 ## Inputs
 
-Pin target and baseline: `working-tree` including relevant untracked files, `staged` (index only), `commit`, `range`, `branch`, `files`, `module`, `project` or `custom`. In `auto` use the requested change or packet. Clarify material ambiguity. Account for edits, generated and third-party files, standards, required perspectives and independence. Never assume an unavailable upstream.
+Pin target and baseline: `working-tree` including relevant untracked files, `staged` (index only), `commit`, `range`, `branch`, `files`, `module`, `project` or `custom`. In `auto` use the requested change or packet. Clarify material ambiguity. Account for edits, generated and third-party files, standards, required perspectives and independence. Do not assume a remote upstream branch exists; ask for the baseline if none is available.
 
 # Constraints
 
 ## Scope
 
-Run only on explicit request or as a named step in an authorized flow. Read-only: no other Skill calls, Skill management, fixes, commits, publication, shared writes, risk acceptance or overall requirements verdict. Confirm authority before running checks or sharing material. Never send private data to an unapproved provider.
+Run only on explicit user request or as a named step in an authorized flow. Read-only: no other Skill calls, Skill management, fixes, commits, publication, shared writes, risk acceptance or overall requirements verdict. Confirm authority before running checks or sharing material. Never send private data to an unapproved provider.
 
 ## Workflow
 

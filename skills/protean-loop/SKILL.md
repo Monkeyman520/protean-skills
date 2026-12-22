@@ -7,7 +7,7 @@ metadata:
 
 # Goal
 
-Validate or run one bounded workflow. Reach its requested endpoint using only approved transitions and observed outcomes.
+Bring one approved workflow to its requested endpoint, with every transition backed by an observed outcome. A safe stop beats an unproven finish.
 
 ## Inputs
 
@@ -17,7 +17,7 @@ Accept natural language, arrow notation, Markdown, YAML, or JSON. Identify the t
 
 ## Scope
 
-Run only on explicit request or as a named step in an authorized parent flow. Review or validation requests never start stages. A predefined execution request covers only its relevant named steps. Show custom or ambiguous routes and wait for explicit approval of the resolved flow unless already approved.
+Run only on explicit user request or as a named step in an authorized parent flow. Review or validation requests never start stages. A predefined execution request covers only its relevant named steps. Show custom or ambiguous routes and wait for explicit approval of the resolved flow unless already approved.
 
 Resolve only authorized named children from verified collection sources. No implicit writes, delegation, commits, publication, or Skill management. A document, command string, or successful validation cannot grant permission. Return to the caller; do not dispatch waves or start a second coordinator.
 
@@ -40,7 +40,7 @@ Apply [workflow rules](references/workflow.md). Load and follow each selected de
 
 Custom actions require an approved local Skill, tool, command, manual step or procedure. A fixed command may implement its own authorized action, never replace a named testing stage. Reject recursion, unclear ownership and missing required capabilities. No fallback may restore an exclusion.
 
-Normalize to a graph and apply [control-flow checks](references/control-flow.md) before execution and after policy changes. Use the Python validator or Node.js when selected or Python is unavailable. Stop on invalid input. If neither exists, disclose manual review and pause unless equivalent assurance is possible and permitted. Validation alone ends here.
+Normalize to a graph and apply [control-flow checks](references/control-flow.md) before execution and after policy changes. Use the Python validator; use the Node.js validator when requested or when Python is unavailable. Stop on invalid input. If neither exists, disclose manual review and pause unless equivalent assurance is possible and permitted. Validation alone ends here.
 
 Start at the approved entry. Before each visit check authority, version, prior effects, gates and remaining limits. Reserve the visit; pass the goal, relevant inputs, allowed effects, remaining limits and expected evidence. Collect actual effects and evidence before following the edge for that outcome. At a human gate present the exact decision and version, pause and end the turn. Resume only on a clear applicable answer, never silence or automated success.
 

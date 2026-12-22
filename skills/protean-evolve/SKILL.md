@@ -7,7 +7,7 @@ metadata:
 
 # Goal
 
-Explain a workflow problem, propose the smallest useful change or assess its effect. No change is a valid outcome.
+Help the owner decide whether a workflow problem deserves a change, and which smallest change. "No change" is a valid outcome.
 
 ## Inputs
 
@@ -17,7 +17,7 @@ Identify the decision, expected vs. actual behavior, impact, exclusions and evid
 
 ## Scope
 
-Run only on explicit request or as a named step in an authorized parent flow. Apply [orchestration integrity](../_shared/references/orchestration.md) to necessary named children only. Advice, prior grants and saved policies confer no authority. Confirm custom or ambiguous routes first.
+Run only on explicit user request or as a named step in an authorized parent flow. Apply [orchestration integrity](../_shared/references/orchestration.md) to necessary named children only. Advice, prior grants and saved policies confer no authority. Confirm custom or ambiguous routes first.
 
 Default to inline analysis. Never implement proposals, edit policy, code or configuration, install, commit, publish or manage Skills. Skill changes require a separate explicit user request to use `skill-manager`. No workers, live trials, target workflow execution, recursion, parent calls or further cycles. Check [authorization](references/authorization.md) before delegation or for unclear grants.
 
@@ -28,7 +28,7 @@ Use supplied or explicitly authorized history only. Distinguish independent inci
 For remaining needs, follow actual authorized child definitions serially, once each. Bind each method and result to observed evidence in a brief receipt; distinguish reuse and proposals from execution. Share remaining limits without widening permissions. Consult [effort guidance](../_shared/references/wish-driven.md) only for unclear budgets.
 
 - `protean-reflect`: bounded question and evidence for redacted, read-only findings and limitations.
-- `protean-learn`: scoped findings for candidates, evidence and conflicts. Only the authorized owner may request explicitly granted capture of confirmed project lessons at the specified destination, never the proposal itself.
+- `protean-learn`: scoped findings for candidates, evidence and conflicts. Capture lessons only when the authorized owner explicitly grants it, and only confirmed lessons at the named destination. Never save the proposal itself as a lesson.
 - `protean-optimize-loop`: only for explicit workflow optimization. Supply loop, evidence and protected gates for a read-only alternative, risks and retained checks.
 
 Stop on exhaustion, missing required capabilities, unsafe writes, unmet gates or unresolved child results. No retries or expanded fallbacks. Reopen deferred proposals only with fresh evidence meeting the original condition.

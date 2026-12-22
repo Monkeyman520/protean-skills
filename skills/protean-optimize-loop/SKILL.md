@@ -29,11 +29,13 @@ Look for repeated reads, duplicate checks on one version, excess context, idle w
 Prefer a local revision. Share observations without merging distinct judgments. Reuse evidence only for unchanged inputs; require affected checks after edits and any mandatory full final pass. Keep the original if no improvement is supported. Use only supplied or authorized history. Reopen deferred proposals only when new evidence meets the recorded condition; flag unknown conditions.
 Preserve [orchestration integrity](../_shared/references/orchestration.md). Mandatory coordination, independent checks and evidence are not waste. Reject shortcuts that let a writer certify delivery, bypass a gate or lose obligations on transfer.
 
+Only with explicit approval of the exact revision and destination, update the designated policy in project language. For core or uncertain control changes also require an authorized coordinated assignment or explicit user waiver before writing. Preserve unrelated material, and never activate the policy or change live progress.
+
 # Verification
 
 Compare both routes for success, failure, interruption and human rejection. Check scope, gate order, evidence, recovery points and finite limits. If equivalence is uncertain, stop at the missing decision. Use measurements when available; otherwise label the expected benefit a hypothesis and say how to test it within budget.
 
-Only with explicit approval of the exact revision and destination, update the designated policy in project language. For core or uncertain control changes also require an authorized coordinated assignment or explicit user waiver before writing. Preserve unrelated material, read back and recheck structure. Never activate the policy or change live progress.
+For an approved policy update, read back the saved file and recheck its structure before reporting completion.
 
 ## Outputs
 
