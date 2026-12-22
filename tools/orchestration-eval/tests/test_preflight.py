@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 SCRIPT = Path(__file__).resolve().parents[1] / "preflight.py"
@@ -89,6 +90,19 @@ def audit():
     plan["claims"]["reads"] = "audit"
     plan["observed"]["reads"]["result"] = "audited"
     return plan
+
+
+def v2(mode="formal"):
+    return dict(example(), schema_version=2, mode=mode)
+
+
+def receipt(plan):
+    return {
+        "batch": plan["batch"], "reviewed_sha256": preflight.plan_hash(plan),
+        "independent": True, "reviewer_ref": "reviewer-1",
+        "freeze_ref": "review-event", "frozen_at": 0,
+        "dispatch_ref": "first-launch", "first_dispatch_at": 1,
+    }
 
 
 class PreflightTests(unittest.TestCase):
@@ -250,6 +264,214 @@ class PreflightTests(unittest.TestCase):
             plan = audit()
             mutate(plan)
             self.reject(plan)
+
+
+    def assert_no_authority(self, reply):
+        self.assertIs(reply["dispatch_authorized"], False)
+        self.assertIs(reply["proof_verified"], False)
+
+    def test_draft_digest_binds_actual_approval(self):
+        for plan in (example(), v2()):
+            approved_pin = preflight.plan_hash(plan)
+            plan["approval"]["approved"] = False
+            raw = json.dumps(plan, indent=4).encode()
+            draft = self.cli(raw, "--draft-hash", success=True)
+            self.assert_no_authority(draft)
+            self.assertEqual(draft["status"], "draft_hashed")
+            self.assertEqual(draft["sha256"], digest(json.dumps(
+                plan, sort_keys=True, separators=(",", ":"))))
+            self.assertNotEqual(draft["sha256"], approved_pin)
+            self.cli(raw, "--hash")
+            self.cli(raw, "--sha256", draft["sha256"])
+            plan["approval"]["approved"] = True
+            self.cli(json.dumps(plan).encode(), "--sha256", draft["sha256"])
+
+    def test_draft_binds_negative_controls_without_promoting_them(self):
+        plan = v2()
+        plan["approval"]["approved"] = False
+        plan["claims"].update(writes="unsupported", responses="soft")
+        plan["observed"]["writes"]["result"] = "unverified"
+        plan["observed"]["termination"]["result"] = "failed"
+        raw = json.dumps(plan).encode()
+        draft = self.cli(raw, "--draft-hash", success=True)
+        self.assert_no_authority(draft)
+        self.assertEqual(draft["sha256"], preflight.plan_hash(plan))
+        gaps = self.cli(raw, "--check")["gaps"]
+        for path in ("approval.approved", "claims.writes", "claims.responses",
+                     "observed.writes", "observed.termination"):
+            self.assertTrue(any(gap.startswith(path + ":") for gap in gaps))
+        plan["approval"]["approved"] = True
+        raw = json.dumps(plan).encode()
+        self.cli(raw, "--hash")
+        self.cli(raw, "--sha256", preflight.plan_hash(plan))
+        self.cli(raw, "--check")
+        for mutate in (lambda p: p["claims"].update(writes="private"),
+                       lambda p: p["claims"].update(writes=False),
+                       lambda p: p["observed"]["writes"].update(result=[]),
+                       lambda p: p["observed"]["writes"].update(result=""),
+                       lambda p: p["observed"]["writes"].pop("ref"),
+                       lambda p: p["observed"]["writes"].update(ref="../unsafe"),
+                       lambda p: p["observed"]["writes"].update(extra=True)):
+            bad = json.loads(raw)
+            mutate(bad)
+            self.cli(json.dumps(bad).encode(), "--draft-hash")
+
+
+    def test_draft_still_requires_well_formed_manifest(self):
+        for mutate in (lambda p: p["approval"].update(approved=0),
+                       lambda p: p["approval"].pop("approved"),
+                       lambda p: p["observed"].pop("execution"),
+                       lambda p: p.update(cases=[])):
+            plan = example()
+            mutate(plan)
+            self.cli(json.dumps(plan).encode(), "--draft-hash")
+        for raw in (b'{"x":0,"x":1}', b'{"x":NaN}', b'{"x":Infinity}', b'[]'):
+            self.cli(raw, "--draft-hash")
+
+    def test_check_collects_independent_gaps_without_echo(self):
+        plan = v2()
+        plan["approval"].update(approved=False, ledger_ref="../private")
+        plan["claims"].pop("writes")
+        plan["claims"].update(termination="private", private=True)
+        plan["observed"].pop("isolation")
+        plan["observed"]["reads"]["ref"] = "private path"
+        plan["observed"]["responses"]["result"] = "soft"
+        plan["cases"][0].update(quota=0, assertions={})
+        plan["cases"].append({"id": "private"})
+        report = self.cli(json.dumps(plan).encode(), "--check")
+        self.assert_no_authority(report)
+        self.assertNotIn("private", str(report))
+        for path in ("approval.approved", "approval.ledger_ref", "claims.writes",
+                     "claims.termination", "observed.isolation", "observed.reads",
+                     "observed.responses", "cases[0].attempts", "cases[0].assertions",
+                     "cases[1]"):
+            self.assertTrue(any(gap.startswith(path + ":") for gap in report["gaps"]), path)
+
+    def test_check_survives_missing_or_wrong_shapes(self):
+        for plan in ({}, {"approval": [], "cases": [None], "observed": 1, "claims": "x"}):
+            gaps = self.cli(json.dumps(plan).encode(), "--check")["gaps"]
+            for section in ("approval", "claims", "observed", "cases"):
+                self.assertTrue(any(gap.startswith(section) for gap in gaps))
+        for raw in (b'{"private":', b'{"private":1,"private":2}', b'null', b'\xff'):
+            report = self.cli(raw, "--check")
+            self.assertTrue(report["gaps"])
+            self.assertNotIn("private", str(report))
+
+    def test_check_does_not_skip_formal_controls(self):
+        for plan in (example(), audit(), v2(), repeat()):
+            report = self.cli(json.dumps(plan).encode(), "--check", success=True)
+            self.assertEqual(report["status"], "checked")
+            self.assertEqual(report["gaps"], [])
+            self.assert_no_authority(report)
+        for mutate in (lambda p: p["approval"].update(reads="audit"),
+                       lambda p: p["cases"].append(p["cases"][0]),
+                       lambda p: p["cases"][0].update(oi=None),
+                       lambda p: p["cases"][0].update(revision=[]),
+                       lambda p: p["observed"]["binding"].update(result="claimed"),
+                       lambda p: p["claims"].update(extra=True),
+                       lambda p: p.update(actors_sha256=None)):
+            plan = v2()
+            mutate(plan)
+            self.reject(plan)
+            self.assertTrue(self.cli(json.dumps(plan).encode(), "--check")["gaps"])
+
+    def test_version_and_mode_cannot_be_substituted(self):
+        plan = v2()
+        raw = json.dumps(plan).encode()
+        pin = self.cli(raw, "--hash", success=True)["sha256"]
+        self.assertEqual(pin, preflight.plan_hash(plan))
+        self.assertNotEqual(pin, preflight.plan_hash(example()))
+        self.cli(raw, "--sha256", preflight.plan_hash(example()))
+        validated = self.cli(raw, "--sha256", pin, success=True)
+        self.assertEqual(validated["mode"], "formal")
+        self.assert_no_authority(validated)
+        for mode in ("synthetic", "diagnostic", "observation"):
+            other = json.dumps(v2(mode)).encode()
+            draft_pin = self.cli(other, "--draft-hash", success=True)["sha256"]
+            self.assertNotEqual(pin, draft_pin)
+            self.cli(other, "--hash")
+            self.cli(other, "--check")
+            self.cli(other, "--sha256", draft_pin)
+            self.cli(raw, "--sha256", draft_pin)
+        for extras in ({"mode": "formal"}, {"schema_version": 2},
+                       {"schema_version": 1, "mode": "formal"},
+                       {"schema_version": 2.0, "mode": "formal"},
+                       {"schema_version": 2, "mode": "FORMAL"},
+                       {"schema_version": 2, "mode": []},
+                       {"schema_version": 2, "mode": "formal", "receipt": {}}):
+            bad = dict(example(), **extras)
+            self.reject(bad)
+            self.cli(json.dumps(bad).encode(), "--draft-hash")
+
+    def audit_cli(self, plan, record, *, success=False, pin=None):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "private.json"
+            if record is not None:
+                raw = record if isinstance(record, bytes) else json.dumps(record).encode()
+                path.write_bytes(raw)
+            reply = self.cli(json.dumps(plan).encode(), "--sha256",
+                             preflight.plan_hash(plan) if pin is None else pin,
+                             "--receipt", str(path), success=success)
+            self.assertNotIn("private", str(reply))
+            return reply
+
+    def test_separate_pre_start_and_retrospective(self):
+        for plan in (example(), v2()):
+            raw = json.dumps(plan).encode()
+            pin = preflight.plan_hash(plan)
+            pre = self.cli(raw, "--sha256", pin, success=True)
+            self.assertEqual(pre["freeze_status"], "pre_start_only")
+            self.assert_no_authority(pre)
+            past = self.audit_cli(plan, receipt(plan), success=True)
+            self.assertEqual(past["freeze_status"], "retrospective_reconciled")
+            self.assertEqual(past["sha256"], pin)
+            self.assert_no_authority(past)
+            self.cli(raw, "--sha256", pin, "--receipt")
+            self.cli(raw, "--receipt", "private")
+            self.audit_cli(plan, receipt(plan), pin=digest("different"))
+            plan["approval"]["approved"] = False
+            self.audit_cli(plan, receipt(plan))
+        self.audit_cli(v2("observation"), receipt(v2("observation")))
+
+    def test_incomplete_ambiguous_or_late_receipt_is_not_pre_start(self):
+        plan = v2()
+        good = receipt(plan)
+        for key in good:
+            with self.subTest(missing=key):
+                bad = good.copy()
+                del bad[key]
+                self.audit_cli(plan, bad)
+        for change in ({"batch": "other"}, {"reviewed_sha256": digest("different")},
+                       {"independent": 1}, {"independent": False}, {"reviewer_ref": "unknown"},
+                       {"freeze_ref": "private path"}, {"dispatch_ref": good["freeze_ref"]},
+                       {"frozen_at": -1}, {"frozen_at": 1}, {"frozen_at": 2},
+                       {"frozen_at": False}, {"first_dispatch_at": None},
+                       {"first_dispatch_at": True}, {"first_dispatch_at": 1.0},
+                       {"first_dispatch_at": "2"}, {"extra": "private"}):
+            with self.subTest(change=change):
+                self.audit_cli(plan, dict(good, **change))
+        for invalid in (None, b'\xff', b'{"private":', [], b'{"frozen_at":2,' +
+                        json.dumps(good).encode()[1:]):
+            self.audit_cli(plan, invalid)
+
+    def test_assertion_delta_compares_ids_not_just_counts(self):
+        before = example()["cases"][0]
+        after = example()["cases"][0]
+        rows = after["assertions"]
+        rows["gates"].reverse()
+        self.assertEqual(preflight.assertion_delta(before, after),
+                         {"added": [], "removed": [], "changed": []})
+        rows["claims"][0]["id"] = "corrected"
+        rows["invocation"][0]["oracle_ref"] = "load-v2"
+        rows["gates"][0]["kind"] = "require"
+        rows["gates"][1]["when"] = "new-path"
+        rows["gates"].append(rows["invocation"].pop())
+        self.assertEqual(preflight.assertion_delta(before, after),
+                         {"added": ["corrected"], "removed": ["receipt"],
+                          "changed": ["entry", "inspect", "no-other-edits", "no-workers"]})
+        rows["claims"][0]["id"] = "entry"
+        with self.assertRaises(preflight.Denied):
+            preflight.assertion_delta(before, after)
 
 
 if __name__ == "__main__":
