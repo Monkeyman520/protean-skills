@@ -18,6 +18,8 @@ When test files are read-only, judge [runtime coverage and lasting safeguards](t
 
 For core delivery, use a separate implementer. Assign Review and Check to distinct fresh read-only workers, independent of the writer. They may run together against the same snapshot. A non-writing coordinator may verify; for high-risk changes use a separate independent verifier. Changing roles in one context is not independence.
 
+Pin the [actual baseline](execution.md) before edits. Supply both independent gates with the [comparison evidence](quality.md), not the writer's summary. Confirm access; a later verifier cannot stand in for a missing independent judgment.
+
 ## Invoke real Skills
 
 Resolve each authorized named child from its trusted source. Bind its definition and version to the actual work:

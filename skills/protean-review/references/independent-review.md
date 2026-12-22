@@ -3,7 +3,7 @@
 Choose the least costly strategy meeting the requested assurance. Context, model, and concurrency are different properties; state what actually happened.
 
 - **Self:** inspect in the current context only where permitted. A second reading or role change never satisfies an independent gate.
-- **Independent:** give a fresh reviewer the original request, approved constraints, relevant standards, baseline, and actual snapshot. Do not substitute the author's summary for the source.
+- **Independent:** compare the actual result with the baseline or exact diff, original request, constraints, relevant standards and test observations. Report inaccessible evidence; the author's summary is not a substitute.
 - **Parallel:** split independent lenses or areas across fresh reviewers, then check interactions separately. Parallel execution is not itself cross-model review.
 - **Cross-model:** use distinct approved models only with authority for the specific code, data, and providers. Minimize disclosed material. Never assume another model or human decision is available.
 - **Auto:** for a core delivery gate, require a fresh read-only reviewer distinct from the writer and intent checker. For other bounded assessments self-review can suffice unless impact, uncertainty or an explicit gate requires stronger isolation. Never widen permissions.

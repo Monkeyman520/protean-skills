@@ -25,7 +25,7 @@ One coordinator owns identity, authority, dispatch, budget, evidence and progres
 
 If an interrupted writer may be live, retain its handle and locks. Check permitted evidence of liveness and effects first. If unresolved, report the blocker and stop without redispatch. Follow [recovery](references/recovery.md) before resuming writes. Recheck deferred conditions and authority.
 
-Inspect relevant files including untracked work and the environment. Before writing, capture Git worktree, branch, HEAD, index and local changes where permitted. Protect existing selections; paths do not prove ownership.
+Inspect relevant files, untracked work and environment. Pin the actual pre-write state even without Git. Where permitted capture worktree, branch, HEAD, index and local changes. Protect existing selections; paths do not prove ownership.
 
 Apply [orchestration integrity](../_shared/references/orchestration.md) before dispatch. For even one core change or uncertain impact, confirm the route, separate writer, independent checks and verdict owner before edits. A brief approach suffices for clear work. Assign one bounded unit to `protean-implement` unless covered by a selected workflow or wave. Direct execution is only for confirmed non-core edits or explicit scoped waivers; retain unwaived gates.
 
@@ -49,7 +49,7 @@ Keep progress in context. Only the coordinator updates shared records. When auth
 
 # Verification
 
-Inspect actual changes and evidence, not claims. Recheck affected integration after edits. Release dependents only after verified in-scope results and required gates pass. Run requested final checks on the integrated version.
+Inspect changes and proof, not claims. Give both independent reviewers the original scope, baseline or exact diff, integrated result and test evidence via accessible read-only bindings. Refresh affected proof after edits. Release dependents only after required gates and scope checks pass. Run requested final checks on the integrated version.
 
 For core delivery, require applicable `protean-test` evidence, then `protean-review` for risks and `protean-check` for intent by two distinct fresh read-only workers. Use `protean-verify` as a non-writing owner or assign a separate verifier for high risk. Reuse equivalent current evidence once; return parent-owned obligations without claiming whole delivery.
 
