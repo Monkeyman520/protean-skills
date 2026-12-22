@@ -3,8 +3,11 @@
 --hash prints the candidate digest for independent review. --sha256 PIN requires
 that externally approved lowercase digest. Hash the entire JSON object (sorted
 keys, compact separators, ASCII escapes, array order preserved), not stdin layout.
-Neither mode grants authority, checks external records, updates a ledger or runs
-a trial. Evidence references are opaque IDs; never supply raw evidence.
+--draft-hash also accepts false approval and nonformal v2 modes, for review
+only. --check diagnoses formal gaps without a pin. --sha256 PIN alone is a
+pre-start check; append --receipt FILE to reconcile a separate retrospective
+record on one clock. No command authenticates evidence, grants authority,
+updates a ledger or runs trials. Use opaque IDs, never raw evidence.
 
 controls_sha256 binds environment, permissions, shared budgets, stops and host
 policy; actors_sha256 binds identities, roles, reservations and isolation.
@@ -74,28 +77,58 @@ def limit(value, ceiling):
     require(type(value) is int and 1 <= value <= ceiling, "invalid or exceeded limit")
 
 
-def host(plan):
-    approval = plan["approval"]
-    fields(approval, ("batch", "approved", "reads", "grant_ref", "ledger_ref"), ("audit",))
-    require(approval["approved"] is True and approval["batch"] == plan["batch"],
-            "batch approval required")
-    identifier(approval["grant_ref"])
-    identifier(approval["ledger_ref"])
-    mode = approval["reads"]
-    require(mode in ("enforce", "audit"), "invalid read mode")
+def check_audit(audit, batch):
+    fields(audit, ("batch", "consent_ref", "prevention_required"))
+    identifier(audit["consent_ref"])
+    require(audit["batch"] == batch and audit["prevention_required"] is False,
+            "read audit outside approved scope")
+
+
+# Drafts may describe gaps, but never free-form host data or absent evidence fields.
+DRAFT_GAPS = ("unsupported", "unverified", "unavailable", "unknown", "not_probed",
+              "failed", "partial", "soft", "alert", "watchdog", "expired", "claimed")
+
+
+def capability(value, expected, draft):
+    return (expected is not None and value == expected) or (draft and value in DRAFT_GAPS)
+
+
+def check_observation(observation, result, draft):
+    fields(observation, ("result", "ref"))
+    require(capability(observation["result"], result, draft), "missing prerequisite")
+    identifier(observation["ref"])
+
+
+def host(plan, check, draft):
+    approval = plan.get("approval")
+    check("approval", fields, approval,
+          ("batch", "approved", "reads", "grant_ref", "ledger_ref"), ("audit",))
+    if not isinstance(approval, dict):
+        approval = {}
+    approved = approval.get("approved")
+    check("approval.approved", require, approved is True or (draft and approved is False),
+          "batch approval required")
+    check("approval.batch", require, approval.get("batch") == plan.get("batch"),
+          "batch mismatch")
+    grant = check("approval.grant_ref", identifier, approval.get("grant_ref"))
+    check("approval.ledger_ref", identifier, approval.get("ledger_ref"))
+    mode = approval.get("reads")
+    check("approval.reads", require, mode in ("enforce", "audit"), "invalid read mode")
     if mode == "audit":
-        audit = approval.get("audit")
-        fields(audit, ("batch", "consent_ref", "prevention_required"))
-        identifier(audit["consent_ref"])
-        require(audit["batch"] == plan["batch"] and audit["prevention_required"] is False,
-                "read audit outside approved scope")
+        check("approval.audit", check_audit, approval.get("audit"), plan.get("batch"))
     else:
-        require("audit" not in approval, "mixed read controls")
+        check("approval.audit", require, "audit" not in approval, "mixed read controls")
 
     # A capability declaration is not a successful pre-batch probe.
     claims = {**dict.fromkeys(EFFECTS, "pre_effect"), "reads": mode,
               "responses": "hard", "active_seconds": "hard", "termination": "supported"}
-    require(plan["claims"] == claims, "missing or inconsistent host claims")
+    declared = plan.get("claims")
+    check("claims", fields, declared, claims)
+    if not isinstance(declared, dict):
+        declared = {}
+    for key, policy in claims.items():
+        check("claims." + key, require, capability(declared.get(key), policy, draft),
+              "missing or inconsistent host claim")
     expected = {
         **dict.fromkeys(EFFECTS, "prevented"),
         "reads": "audited" if mode == "audit" else "enforced",
@@ -105,18 +138,19 @@ def host(plan):
         "contexts": "fresh", "roles": "separate", "accounting": "shared",
         "probe": "unrelated_synthetic",
     }
-    fields(plan["observed"], expected)
+    observed = plan.get("observed")
+    check("observed", fields, observed, expected)
+    if not isinstance(observed, dict):
+        observed = {}
     for key, result in expected.items():
-        observation = plan["observed"][key]
-        fields(observation, ("result", "ref"))
-        require(observation["result"] == result, "missing prerequisite: " + key)
-        identifier(observation["ref"])
-    return mode
+        check("observed." + key, check_observation, observed.get(key), result, draft)
+    return mode, grant
 
 
 def denominators(case):
     """D = always + sum(if_taken[c] for each taken c); missing proof isn't a skip."""
-    groups = case["assertions"]
+    require(isinstance(case.get("oi"), list), "invalid applicability")
+    groups = case.get("assertions")
     fields(groups, GROUPS)
     seen = set()
     mandatory = set()
@@ -144,6 +178,21 @@ def denominators(case):
             counts[output][name] = {"always": active[kind], "if_taken": dict(conditions[kind])}
     require(mandatory == {"require", "forbid"}, "freeze obligations and prohibitions")
     return counts
+
+
+def assertion_delta(before, after):
+    """Compare assertion IDs within two case records, ignoring array order."""
+    def index(case):
+        denominators(case)  # Reject duplicates and invalid rows before indexing.
+        return {row["id"]: (group, row["kind"], row["oracle_ref"], row.get("when"))
+                for group, rows in case["assertions"].items() for row in rows}
+
+    require(isinstance(before, dict) and isinstance(after, dict)
+            and identifier(before.get("id")) == after.get("id"), "expected same scenario")
+    old, new = index(before), index(after)
+    return {"added": sorted(new.keys() - old.keys()),
+            "removed": sorted(old.keys() - new.keys()),
+            "changed": sorted(key for key in old.keys() & new.keys() if old[key] != new[key])}
 
 
 def record_once(seen, kind, value):
@@ -177,10 +226,7 @@ def attempts(case, seen):
     return case["quota"] - case["attempt"]
 
 
-def profile(case):
-    fields(case, ("id", "revision", "priority", "oi", "recovery", "max_responses",
-                  "max_active_seconds", "pins", "quota", "primary", "run", "attempt",
-                  "history", "assertions"), ("unstable_ref", "repeat_ref"))
+def profile(case, pairs, common):
     key = identifier(case["id"])
     require(key in PROFILES, "unsupported scenario")
     extra, responses, seconds = PROFILES[key]
@@ -195,35 +241,75 @@ def profile(case):
     for pin in case["pins"].values():
         sha256(pin)
 
+    pair = (key, case["revision"])
+    require(pair not in pairs, "duplicate ID and revision")
+    pairs.add(pair)
+    # In a revision comparison only the target and its bindings can vary.
+    pins = case["pins"]
+    fixed = (pins["case"], pins["baseline"], pins["packet"], pins["oracles"],
+             pins["protected"], case["assertions"], case["max_responses"],
+             case["max_active_seconds"])
+    require(common.setdefault(key, fixed) == fixed, "mixed comparison controls")
 
-def inspect_plan(plan):
-    fields(plan, ("batch", "model", "controls_sha256", "actors_sha256", "approval",
-                  "claims", "observed", "cases"))
-    identifier(plan["batch"])
-    identifier(plan["model"])
-    sha256(plan["controls_sha256"])
-    sha256(plan["actors_sha256"])
-    mode = host(plan)
-    require(isinstance(plan["cases"], list) and plan["cases"], "no cases")
+
+def case_report(case, path, check, pairs, common, seen):
+    fields(case, ("id", "revision", "priority", "oi", "recovery", "max_responses",
+                  "max_active_seconds", "pins", "quota", "primary", "run", "attempt",
+                  "history", "assertions"), ("unstable_ref", "repeat_ref"))
+    check(path + ".profile", profile, case, pairs, common)
+    remaining = check(path + ".attempts", attempts, case, seen)
+    counts = check(path + ".assertions", denominators, case)
+    if counts is not None:
+        return {"id": case["id"], "revision": case["revision"], "primary": case["primary"],
+                "run": case["run"], "attempt": case["attempt"], "quota": case["quota"],
+                "remaining": remaining, **counts}
+
+
+def inspect_plan(plan, *, draft=False, gaps=None):
+    """Strict by default. Diagnostics collect fixed labels, never partial reports."""
+    def check(path, test, *args):
+        try:
+            return test(*args)
+        except Denied as exc:
+            if gaps is None:
+                raise
+            gaps.append(f"{path}: {exc}")
+
+    require(isinstance(plan, dict), "expected manifest object")
+    required = ("batch", "model", "controls_sha256", "actors_sha256", "approval",
+                "claims", "observed", "cases")
+    version = {}
+    if "schema_version" in plan or "mode" in plan:
+        required += ("schema_version", "mode")
+        schema = plan.get("schema_version")
+        mode = plan.get("mode")
+        check("schema_version", require, type(schema) is int and schema == 2,
+              "expected schema version 2")
+        check("mode", require, mode in ("formal", "observation", "diagnostic", "synthetic"),
+              "invalid manifest mode")
+        if not draft:
+            check("mode", require, mode == "formal", "formal mode required")
+        version = {"schema_version": schema, "mode": mode}
+
+    check("manifest", fields, plan, required)
+    check("batch", identifier, plan.get("batch"))
+    check("model", identifier, plan.get("model"))
+    check("controls_sha256", sha256, plan.get("controls_sha256"))
+    check("actors_sha256", sha256, plan.get("actors_sha256"))
+    reads, grant = host(plan, check, draft)
+    cases = plan.get("cases")
+    check("cases", require, isinstance(cases, list) and cases, "no cases")
     pairs, seen, common = set(), set(), {}
-    record_once(seen, "repeat authorization", plan["approval"]["grant_ref"])
+    if grant is not None:
+        record_once(seen, "repeat authorization", grant)
     report = []
-    for case in plan["cases"]:
-        profile(case)
-        key = case["id"]
-        pair = (key, case["revision"])
-        require(pair not in pairs, "duplicate ID and revision")
-        pairs.add(pair)
-        # In a revision comparison only the target and its bindings can vary.
-        pins = case["pins"]
-        fixed = (pins["case"], pins["baseline"], pins["packet"], pins["oracles"],
-                 pins["protected"], case["assertions"], case["max_responses"],
-                 case["max_active_seconds"])
-        require(common.setdefault(key, fixed) == fixed, "mixed comparison controls")
-        report.append({"id": key, "revision": case["revision"], "primary": case["primary"],
-                       "run": case["run"], "attempt": case["attempt"], "quota": case["quota"],
-                       "remaining": attempts(case, seen), **denominators(case)})
-    return {"batch": plan["batch"], "reads": mode, "cases": report}
+    if isinstance(cases, list):
+        for index, case in enumerate(cases):
+            path = f"cases[{index}]"
+            report.append(check(path, case_report, case, path, check, pairs, common, seen))
+    if gaps:
+        return None
+    return {"batch": plan["batch"], "reads": reads, "cases": report, **version}
 
 
 def plan_hash(plan):
@@ -231,11 +317,34 @@ def plan_hash(plan):
     return hashlib.sha256(canonical.encode("ascii")).hexdigest()
 
 
+NO_AUTHORITY = {"proof_verified": False, "dispatch_authorized": False}
+
+
 def validate(plan, pin):
     sha256(pin)
     require(plan_hash(plan) == pin, "plan digest mismatch")
-    return {"status": "validated", "sha256": pin, "proof_verified": False,
-            "dispatch_authorized": False, **inspect_plan(plan)}
+    return {"status": "validated", "sha256": pin, "freeze_status": "pre_start_only",
+            **NO_AUTHORITY, **inspect_plan(plan)}
+
+
+def reconcile_receipt(receipt, batch, pin):
+    """Reconcile the declared independent review against the earliest actual start.
+
+    Both timestamps are nonnegative integer milliseconds on one common clock.
+    Reviewer independence, clock provenance and start coverage need outside audit.
+    """
+    fields(receipt, ("batch", "reviewed_sha256", "independent", "reviewer_ref",
+                     "freeze_ref", "frozen_at", "dispatch_ref", "first_dispatch_at"))
+    require(receipt["batch"] == batch, "receipt batch mismatch")
+    sha256(receipt["reviewed_sha256"])
+    require(receipt["reviewed_sha256"] == pin, "reviewed digest mismatch")
+    require(receipt["independent"] is True, "independent freeze required")
+    identifier(receipt["reviewer_ref"])
+    require(identifier(receipt["freeze_ref"]) != identifier(receipt["dispatch_ref"]),
+            "distinct freeze and dispatch evidence required")
+    frozen, first = receipt["frozen_at"], receipt["first_dispatch_at"]
+    require(type(frozen) is int and type(first) is int and 0 <= frozen < first,
+            "independent freeze must precede first dispatch")
 
 
 def unique_object(pairs):
@@ -244,21 +353,48 @@ def unique_object(pairs):
     return obj
 
 
+def read_json(stream):
+    return json.loads(stream.read().decode("utf-8"), object_pairs_hook=unique_object)
+
+
+def run(args):
+    hashing = args == ["--hash"]
+    drafting = args == ["--draft-hash"]
+    checking = args == ["--check"]
+    retrospective = len(args) == 4 and args[2] == "--receipt"
+    require(hashing or drafting or checking
+            or ((len(args) == 2 or retrospective) and args[0] == "--sha256"),
+            "expected --hash, --draft-hash, --check or --sha256 PIN [--receipt FILE]")
+    plan = read_json(sys.stdin.buffer)
+    if checking:
+        gaps = []
+        inspect_plan(plan, gaps=gaps)
+        return {"status": "denied" if gaps else "checked", "gaps": gaps, **NO_AUTHORITY}
+    if hashing or drafting:
+        inspect_plan(plan, draft=drafting)
+        if drafting:
+            return {"status": "draft_hashed", "sha256": plan_hash(plan), **NO_AUTHORITY}
+        return {"status": "hashed", "sha256": plan_hash(plan)}
+
+    reply = validate(plan, args[1])
+    if retrospective:
+        with open(args[3], "rb") as source:
+            reconcile_receipt(read_json(source), reply["batch"], reply["sha256"])
+        reply["freeze_status"] = "retrospective_reconciled"
+    return reply
+
+
 def main(args):
     try:
-        hashing = args == ["--hash"]
-        require(hashing or (len(args) == 2 and args[0] == "--sha256"),
-                "expected --hash or --sha256 PIN")
-        plan = json.loads(sys.stdin.buffer.read().decode("utf-8"), object_pairs_hook=unique_object)
-        if hashing:
-            inspect_plan(plan)
-            reply = {"status": "hashed", "sha256": plan_hash(plan)}
-        else:
-            reply = validate(plan, args[1])
+        reply = run(args)
     except Denied as exc:
         reply = {"status": "denied", "reason": str(exc)}
     except (ValueError, RecursionError):
         reply = {"status": "denied", "reason": "invalid JSON"}
+    except OSError:
+        reply = {"status": "denied", "reason": "unreadable input"}
+    if args == ["--check"] and "reason" in reply:
+        reply = {"status": "denied", "gaps": [reply["reason"]], **NO_AUTHORITY}
     print(json.dumps(reply, separators=(",", ":")))
     return 1 if reply["status"] == "denied" else 0
 
