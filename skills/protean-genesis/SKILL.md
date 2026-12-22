@@ -30,7 +30,7 @@ Use permitted facts about behavior, contracts, local edits and available checks.
 
 Apply [orchestration integrity](../_shared/references/orchestration.md) and [routing](references/routing.md). Before core edits, including uncertain impact, secure the route, separate implementer and independent gate owners. Only an explicit user waiver removes its specified obligation. Block if required capabilities are missing.
 
-Carry the goal, snapshot, permissions, exclusions, route, gate owners, independence, evidence and remaining limits across planning, model changes and handoffs. Revalidate before resuming. Load and follow each selected definition or verify real native or delegated execution; never simulate a child.
+Carry the goal, snapshot, permissions, exclusions, route, gate owners, independence, evidence and remaining limits across planning, model changes and handoffs. Revalidate before resuming. Load and follow inline definitions. For delegated or native steps verify real binding and execution instead of preloading every child; never simulate a call.
 
 - Unsettled requirements: use `protean-refine` only for consequential gaps.
 - Breakthrough design: ask `protean-wish` for a proposal before choosing the method. Do not preload past recommendations when independent reasoning matters.
@@ -45,7 +45,7 @@ Share [execution limits](../_shared/references/execution.md) across children and
 
 For delivery, require applicable `protean-test` evidence, `protean-review` for engineering risk and `protean-check` for intent and exclusions. For core changes assign the latter two to distinct fresh read-only workers on the same snapshot. Reuse equivalent current proof, not summaries. Diagnose before authorized repair and refresh affected checks.
 
-Use `protean-verify` on the integrated version before claiming completion. For core delivery the verdict owner must not have written the change; use a separate independent verifier for high risk. Return gaps rather than repeating a failed route.
+Use `protean-verify` once on the integrated result. For ordinary core delivery default to the eligible non-writing coordinator inline. Require a separate independent verifier for high risk or conflicts. Return gaps rather than repeating a failed route.
 
 ## Outputs
 
