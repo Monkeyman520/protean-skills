@@ -26,9 +26,9 @@ Reuse valid tasks. Map clear outcomes directly to deliverables. Keep coupled wor
 
 Keep continuing IDs and retired history. Start at `T0001` if none exist. Allocate new and replacement IDs above the highest ever used. Never recycle or renumber for execution order.
 
-State shared context once. Give each task its source, goal, limits, inputs, output, write targets, shared resources, acceptance and check. Justify each edge: `depends_on` gates starting; `verification_requires` gates acceptance. Treat shared writers and resources as conflicts, not automatic dependencies.
+State shared context once. Preserve each task’s source, goal, limits, inputs, output, write targets, shared resources, acceptance and check without requiring separate fields. Justify each edge: `depends_on` gates starting; `verification_requires` gates acceptance. Treat shared writers and resources as conflicts, not automatic dependencies.
 
-Skip optional reading for routine inline tasks. Use the [task template](assets/task-template.md) only for formal handoffs. Consult [decomposition](references/decomposition.md) only for boundary conflicts, material revisions or complex migrations (expand, migrate, then contract).
+For routine inline tasks, use compact rows or bullets and skip optional reading. Omit empty fields and never invent paths. Use the [task template](assets/task-template.md) only for formal handoffs. Consult [decomposition](references/decomposition.md) only for boundary conflicts, material revisions or complex migrations (expand, migrate, then contract).
 
 # Verification
 
