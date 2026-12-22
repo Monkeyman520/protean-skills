@@ -244,11 +244,12 @@ def profile(case, pairs, common):
     pair = (key, case["revision"])
     require(pair not in pairs, "duplicate ID and revision")
     pairs.add(pair)
-    # In a revision comparison only the target and its bindings can vary.
+    # Match the authorized ceiling, not the history or remaining attempts
+    # specific to each target revision.
     pins = case["pins"]
     fixed = (pins["case"], pins["baseline"], pins["packet"], pins["oracles"],
              pins["protected"], case["assertions"], case["max_responses"],
-             case["max_active_seconds"])
+             case["max_active_seconds"], case["quota"])
     require(common.setdefault(key, fixed) == fixed, "mixed comparison controls")
 
 
