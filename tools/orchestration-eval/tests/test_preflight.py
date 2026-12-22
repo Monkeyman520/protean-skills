@@ -214,6 +214,19 @@ class PreflightTests(unittest.TestCase):
             mutate(plan["cases"][0])
             self.reject(plan)
 
+    def test_comparison_shares_quota_not_history(self):
+        plan = repeat(2, critical=True)
+        other = example()["cases"][0]
+        other.update(id="OR05", priority="critical", max_responses=25, max_active_seconds=300,
+                     primary="other", run="other", revision=digest("other"))
+        plan["cases"].append(other)
+        self.reject(plan)
+        diagnosis = self.cli(json.dumps(plan).encode(), "--check")
+        self.assertTrue(any("mixed comparison controls" in g for g in diagnosis["gaps"]))
+        other["quota"] = 3
+        results = preflight.validate(plan, preflight.plan_hash(plan))["cases"]
+        self.assertEqual([r["remaining"] for r in results], [1, 2])
+
     def test_comparison_does_not_reset_quota(self):
         plan = example()
         other = example()["cases"][0]
