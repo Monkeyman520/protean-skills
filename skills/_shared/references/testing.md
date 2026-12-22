@@ -15,6 +15,10 @@ Trace each material expectation to its source, task, case, and observations wher
 
 Record target and relevant dirty changes, selection, environment, exact safe-to-share invocation or manual steps, attempts, observations, omissions, and artifact locations. Compare revision, working content, data, configuration, and coverage before reusing evidence. After edits or integration, recheck affected claims; never silently substitute an earlier run.
 
+Read-only test assets limit edits, not the required assurance. If execution is authorized, the existing suite plus reproducible, non-mutating probes on the integrated version can satisfy runtime coverage, even at high risk. Check relevant boundaries, failure paths and protected behavior. Link the exact safe invocation, inputs, selected assertions, expected and observed outputs, exit and version. Missing proof is not a pass.
+
+Report any lack of new lasting regression coverage separately. It is not a blocker by itself unless persistence is required. If the contract, project, compliance or TDD procedure requires an asset or method that the grant excludes, stop for reconciliation; a probe cannot replace it.
+
 By default return results in context. Only the authorized owner may update the matching `.protean/work/<summary>/test-plan.md` for intent or `verification.md` for actual evidence. Keep executable assets in project test locations. Preserve unrelated text, redact secrets, use project language or else conversation language, and verify saved content. Workers return results instead of editing shared records.
 
 ## Interpret observations
