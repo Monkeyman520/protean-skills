@@ -14,6 +14,8 @@ Before writing, establish the approach, acceptance criteria, route, owners, requ
 
 For core delivery, require implementation, applicable tests, engineering Review and intent Check, then Verify on the integrated result. Explain any genuinely inapplicable test; unavailable testing is not inapplicable. Keep stricter procedures such as TDD ordering and human approvals. Nested steps return their evidence and outstanding obligations to one coordinator, not another copy of the pipeline.
 
+When test files are read-only, judge [runtime coverage and lasting safeguards](testing.md) separately. Sufficient authorized suite and probe evidence can establish current behavior; it cannot waive a required asset, method or independent gate.
+
 For core delivery, use a separate implementer. Assign Review and Check to distinct fresh read-only workers, independent of the writer. They may run together against the same snapshot. A non-writing coordinator may verify; for high-risk changes use a separate independent verifier. Changing roles in one context is not independence.
 
 ## Invoke real Skills

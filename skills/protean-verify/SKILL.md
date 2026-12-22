@@ -32,7 +32,7 @@ Reconcile open findings, original failure triggers and required independence. A 
 
 # Verification
 
-Use the [completion gates](references/completion-gates.md) for this scope. Separate worker results cannot prove integration or overall completion. Respect holds and preserve all known failures. Stop at the endpoint, an authority boundary or the effort limit.
+Apply the [completion gates](references/completion-gates.md). Separate runtime proof from required lasting regression assets. Neither file changes nor separate worker results prove integrated completion. Respect holds and preserve known failures. Stop at the endpoint, authority boundary or effort limit.
 
 Return one status: `cancelled` after confirmed cancellation, `waiting` for a required decision, `failed` for a demonstrated failure, `blocked` for a missing prerequisite or `unverified` for insufficient evidence. Use `passed` only when current evidence supports all active obligations, required decisions are complete and no blocker remains.
 
