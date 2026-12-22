@@ -28,6 +28,8 @@ Apply [orchestration integrity](orchestration.md) before routing. Across plannin
 
 Include identity, attempt, workspace, active locks, and owner for concurrent or resumed work. Return actual effects and missing proof, not a copy of the entire conversation.
 
+For change gates, pin the actual pre-write state, including local work and absent targets, before releasing a writer. Use trusted read-only references or an authorized in-memory snapshot even without Git; do not infer permission to persist data. If the required comparison cannot be preserved, stop before writing.
+
 Before resuming, reconcile the current grant, snapshot, prior effects, live owners and remaining limits against the contract. A plan does not authorize execution. Recover missing obligations from trusted sources or pause the affected branch. Keep invocation methods, skips and waivers outside result and scheduler fields.
 
 ## Three separate signals

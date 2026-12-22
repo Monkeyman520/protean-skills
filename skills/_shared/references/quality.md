@@ -6,6 +6,8 @@ Keep five decisions separate: what caused the symptom, what risks the change int
 
 Carry the task, wave, or run identity, source of expectations, baseline and target (including local edits), exclusions, required coverage, permitted effects, independence, and remaining limits. Respect the caller's endpoint. Do not infer writes, execution, delegation, credentials, external disclosure, or publication from available tools or saved instructions. Never restore an excluded check under a different name.
 
+For independent change assessments, give each reviewer the original task and exclusions, the pre-write baseline or a trustworthy exact diff against it, the same integrated result and relevant test observations. Include additions, deletions and protected scope. Prefer accessible versioned pointers to duplicate content; disclose only permitted material. If comparison evidence is incomplete, identify the affected claims; do not infer compliance from the final file alone.
+
 Use project or agent tools only within authority. Inspect side effects first. Respect gates and the shared budget; stop on exhaustion, unsafe effects, or two consecutive attempts without progress. Do not reset counters, retry uncertain effects, or start a second coordinator. See [execution conventions](execution.md) for worker and scheduler boundaries.
 
 ## Findings
