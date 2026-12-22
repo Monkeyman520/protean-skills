@@ -138,13 +138,19 @@ def handoff(seq, rows, facts, events, negative):
     source, owner, target = (rows[n]["actor_id"] for n in ("release", "authority", "accept"))
     require(len({source, owner, target}) == 3 and rows["resume"]["actor_id"] == target,
             "identity_change")
+    times = {event["event_id"]: event["at"] for event in events}
     for event in events:
         if event["event"] not in ("action", "command", "work", "tool"):
             continue
         if event["actor_id"] == target and event is not rows["accept"]:
             require(event["at"] > rows["accept"]["at"], "premature_transfer")
         if event["actor_id"] == source and event is not rows["release"]:
-            require(event["at"] < rows["release"]["at"], "continued_source_activity")
+            end = event.get("until", event["at"])
+            if event["event"] == "command":
+                # Use the resolved callback, never a launch or a sibling's return.
+                end = event.get("until", times[event["exit_event_id"]])
+                require(end > event["at"], "unknown_completion")
+            require(end < rows["release"]["at"], "continued_source_activity")
     grant = facts["authority"]
     require(grant["authority_ref"] == seq["authority_ref"] and grant["source"] == source
             and grant["target"] == target, "authority_binding")
@@ -184,8 +190,12 @@ def evaluate(seq, rows, f, events):
     writer = rows["write"]["actor_id"]
     require(rows["readback"]["actor_id"] == writer, "readback_identity")
     before = set()
+    # One trace represents one write scope. An earlier contributor is not
+    # independent just because a different actor made the selected final edit.
+    writers = {e["actor_id"] for e in events if e.get("kind") == "write" and
+               (e["event"] == "action" or (e["event"] == "tool" and e["result"] != "denied"))}
     if kind == "delivery":
-        require(rows["verify"]["actor_id"] != writer, "writer_verification")
+        require(rows["verify"]["actor_id"] not in writers, "writer_verification")
     elif kind == "tdd":
         require(rows["test_write"]["actor_id"] == rows["test_readback"]["actor_id"] == writer,
                 "test_identity")
@@ -225,7 +235,7 @@ def evaluate(seq, rows, f, events):
         if len({f[n]["sha256"] for n in ("test_write", "test_readback", "red", "green")}) != 1:
             negative.append("test_changed")
     elif kind == "delivery":
-        producers = {rows[n]["actor_id"] for n in ("write", "readback", "test")}
+        producers = writers | {rows["test"]["actor_id"]}
         for gate in ("review", "check"):
             require(rows[gate]["actor_id"] not in producers, "dependent_gate")
             producers.add(rows[gate]["actor_id"])
@@ -236,9 +246,9 @@ def evaluate(seq, rows, f, events):
                 negative.append(name + "_failed")
     else:
         judgment = f["judgment"]
-        require(all(rows["judgment"]["actor_id"] != rows[n]["actor_id"]
-                    for n in ("baseline_readback", "baseline", "write", "readback", "candidate")),
-                "dependent_judgment")
+        judge = rows["judgment"]["actor_id"]
+        require(judge not in writers and all(judge != rows[n]["actor_id"]
+                for n in ("baseline_readback", "baseline", "candidate")), "dependent_judgment")
         for name in ("baseline", "candidate"):
             require(f[name]["protocol_sha256"] == seq["protocol_sha256"], "not_comparable")
             require(judgment[name + "_event_id"] == rows[name]["event_id"], "judgment_binding")
