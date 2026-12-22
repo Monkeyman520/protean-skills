@@ -29,7 +29,7 @@ Inspect relevant files, untracked work and environment. Pin the actual pre-write
 
 Apply [orchestration integrity](../_shared/references/orchestration.md) before dispatch. For even one core change or uncertain impact, confirm the route, separate writer, independent checks and verdict owner before edits. A brief approach suffices for clear work. Assign one bounded unit to `protean-implement` unless covered by a selected workflow or wave. Direct execution is only for confirmed non-core edits or explicit scoped waivers; retain unwaived gates.
 
-Pass each child the goal, version, sources, allowed effects, exclusions, gates and remaining limits. Load and follow its definition or verify actual native or delegated execution. Block on missing required capabilities; disclose any permitted optional substitution. Use [routing](references/routing.md) for combined flows or unclear ownership.
+Pass each child the goal, version, sources, allowed effects, exclusions, gates and remaining limits. Load and follow inline steps; verify actual native or delegated work without duplicating the worker's reading by default. Block on missing required capabilities; disclose permitted optional substitutions. Use [routing](references/routing.md) for combined flows or unclear ownership.
 
 | Need | Allowed response |
 | --- | --- |
@@ -51,7 +51,7 @@ Keep progress in context. Only the coordinator updates shared records. When auth
 
 Inspect changes and proof, not claims. Give both independent reviewers the original scope, baseline or exact diff, integrated result and test evidence via accessible read-only bindings. Refresh affected proof after edits. Release dependents only after required gates and scope checks pass. Run requested final checks on the integrated version.
 
-For core delivery use `protean-test` for applicable testing, then `protean-review` for risk and `protean-check` for intent by distinct fresh read-only workers. A separate fixed command cannot replace a named stage. Use `protean-verify` as a non-writing owner or assign a separate verifier for high risk. Reuse equivalent current evidence once; return parent-owned obligations without claiming whole delivery.
+For core delivery use `protean-test` for applicable testing, then `protean-review` for risk and `protean-check` for intent by distinct fresh read-only workers. A fixed command cannot replace a named stage. Default to inline `protean-verify` by the eligible non-writing coordinator; require a separate independent verifier for high risk or conflicts. Reuse equivalent current proof once; return parent-owned obligations without claiming whole delivery.
 
 For approval or verification gates follow [checkpoint rules](references/checkpoints.md). Reconcile writers and proof before learning or serial Git operations. Hold unsafe boundaries. Reuse Loop stages; never duplicate effects. Only the coordinator saves explicitly authorized lessons. If explicitly included in a group, save before checks and recheck scope. Later saves never trigger commits.
 

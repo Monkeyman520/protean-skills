@@ -16,7 +16,7 @@ For core delivery, require implementation, applicable tests, engineering Review 
 
 When test files are read-only, judge [runtime coverage and lasting safeguards](testing.md) separately. Sufficient authorized suite and probe evidence can establish current behavior; it cannot waive a required asset, method or independent gate.
 
-For core delivery, use a separate implementer. Assign Review and Check to distinct fresh read-only workers, independent of the writer. They may run together against the same snapshot. A non-writing coordinator may verify; for high-risk changes use a separate independent verifier. Changing roles in one context is not independence.
+Use a separate implementer for core delivery. Assign Review and Check to distinct fresh read-only workers independent of the writer, optionally in parallel on the same snapshot. For ordinary risk default to inline Verify by the eligible non-writing coordinator. For high risk, conflicts or stricter independence requirements use a separate fresh independent verifier. Changing roles in one context is not independence.
 
 Pin the [actual baseline](execution.md) before edits. Supply both independent gates with the [comparison evidence](quality.md), not the writer's summary. Confirm access; a later verifier cannot stand in for a missing independent judgment.
 
@@ -25,7 +25,7 @@ Pin the [actual baseline](execution.md) before edits. Supply both independent ga
 Resolve each authorized named child from its trusted source. Bind its definition and version to the actual work:
 
 - **inline:** load and follow the definition in this context. Reuse an already loaded identical version.
-- **delegated:** an authorized worker loads and follows it; link the worker and attempt to the returned evidence.
+- **delegated:** confirm source, scope, role and availability before dispatch. The worker loads and follows the definition and necessary references. Verify its binding, attempt and returned evidence. Avoid preloading the same material in the parent unless needed to route safely or resolve a gap.
 - **native:** verify the host invocation, resolved definition and actual result.
 
 Never simulate invocation from a name, description or memory. Reading alone proves no execution. A native call alone proves no isolation. Workers return unmet needs to the owner; they never spawn workers.

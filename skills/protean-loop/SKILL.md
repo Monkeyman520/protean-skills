@@ -26,7 +26,7 @@ Resolve only authorized named children from verified collection sources. No impl
 Apply [orchestration integrity](../_shared/references/orchestration.md) before routing. Own one scope; return others to the parent. Preserve order, exclusions and human gates. For `auto` choose by effect, treating uncertain changes as core:
 
 - `direct`: implement and perform targeted verification only for confirmed non-core work or an explicit route waiver. Keep all unwaived gates.
-- `standard`: separate implementer, applicable tests, distinct independent read-only Review and Check on the same snapshot, then integrated Verify by a non-writer.
+- `standard`: separate implementer, applicable tests, distinct independent read-only Review and Check on the same snapshot, then integrated Verify, normally inline by the eligible non-writing coordinator. Respect stronger independence requirements.
 - `strict`: for high risk including consequential integration or migration, require a separate independent verifier. Diagnose before authorized repair and repeat affected checks.
 - `custom`: never append stages. Before core writes reconcile gaps with the parent contract or pause for an approved revision or explicit scoped waiver. Omission is not a waiver.
 
