@@ -77,6 +77,8 @@ Pin inputs and outputs for the evaluated version, including relevant local diffe
 
 For [orchestration integrity](references/orchestration-integrity.md), freeze the applicable observations and use the [execution trace](templates/execution-trace.md). OR01–OR16 form a proposed smoke subset. Approve expansion to OR17–OR28 and any comparison separately. A package check or a receipt alone never proves execution.
 
+Choose an [evaluation mode](references/orchestration-integrity.md#evaluation-modes) before any launch. Only a qualified `formal` batch can support acceptance or a matched cost grade. A real case started under `observation` still consumes an attempt. Reviewing existing evidence (`diagnostic`) and exercising controls on unrelated material (`synthetic`) are not new trials.
+
 Use the [frozen manifest](templates/orchestration-manifest.md) and optional [offline checks](../tools/orchestration-eval/README.md) to reconcile trial eligibility, observations and fixture differences. They cannot authorize dispatch, enforce limits, prove isolation or replace an independent evaluator.
 
 Prepare assets first. Separately approve a smoke subset of 12 to 16 cases before expanding to standalone coverage, integrated scenarios, resilience and [matched comparisons](templates/comparison.md). Predeclare critical cases and required observations. Stop expansion for shared failures. Use a maximum of three total authorized independent trials per critical or unstable case. Keep platform-specific conclusions scoped to observed platforms.
