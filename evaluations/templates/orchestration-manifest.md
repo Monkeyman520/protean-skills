@@ -9,6 +9,14 @@ Use before dispatch with the [OIE protocol](../references/orchestration-integrit
 3. Freeze each requirement and prohibition below against an observable oracle. Use stable IDs across sides. Link each to its stage, responsible role, snapshot selection rule, order, evidence requirements and the corresponding OI dimensions. Include any required independent comparisons, original scope and protected properties. Do not infer the expected route from the run.
 4. Review and pin the entire canonical JSON digest outside the producer. Any change, even a new oracle or shifted limit, requires a new review and pin. Record the reason and the assertion delta separately. Check the pin and live readiness immediately before dispatch. A manifest hash alone neither authenticates the reviewer nor demonstrates live controls.
 
+## Draft, lock and retrospective reconciliation
+
+For new work use `schema_version: 2` and `mode` from the [mode table](../references/orchestration-integrity.md#evaluation-modes). Keep the unversioned v1 format only for existing artifacts. Do not strip fields to change eligibility. A real dispatch uses a real ledger even under observation; a synthetic profile is a schema example, not a fictitious live grant.
+
+Draft → independent review of IDs, deltas and real controls → approval of scope → final canonical digest reviewed and pinned externally → recheck immediately before launch. Changing `approval.approved`, any actor/selector/package binding or any condition changes the pin. Keep separate proof that the approved roster matches the actual first start. Do not put a digest of a plan inside itself.
+
+After a launch, compare an external receipt to the reviewed plan. Required fields: `batch`, `reviewed_sha256`, `independent: true`, `reviewer_ref`, `freeze_ref`, `frozen_at`, `dispatch_ref`, `first_dispatch_at`. Use different evidence references and nonnegative integer milliseconds on the same proven clock. Require freeze strictly before the earliest accepted launch across all waves. Missing, incomparable, tied or late evidence cannot establish prior freezing. A plan to save the file or a digest created afterwards is insufficient. The [CLI](../../tools/orchestration-eval/README.md#1-preflight) checks consistency only. Independently authenticate the reviewer, timestamps, freeze evidence, start coverage and live permissions.
+
 ## Wire format
 
 Use one UTF-8 JSON object for [preflight](../../tools/orchestration-eval/README.md). A complete, purely synthetic example is `example()` in [the contract tests](../../tools/orchestration-eval/tests/test_preflight.py). Replace **all** synthetic values from independent evidence, never by changing a failing observation into the desired string. Hash raw bytes for files; for a JSON object use sorted keys, compact separators, ASCII escapes and no non-finite numbers. Record the serialization of other inventories with their pins.
