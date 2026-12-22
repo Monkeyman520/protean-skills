@@ -24,12 +24,12 @@ Specify what must happen. Include technical choices only as confirmed constraint
 
 Separate confirmed outcomes and exclusions from assumptions and suggestions. For conflicting sources, draft only agreed behavior, name the conflict and ask for the blocking decision. Do not silently pick a rule.
 
-Describe actors, scope, observable behavior and relevant interfaces. Include supported failures and boundaries. Preserve stable IDs and unrelated content on revision. Use a checklist or Given/When/Then as appropriate. Consult the [template](assets/spec-template.md) only when structure helps.
+Describe actors, scope, observable behavior, relevant interfaces, supported failures and boundaries. Preserve stable IDs and unrelated content on revision. For a short inline spec, give rules and acceptance examples directly. Consult the [template](assets/spec-template.md) only when a structured document is needed.
 
 # Verification
 
 Pair each requirement with an observable pass condition and trace every criterion back to an agreed need or constraint. Flag missing criteria rather than guessing. Report this version’s status even if the budget runs out:
-- `draft`: material gaps or conflicts remain. Return them to the user or coordinator.
+- `draft`: unresolved gaps or conflicts change the requested scope, correctness or ability to verify it. Name those blockers; optional refinements do not block readiness.
 - `ready`: coherent, verifiable and sufficient for planning, not yet approved.
 - `approved`: ready and explicitly accepted by the user in this form. Reassess after substantive edits.
 
