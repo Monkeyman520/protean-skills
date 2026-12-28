@@ -25,15 +25,15 @@ Use current facts and supplied or explicitly authorized history only. Old grants
 
 Separate observation from inferred cause. For an unsupported new claim, report the hypothesis and missing check inline, then stop for that claim before loading stores or templates. Keep one-off deferrals local with reason and reopening condition; revisit only with fresh evidence meeting it.
 
-Check trigger, action, reason, evidence and scope. Use [lesson evaluation](references/lesson-evaluation.md) for borderline claims and [effort guidance](../_shared/references/wish-driven.md) for unclear limits. Stop at the endpoint, sufficient coverage or budget limit. Keep probable or uncertain candidates inline.
+Check trigger, action, reason, evidence and scope; add optional `Applies to` and `Revisit when` anchors when known to enable mechanical drift checks. Use [lesson evaluation](references/lesson-evaluation.md) for borderline claims and [effort guidance](../_shared/references/wish-driven.md) for unclear limits. Stop at the endpoint, sufficient coverage or budget limit. Keep probable or uncertain candidates inline.
 
-For capture or refresh, compare meaning, scope and exceptions. Consult [routing](references/knowledge-routing.md) only for unclear destinations. Respect existing project stores and topic indexes; otherwise use `.protean/lessons.md`. Do not initialize other storage. For refresh, follow the [lifecycle](references/lesson-lifecycle.md); audit only unless exact edits and files are approved. Ask before resolving conflicts, replacing, merging, deleting or reorganizing.
+For capture or refresh, compare meaning, scope and exceptions. Consult [routing](references/knowledge-routing.md) only for unclear destinations. Respect existing project stores and topic indexes; otherwise use `.protean/lessons.md` and keep its top `## Trigger index` synced when present or maintaining a multi-entry store. Do not initialize other storage. For refresh, follow the [lifecycle](references/lesson-lifecycle.md); audit only unless exact edits and files are approved. Ask before resolving conflicts, replacing, merging, deleting or reorganizing.
 
 Before writing, recheck source, ownership and destination. Reject drift, competing writes, traversal, ambiguous roots, collisions and links escaping the project. Preserve history, formatting, encoding and unrelated text. Use project language or else conversation language. Never blindly retry writes.
 
 # Verification
 
-Save only missing, confirmed, reusable guidance at the approved destination. Use the [template](assets/lesson-template.md) only if structure is unclear. Read back the changes and verify files and references. An unverified save is incomplete.
+Save only missing, confirmed, reusable guidance at the approved destination. Use the [template](assets/lesson-template.md) only if structure is unclear. Read back the changes and verify files, references, anchor paths, and trigger index entries when touched. An unverified save is incomplete.
 
 ## Outputs
 

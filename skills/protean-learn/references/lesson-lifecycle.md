@@ -20,6 +20,6 @@ Keep evidence confidence separate from present status:
 - `obsolete`: current evidence establishes that the situation no longer applies.
 - `conflicting`: competing guidance cannot yet be reconciled for the same scope.
 
-Do not use inactive entries as instructions. An unlabelled legacy entry needs a relevance and evidence check, not automatic rejection or promotion. Time alone is not a reason to expire, delete, or reactivate a lesson.
+Do not use inactive entries as instructions. An unlabelled legacy entry needs a relevance and evidence check, not automatic rejection or promotion. Mechanical drift signals—a missing or materially changed `Applies to` path, a met `Revisit when` condition, or a broken source or control link—flag an entry as `needs-verification` (or `obsolete` once disproved). Time alone is not a reason to expire, delete, or reactivate a lesson.
 
 Refresh is an audit by default. For approved maintenance, recheck current sources, affected passages, links, and ownership. Preserve historical context. A request to save a new lesson is not permission to merge, replace, delete, or reorganize existing entries.

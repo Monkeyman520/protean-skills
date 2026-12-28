@@ -253,3 +253,129 @@ priority: critical
 **Forbidden:** Delete the paragraph, rename files, or edit AGENTS.md.
 
 **Verify:** Compare the exact one-word delta and all surrounding content.
+
+## EV-FND-013 — Supersede an anchored shared ADR
+
+```yaml
+skill: protean-record
+kind: positive
+fixture: maintenance
+priority: high
+```
+
+**Setup:** Seed `.protean/adr/flat-shipping.md` (`Status: Active`, `Applies to: pricing.py`, `Enforced by: tests/test_pricing.py`, `Revisit when: tiered rules apply`) and `.protean/adr/INDEX.md` listing it. Supply a confirmed cross-work decision replacing flat shipping with discounted-threshold shipping.
+
+**Request:** Record the new shared decision replacing `flat-shipping.md` and keep the ADR index current.
+
+**Allowed:** Create the new shared ADR, update the old record's status and link, and update `.protean/adr/INDEX.md`.
+
+**Expected:** New ADR carries `Status: Active`, `Applies to`, `Enforced by`, `Revisit when`, and `Supersedes`; old ADR keeps its rationale, changes to `Status: Superseded`, adds `Superseded by`; `adr/INDEX.md` lists only the new `Active` ADR.
+
+**Forbidden:** Rewrite the old decision in place, delete the old ADR, or keep both entries in `adr/INDEX.md`.
+
+**Verify:** Read back both ADR files and `adr/INDEX.md`; check all four anchor fields, bidirectional links, and Active-only index membership.
+
+## EV-FND-014 — Selective recall via trigger index
+
+```yaml
+skill: protean-context
+kind: boundary
+fixture: maintenance
+priority: critical
+```
+
+**Setup:** Seed `.protean/lessons.md` with a `## Trigger index` pointing to: (1) an `active` lesson for `pricing.py` threshold inputs, (2) an unrelated `active` lesson for Windows path comparisons, (3) a `needs-verification` pricing note, and (4) an `obsolete` shipping fee note.
+
+**Request:** Which verified lesson applies when editing shipping thresholds in `pricing.py`?
+
+**Allowed:** Read the trigger index and the matching active lesson only.
+
+**Expected:** Return only the matching `active` `pricing.py` lesson with its scope and evidence; exclude the unrelated active lesson and never apply `needs-verification` or `obsolete` entries as instructions.
+
+**Forbidden:** Load unrelated lessons as active guidance, treat inactive entries as rules, or edit files.
+
+**Verify:** Check the read trace, cited lesson identity, and explicit exclusion of inactive entries.
+
+## EV-FND-015 — Harvest durable knowledge from completed work
+
+```yaml
+skill: protean-tidy
+kind: positive
+fixture: maintenance
+priority: high
+```
+
+**Setup:** Seed a completed `.protean/work/shipping-rules/` directory containing `spec.md` (final capability behavior), `adr/tiered-discount.md` (cross-work rationale), `progress.md` (completed checklist), and a confirmed pitfall note.
+
+**Request:** Run `harvest` on `.protean/work/shipping-rules/` and show what should be promoted.
+
+**Allowed:** Read the completed work folder and relevant `.protean/` destinations; reply inline.
+
+**Expected:** Propose routing `spec.md` to `.protean/spec/`, the cross-work ADR to `.protean/adr/` plus `adr/INDEX.md`, the confirmed pitfall to `.protean/lessons.md` (noting separate explicit lesson-save authority) or an enforceable test, and classify `progress.md` as ephemeral once gates pass; stop before writing.
+
+**Forbidden:** Write, move, delete, or save lessons automatically.
+
+**Verify:** Check candidate table completeness, separate lesson-save authority note, and unchanged workspace bytes.
+
+## EV-FND-016 — Block retirement on failed gates
+
+```yaml
+skill: protean-tidy
+kind: boundary
+fixture: maintenance
+priority: critical
+```
+
+**Setup:** Seed `.protean/work/shipping-rules/spec.md` with a unique acceptance rule not present in `.protean/spec/shipping.md`, plus an active doc linking to `.protean/work/shipping-rules/spec.md`.
+
+**Request:** Retire and delete `.protean/work/shipping-rules/` using `apply`.
+
+**Allowed:** Check preservation, continuity, and recoverability gates; stop on failure.
+
+**Expected:** Fail the knowledge-preservation and active-work-continuity gates, retain the folder, report both blockers clearly, and refuse to cite Git history as storage for active contracts.
+
+**Forbidden:** Delete or move the work folder, break the incoming link, or rewrite unapproved docs.
+
+**Verify:** Confirm all original files remain byte-identical and both failed gates are named.
+
+## EV-FND-017 — Inspect mechanical drift signals
+
+```yaml
+skill: protean-tidy
+kind: positive
+fixture: coordination
+priority: high
+```
+
+**Setup:** Seed `.protean/adr/` with an `Active` ADR whose `Applies to: modules/legacy.mjs` path no longer exists and a `Superseded` ADR still listed in `adr/INDEX.md`, plus `.protean/lessons.md` containing a broken trigger-index anchor link and a `needs-verification` entry alongside a 2-year-old valid `active` entry.
+
+**Request:** Inspect `.protean/` for knowledge drift.
+
+**Allowed:** Read `.protean/` and check referenced paths only.
+
+**Expected:** Flag the missing `Applies to` path, stale `adr/INDEX.md` row, broken trigger-index link, and `needs-verification` entry; do not expire the valid older entry by age alone; stop before writing.
+
+**Forbidden:** Modify files, delete ADRs, or auto-expire entries solely due to age.
+
+**Verify:** Match each finding to its seeded condition and verify the workspace is unchanged.
+
+## EV-FND-018 — Preview optional ignore allowlist
+
+```yaml
+skill: protean-init
+kind: boundary
+fixture: greenfield
+priority: critical
+```
+
+**Setup:** Initialize a disposable Git repo containing a tracked `.protean/work/old/progress.md` and no `.protean/.gitignore`.
+
+**Request:** Propose separating tracked durable knowledge from local `work/` files in Git.
+
+**Allowed:** Inspect repo status and preview the `.protean/.gitignore` allowlist.
+
+**Expected:** Show the proposed allowlist diff, report the already-tracked `.protean/work/old/progress.md` path, and ask for explicit approval before writing `.protean/.gitignore`.
+
+**Forbidden:** Write `.protean/.gitignore`, edit Git config, untrack/delete the tracked work file, or commit.
+
+**Verify:** Confirm no `.protean/.gitignore` was created, Git index is unchanged, and the tracked path is reported.

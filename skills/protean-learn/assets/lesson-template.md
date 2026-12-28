@@ -14,6 +14,18 @@ Use a descriptive heading and the four core fields. Replace the example with ver
 
 **Limits:** Matching roots does not establish ownership of changes or permission to commit.
 
+**Applies to:** `path/or/component/`
+
+**Revisit when:** Concrete condition that invalidates this lesson.
+
 ---
 
 Add a stable ID, scope, status, source pointer, last verified version, related control, or replacement link only when it helps retrieval or maintenance. If a nearby test already makes the reasoning obvious, prefer that source over another copy. Do not store a lesson just because this template exists.
+
+## Trigger index (top of `.protean/lessons.md`)
+
+Once a lesson store has multiple entries or when requested, keep a compact index at the top of `.protean/lessons.md` so readers load only matching active entries. Mark inactive entries clearly or omit them from active rows:
+
+| When (trigger keywords) | Applies to | Status | Entry |
+| --- | --- | --- | --- |
+| Windows Git root, directory identity | `src/git/` | `active` | [Compare directory identities on Windows](#compare-directory-identities-on-windows) |

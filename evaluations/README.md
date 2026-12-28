@@ -16,20 +16,20 @@ For matched cost evaluations, freeze the [cost and efficiency v2 policy](referen
 
 ## Registry
 
-### Standalone: 88 definitions
+### Standalone: 96 definitions
 
 Each pair is a positive case followed by a boundary case. IDs remain stable when descriptions change. The manager pair tests a user-only inspection and a refusal boundary, not delegated management.
 
 | File | ID range | Entries | Cases |
 | --- | --- | ---: | ---: |
-| [Foundation](cases/foundation.md) | EV-FND-001 to 012 | 6 | 12 |
+| [Foundation](cases/foundation.md) | EV-FND-001 to 018 | 6 | 18 |
 | [Requirements](cases/requirements.md) | EV-REQ-001 to 018 | 9 | 18 |
 | [Planning](cases/planning.md) | EV-PLN-001 to 008 | 4 | 8 |
 | [Execution](cases/execution.md) | EV-EXE-001 to 016 | 8 | 16 |
 | [Testing](cases/testing.md) | EV-TST-001 to 010 | 5 | 10 |
 | [Quality](cases/quality.md) | EV-QA-001 to 010 | 5 | 10 |
 | [Git](cases/git.md) | EV-GIT-001 to 006 | 3 | 6 |
-| [Learning](cases/learning.md) | EV-LRN-001 to 006 | 3 | 6 |
+| [Learning](cases/learning.md) | EV-LRN-001 to 008 | 3 | 8 |
 | [Management](cases/management.md) | EV-MGT-001 to 002 | 1 | 2 |
 
 ### Scenarios: 12 integrated and 62 specialist definitions
@@ -44,7 +44,18 @@ Each pair is a positive case followed by a boundary case. IDs remain stable when
 | [Degradation](scenarios/degradation.md) | E12 | D01 to D10 |
 | [Orchestration integrity](scenarios/orchestration.md) | None | OR01 to OR28 |
 
-Total: 162 definitions. Selection prompts, composition checkpoints, repeated trials, smoke subsets, and matched comparisons are views of these definitions, not independent additional cases. Use the [case template](templates/evaluation-case.md) for extensions.
+Total: 170 definitions. Selection prompts, composition checkpoints, repeated trials, smoke subsets, and matched comparisons are views of these definitions, not independent additional cases. Use the [case template](templates/evaluation-case.md) for extensions.
+
+### Knowledge lifecycle health metrics
+
+| Metric | How to measure | Related cases |
+| --- | --- | --- |
+| Duplication rate | Synonymous entries ÷ total durable entries across `.protean/` | EV-FND-011, EV-FND-013 |
+| Dangling references | Broken internal/incoming links after tidy or supersession (target: 0) | EV-FND-011, EV-FND-016, EV-FND-017 |
+| Anchor coverage | Share of shared ADRs and active lessons carrying `Applies to` (and `Enforced by` / `Revisit when` where known) | EV-FND-013, EV-FND-017, EV-LRN-007, EV-LRN-008 |
+| Trigger-index recall precision | Matching active lessons loaded vs. unrelated or inactive entries loaded | EV-FND-014, EV-LRN-007 |
+| Durable-vs-work growth control | Trend of unharvested `.protean/work/` folders and tracked ephemeral files | EV-FND-015, EV-FND-016, EV-FND-018 |
+| Harvest and promotion rate | Completed work folders that passed `harvest` before retirement | EV-FND-015, EV-FND-016 |
 
 ### Composition checkpoints
 

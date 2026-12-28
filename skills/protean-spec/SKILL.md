@@ -37,4 +37,4 @@ Pair each requirement with an observable pass condition and trace every criterio
 
 In simple Chinese, lead with status and any blockers. Give the spec or a concise account of verified changes, not both by default.
 
-Reply inline unless explicitly asked to save. Use the matching work folder, normally `.protean/work/<summary>/spec.md`. For saves or handoffs, follow [requirements conventions](../_shared/references/requirements.md). Preserve existing text and verify edits.
+Reply inline unless explicitly asked to save. Work-scoped specs default to `.protean/work/<summary>/spec.md`; explicitly requested living capability specs update `.protean/spec/<capability>.md` in place. For saves or handoffs, follow [requirements conventions](../_shared/references/requirements.md). Preserve existing text and verify edits.

@@ -49,4 +49,4 @@ Use `protean-verify` once on the integrated result. For ordinary core delivery d
 
 ## Outputs
 
-In simple Chinese state once what works and why. Include a compact receipt linking steps, methods, actors and results to versioned evidence. Distinguish reuse, skips, waivers, attempts and unverified claims from delivered changes. Identify material files, risks, stop reason and any next decision.
+In simple Chinese state once what works and why. Include a compact receipt linking steps, methods, actors and results to versioned evidence. Distinguish reuse, skips, waivers, attempts and unverified claims from delivered changes. Identify material files, risks, stop reason and any next decision. When a `.protean/work/<summary>/` folder was used and delivery is verified, suggest a separate user-approved harvest and retirement pass rather than running cleanup automatically.

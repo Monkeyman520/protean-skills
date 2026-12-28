@@ -1,0 +1,16 @@
+# Keep only durable shared Markdown knowledge and this allowlist in Git.
+*
+!/.gitignore
+!/context.md
+!/constitution.md
+!/glossary.md
+!/lessons.md
+!/lessons/
+!/lessons/**/
+!/lessons/**/*.md
+!/adr/
+!/adr/**/
+!/adr/**/*.md
+!/spec/
+!/spec/**/
+!/spec/**/*.md

@@ -1,6 +1,6 @@
 ---
 name: protean-tidy
-description: "Inspect project knowledge for drift or apply a specific approved cleanup when the user requests document maintenance."
+description: "Inspect project knowledge for drift, harvest durable knowledge from completed work, or apply explicitly approved cleanup and gate-bound retirement."
 metadata:
   type: atomic
 ---
@@ -11,26 +11,27 @@ Help readers trust project knowledge: each instruction they find is current or c
 
 ## Inputs
 
-Confirm the target if unclear. Default to read-only `inspect`. Use `apply` only for explicitly approved actions and files.
+Confirm the target if unclear. Default to read-only `inspect`. Support `harvest` (read-only promotion proposal for completed work) and `apply` (explicitly approved edits, promotions, or retirements).
 
 # Constraints
 
 ## Scope
 
 Run only on explicit user request or as a named step in an authorized flow. Do not invoke other Skills, manage Skills, or commit.
-Never edit root `AGENTS.md`, code or configuration. Keep completed work in place by default; update status there only with approval. Each archive, move or deletion and its affected references need explicit consent.
+Never edit root `AGENTS.md`, code, tests or configuration. Keep completed work in place until harvested and explicitly approved for retirement. Each promotion, lesson save, archive, move or deletion and its affected references need explicit consent.
 
 ## Workflow
 
-Use the named paths directly. For unclear layout or ownership in `.protean/` or project documents, see [knowledge conventions](../_shared/references/knowledge.md). Choose one mode:
+Use the named paths directly. Consult [knowledge conventions](../_shared/references/knowledge.md) for layout or ownership and [harvest and retirement rules](references/retirement-and-harvest.md) for drift signals, promotion routing, and deletion gates. Choose one mode:
 
-- `inspect`: Check related sources for duplicates, broken links, stale status, conflicting decisions and reusable lessons. Distinguish history from obsolete instructions. Prefer links to authoritative copies or replacements. Suggest sharing only broadly applicable lessons. Stop before writing.
-- `apply`: Check only the approved repair and affected references, not general document health. Recheck project boundaries, paths and original text. Stop on drift, conflicts, new targets or insufficient time to verify. Skip unchanged content. Preserve unrelated text and formatting. Use the project's document language or else the conversation language.
+- `inspect`: Check related sources for duplicates, broken links, stale status, conflicting decisions, mechanical anchor/index drift (`Applies to`, `Enforced by`, `Revisit when`, `adr/INDEX.md`, `lessons.md` trigger index), and unharvested completed work. Distinguish history from obsolete instructions; never expire by age alone. Stop before writing.
+- `harvest`: Classify durable outputs from a completed `.protean/work/<summary>/` into shared specs, ADRs, glossary, lessons (noting separate save authority), or test recommendations, and mark ephemeral logs as retirement candidates. Return the candidate table and stop before writing.
+- `apply`: Check only the approved repair, promotion, or retirement and affected references. Recheck boundaries, paths and original text; stop on drift, conflicts, or unverified edits. Any archive, move, or deletion must pass all three retirement gates (preservation, continuity, recoverability/authority) and run in order: preserve first, repair indexes/references second, retire last. Skip unchanged content and preserve project language and formatting.
 
 # Verification
 
-Support findings with current evidence. After edits read back saved passages, check incoming and outgoing links and verify the exact diff and file list. Report failed checks without widening repairs.
+Support findings with current evidence. After edits read back saved passages, check anchors, indexes, incoming and outgoing links (zero introduced dangling references), and verify the exact diff and file list. Report failed checks without widening repairs.
 
 ## Outputs
 
-Reply once in simple Chinese. For inspection, pair each finding with its path, evidence and smallest fix. For repairs, report only changed paths, edits and checks. Note material gaps or no change. Redact secrets.
+Reply once in simple Chinese. For `inspect` or `harvest`, pair each finding or candidate with its path, evidence, destination and smallest fix or blocker. For `apply`, account for every file in scope (`retained`, `modified`, `merged`, `deleted`), list newly created destinations separately, and note checks, blockers, or no change. Redact secrets.

@@ -15,7 +15,7 @@ A retrospective explains an observed episode. A lesson tells someone what to do 
 | --- | --- |
 | Is the claim supported in this setting? | Keep confirmed observations separate from probable explanations and uncertain candidates. Only confirmed, reusable lessons qualify for capture. |
 | What will a future agent do differently? | Specify the trigger, action, reason, evidence, and limits. A generic reminder or one-time instruction is not a lesson. |
-| Is the knowledge already easy to recover? | Prefer an existing test, check, decision, or guide. Link rather than duplicate. If the problem is discovery, improve the pointer, not the rule. |
+| Is the knowledge already easy to recover? | Prefer an existing test, type, linter, validator, decision, or guide over prose-only guidance; reference it via an ADR `Enforced by` field or lesson control link. If the problem is discovery, improve the pointer, not the rule. |
 | How far does the evidence reach? | Keep local facts local. Do not promote project quirks into universal rules. No change is a valid outcome. |
 
 A confirmed historical fact can be inapplicable today. Use only active, relevant guidance supported by current conditions. Reassess after material changes, not age alone. Surface conflicts; do not silently replace a decision. Lessons are not policy and cannot restore excluded actions.

@@ -30,6 +30,6 @@ Pass the goal, scope and exclusions, evidence, settled choices, acceptance crite
 ## Save only when authorized
 
 - A request for advice or a draft in chat is not a request to save it. Permission for a specific artifact does not cover broader knowledge updates, implementation, or commits.
-- Follow [knowledge conventions](knowledge.md). Reuse the matching work directory, normally `.protean/work/<summary>/`. Use a short English kebab-case summary without numbering or a safe, explicitly chosen name. Ask if multiple destinations fit.
+- Follow [knowledge conventions](knowledge.md). Reuse the matching work directory, normally `.protean/work/<summary>/`. Use a short English kebab-case summary without numbering or a safe, explicitly chosen name. Ask if multiple destinations fit. Work-scoped specs live in `.protean/work/<summary>/spec.md`, while confirmed living capability specs can be maintained in `.protean/spec/<capability>.md` when explicitly requested or promoted.
 - Keep rationale and scope in `requirement.md`, findings in `research.md`, and observable behavior in `spec.md`. Link rather than duplicate. Use existing project language, otherwise the conversation language. Never store secrets or raw private material.
 - Preserve user text. Ask before resolving conflicts, avoid no-op writes, and verify changed passages and links. Return paths actually saved, skipped items, and blockers. Do not claim persistence from a chat summary.

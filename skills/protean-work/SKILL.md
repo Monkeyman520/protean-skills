@@ -59,4 +59,4 @@ At final Git checkpoints process only outstanding approved groups. Verify commit
 
 ## Outputs
 
-Lead in simple Chinese with completed, failed, blocked, unverified, waiting or cancelled. Give one receipt linking verified changes, gate outcomes, methods and actors to snapshot evidence. Flag waivers, attempts without proof, live workers and the next safe action. A pause is not completion.
+Lead in simple Chinese with completed, failed, blocked, unverified, waiting or cancelled. Give one receipt linking verified changes, gate outcomes, methods and actors to snapshot evidence. Flag waivers, attempts without proof, live workers and the next safe action. A pause is not completion. When a `.protean/work/<summary>/` folder was used and delivery is verified, suggest a separate user-approved harvest and retirement pass rather than running cleanup automatically.
